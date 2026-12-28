@@ -6,7 +6,7 @@ const CACHE_MS = 30_000;
 
 async function readStatus(): Promise<SiteStatus> {
   if (cached && cached.expiresAt > Date.now()) return cached.value;
-  const platform = String(process.env.QIROX_PLATFORM_URL || "").replace(/\\/+$/, "");
+  const platform = String(process.env.QIROX_PLATFORM_URL || "").replace(/\/+$/, "");
   const projectId = String(process.env.QIROX_PROJECT_ID || "");
   if (!platform || !projectId) return { suspended: false };
   try {
