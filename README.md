@@ -1,2 +1,36 @@
-# hazcafe
-QIROX project: حاز [qirox-project:6b32dc05f2e20b0295b6ab2e]
+# حاز
+
+> A QIROX Studio project workspace for حاز.
+
+## Included
+
+- QIROX-branded client workspace at `index.html`
+- Project brief and delivery checklist under `docs/`
+- Project configuration in `src/project-config.js`
+- QIROX logo asset at `public/qirox-icon.png`
+
+## Project direction
+
+طلب من قِبل System Admin
+
+## Quick start
+
+This starter is intentionally dependency-free. Open `index.html` directly, or serve the folder with:
+
+```bash
+npx serve .
+```
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Client-facing project workspace |
+| `src/project-config.js` | Editable project metadata |
+| `docs/PROJECT_BRIEF.md` | Product direction and requirements |
+| `docs/DELIVERY_CHECKLIST.md` | Delivery readiness checklist |
+| `public/qirox-icon.png` | QIROX brand logo |
+
+---
+
+Built by QIROX Studio.
