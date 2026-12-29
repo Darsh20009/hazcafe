@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'v18-ios';
-const CACHE_NAME = `blackrose-cache-${CACHE_VERSION}`;
+const CACHE_VERSION = 'v19-haz-seo';
+const CACHE_NAME = `haz-cache-${CACHE_VERSION}`;
 
 // Essential shell files to pre-cache during install
 // Vite-built assets (JS/CSS bundles) are cached at runtime via the fetch handler
@@ -8,6 +8,12 @@ const urlsToCache = [
   '/index.html',
   '/manifest.json',
   '/employee-manifest.json',
+  '/favicon-48.png',
+  '/favicon-96.png',
+  '/pwa-192.png',
+  '/pwa-512.png',
+  '/apple-touch-icon.png',
+  '/tenant-og.jpg',
   '/logo.png',
   '/employee-logo.png',
   '/favicon.ico',
@@ -160,7 +166,7 @@ function buildOrderStatusNotification(data) {
 }
 
 self.addEventListener('push', function(event) {
-  let data = { title: 'BLACK ROSE Cafe', body: 'لديك إشعار جديد', url: '/', type: 'general' };
+  let data = { title: 'مقهى حاز', body: 'لديك إشعار جديد', url: '/', type: 'general' };
 
   try {
     if (event.data) {

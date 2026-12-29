@@ -59,7 +59,7 @@ export const brand = {
   descriptionEn: "Enjoy the finest tea and fresh pastries",
 
   /** Arabic marketing description */
-  descriptionAr: "استمتع بأفضل أنواع الشاي والمخبوزات الطازجة",
+  descriptionAr: "شاي ومخبوزات طازجة بجودة عالية في مقهى حاز في الخرمة.",
 
   /** Keywords for SEO meta tag */
   keywords: "restaurant, cafe, menu",

@@ -5602,11 +5602,11 @@ function getStorageClient() {
   if (!cloudStorageClient) cloudStorageClient = new Storage();
   return cloudStorageClient;
 }
-function parseObjectPath(path5) {
-  if (!path5.startsWith("/")) {
-    path5 = `/${path5}`;
+function parseObjectPath(path6) {
+  if (!path6.startsWith("/")) {
+    path6 = `/${path6}`;
   }
-  const pathParts = path5.split("/");
+  const pathParts = path6.split("/");
   if (pathParts.length < 3) {
     throw new Error("Invalid path: must contain at least a bucket name");
   }
@@ -5661,7 +5661,7 @@ var init_objectStorage = __esm({
         const pathsStr = process.env.PUBLIC_OBJECT_SEARCH_PATHS || "";
         const paths = Array.from(
           new Set(
-            pathsStr.split(",").map((path5) => path5.trim()).filter((path5) => path5.length > 0)
+            pathsStr.split(",").map((path6) => path6.trim()).filter((path6) => path6.length > 0)
           )
         );
         if (paths.length === 0) {
@@ -7644,20 +7644,20 @@ var rules = [
   [/^\/api\/(?:payments?|pay|payment-gateway|payment-methods|refunds)(?:\/|$)/, 2],
   [/^\/api\/(?:push|email)(?:\/|$)/, 2]
 ];
-function requiredTierForPath(path5) {
-  return rules.reduce((minimum, [pattern, tier]) => pattern.test(path5) ? Math.max(minimum, tier) : minimum, 1);
+function requiredTierForPath(path6) {
+  return rules.reduce((minimum, [pattern, tier]) => pattern.test(path6) ? Math.max(minimum, tier) : minimum, 1);
 }
-function isFeatureAvailable(path5, tier) {
+function isFeatureAvailable(path6, tier) {
   const configured = rank[String(tier || "").toLowerCase()] || 0;
-  return configured >= requiredTierForPath(path5);
+  return configured >= requiredTierForPath(path6);
 }
-function isPlanManagementMutation(method, path5) {
+function isPlanManagementMutation(method, path6) {
   const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(method.toUpperCase());
-  const isManagementPath = /^\/api\/(?:admin\/)?(?:plans?|plan[-_]features?|subscriptions?(?:[-_](?:config|features?|plan))?)(?:\/|$)/i.test(path5) || /^\/api\/admin\/.*(?:plan|subscription)/i.test(path5) || /(?:switch|upgrade|downgrade|change)[-_]?plan|plan[-_]features?/i.test(path5);
+  const isManagementPath = /^\/api\/(?:admin\/)?(?:plans?|plan[-_]features?|subscriptions?(?:[-_](?:config|features?|plan))?)(?:\/|$)/i.test(path6) || /^\/api\/admin\/.*(?:plan|subscription)/i.test(path6) || /(?:switch|upgrade|downgrade|change)[-_]?plan|plan[-_]features?/i.test(path6);
   return isMutation && isManagementPath;
 }
-function isDemoApiPath(path5) {
-  return /^\/api\/(?:admin\/)?demo(?:\/|-|$)|^\/api\/admin\/(?:demo-customers|demo-orders|demo-stats)(?:\/|$)/i.test(path5);
+function isDemoApiPath(path6) {
+  return /^\/api\/(?:admin\/)?demo(?:\/|-|$)|^\/api\/admin\/(?:demo-customers|demo-orders|demo-stats)(?:\/|$)/i.test(path6);
 }
 function saasFeatureGate(req, res, next) {
   const configured = rank[String(process.env.PROJECT_PLAN_TIER || "").toLowerCase()] || 0;
@@ -7701,7 +7701,7 @@ import express2 from "express";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import compression from "compression";
-import path4 from "path";
+import path5 from "path";
 
 // server/cache.ts
 var MemoryCache = class {
@@ -8025,19 +8025,19 @@ var ErpAccountingService = class {
       throw new Error(`\u0631\u0642\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 ${data.accountNumber} \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0639\u0644`);
     }
     let level = 1;
-    let path5 = data.accountNumber;
+    let path6 = data.accountNumber;
     if (data.parentAccountId) {
       const parent = await AccountModel.findOne({ id: data.parentAccountId, tenantId: data.tenantId });
       if (parent) {
         level = parent.level + 1;
-        path5 = `${parent.path}/${data.accountNumber}`;
+        path6 = `${parent.path}/${data.accountNumber}`;
       }
     }
     return AccountModel.create({
       id: nanoid2(),
       ...data,
       level,
-      path: path5,
+      path: path6,
       isActive: 1,
       isSystemAccount: 0,
       isBankAccount: data.isBankAccount || 0,
@@ -20471,8 +20471,8 @@ async function registerRoutes(app2) {
   });
   app2.get("/api/wallet/apple-pass", requireCustomerAuth, async (req, res) => {
     try {
-      const fs3 = await import("fs");
-      const path5 = await import("path");
+      const fs4 = await import("fs");
+      const path6 = await import("path");
       const decodePem = (raw) => {
         try {
           const decoded = Buffer.from(raw, "base64").toString("utf8");
@@ -20481,10 +20481,10 @@ async function registerRoutes(app2) {
         }
         return raw;
       };
-      const walletDir = path5.join(process.cwd(), "apple-wallet");
+      const walletDir = path6.join(process.cwd(), "apple-wallet");
       const readPemFile = (filename) => {
         try {
-          return fs3.readFileSync(path5.join(walletDir, filename), "utf8");
+          return fs4.readFileSync(path6.join(walletDir, filename), "utf8");
         } catch {
           return "";
         }
@@ -20629,8 +20629,8 @@ async function registerRoutes(app2) {
       const os = await import("os");
       const sharpLib = await import("sharp");
       const sharp = sharpLib.default || sharpLib;
-      const logoSourcePath = path5.join(process.cwd(), "attached_assets/qirox-logo-customer.png");
-      const logoExists = fs3.existsSync(logoSourcePath);
+      const logoSourcePath = path6.join(process.cwd(), "attached_assets/qirox-logo-customer.png");
+      const logoExists = fs4.existsSync(logoSourcePath);
       const makeIconPng = async (size) => {
         const pad = Math.round(size * 0.16);
         const inner = size - pad * 2;
@@ -20649,16 +20649,16 @@ async function registerRoutes(app2) {
         }
         return await sharp({ create: { width: w, height: h, channels: 3, background: { r: 13, g: 13, b: 13 } } }).png().toBuffer();
       };
-      const passDir = path5.join(os.tmpdir(), `qirox-${Date.now()}.pass`);
-      fs3.mkdirSync(passDir, { recursive: true });
+      const passDir = path6.join(os.tmpdir(), `qirox-${Date.now()}.pass`);
+      fs4.mkdirSync(passDir, { recursive: true });
       try {
-        fs3.writeFileSync(path5.join(passDir, "pass.json"), JSON.stringify(passJson));
-        fs3.writeFileSync(path5.join(passDir, "icon.png"), await makeIconPng(29));
-        fs3.writeFileSync(path5.join(passDir, "icon@2x.png"), await makeIconPng(58));
-        fs3.writeFileSync(path5.join(passDir, "icon@3x.png"), await makeIconPng(87));
-        fs3.writeFileSync(path5.join(passDir, "logo.png"), await makeLogoPng(160, 50));
-        fs3.writeFileSync(path5.join(passDir, "logo@2x.png"), await makeLogoPng(320, 100));
-        fs3.writeFileSync(path5.join(passDir, "logo@3x.png"), await makeLogoPng(480, 150));
+        fs4.writeFileSync(path6.join(passDir, "pass.json"), JSON.stringify(passJson));
+        fs4.writeFileSync(path6.join(passDir, "icon.png"), await makeIconPng(29));
+        fs4.writeFileSync(path6.join(passDir, "icon@2x.png"), await makeIconPng(58));
+        fs4.writeFileSync(path6.join(passDir, "icon@3x.png"), await makeIconPng(87));
+        fs4.writeFileSync(path6.join(passDir, "logo.png"), await makeLogoPng(160, 50));
+        fs4.writeFileSync(path6.join(passDir, "logo@2x.png"), await makeLogoPng(320, 100));
+        fs4.writeFileSync(path6.join(passDir, "logo@3x.png"), await makeLogoPng(480, 150));
         const { PKPass } = await import("passkit-generator");
         const pass = await PKPass.from({
           model: passDir,
@@ -20680,7 +20680,7 @@ async function registerRoutes(app2) {
         res.send(passBuffer);
       } finally {
         try {
-          fs3.rmSync(passDir, { recursive: true, force: true });
+          fs4.rmSync(passDir, { recursive: true, force: true });
         } catch {
         }
       }
@@ -31240,8 +31240,8 @@ ${reasons.length ? `\u0627\u0644\u0633\u0628\u0628 \u0627\u0644\u0631\u0626\u064
       const ck = cacheKey("code-quality-stats", role);
       const cached2 = cache.get(ck);
       if (cached2) return res.json(cached2);
-      const fs3 = await import("fs/promises");
-      const path5 = await import("path");
+      const fs4 = await import("fs/promises");
+      const path6 = await import("path");
       const { bus: bus2 } = await Promise.resolve().then(() => (init_event_bus(), event_bus_exports));
       const ROOT = process.cwd();
       const SCAN_DIRS = ["server", "client/src", "shared"];
@@ -31252,21 +31252,21 @@ ${reasons.length ? `\u0627\u0644\u0633\u0628\u0628 \u0627\u0644\u0631\u0626\u064
       async function walk(dir) {
         let entries;
         try {
-          entries = await fs3.readdir(dir, { withFileTypes: true });
+          entries = await fs4.readdir(dir, { withFileTypes: true });
         } catch {
           return;
         }
         for (const e of entries) {
           if (SKIP_DIRS.has(e.name) || e.name.startsWith(".")) continue;
-          const full = path5.join(dir, e.name);
+          const full = path6.join(dir, e.name);
           if (e.isDirectory()) await walk(full);
           else if (e.isFile() && FILE_EXT.test(e.name)) {
             try {
-              const content = await fs3.readFile(full, "utf8");
+              const content = await fs4.readFile(full, "utf8");
               const lines = content.split("\n").length;
               const bytes = Buffer.byteLength(content, "utf8");
               const todos = (content.match(/\b(TODO|FIXME|HACK|XXX)\b/g) || []).length;
-              const rel = path5.relative(ROOT, full);
+              const rel = path6.relative(ROOT, full);
               files.push({
                 path: rel,
                 lines,
@@ -31282,14 +31282,14 @@ ${reasons.length ? `\u0627\u0644\u0633\u0628\u0628 \u0627\u0644\u0631\u0626\u064
           }
         }
       }
-      await Promise.all(SCAN_DIRS.map((d) => walk(path5.join(ROOT, d))));
+      await Promise.all(SCAN_DIRS.map((d) => walk(path6.join(ROOT, d))));
       const largest = [...files].sort((a, b) => b.lines - a.lines).slice(0, 15);
       const todoFiles = files.filter((f) => f.todos > 0).sort((a, b) => b.todos - a.todos).slice(0, 15);
       const testFiles = files.filter((f) => f.isTest);
       const oversized = files.filter((f) => f.lines > 800);
       const moduleStats = {};
       for (const f of files) {
-        const top = f.path.split(path5.sep).slice(0, 2).join("/");
+        const top = f.path.split(path6.sep).slice(0, 2).join("/");
         if (!moduleStats[top]) moduleStats[top] = { files: 0, lines: 0, tests: 0 };
         moduleStats[top].files++;
         moduleStats[top].lines += f.lines;
@@ -32327,8 +32327,8 @@ ${revenueLines}
 
 // server/vite.ts
 import express from "express";
-import fs2 from "fs";
-import path3 from "path";
+import fs3 from "fs";
+import path4 from "path";
 import { fileURLToPath as fileURLToPath3 } from "url";
 import { createServer as createViteServer, createLogger } from "vite";
 
@@ -32407,8 +32407,169 @@ var vite_config_default = defineConfig({
 
 // server/vite.ts
 import { nanoid as nanoid9 } from "nanoid";
+
+// server/seo.ts
+import fs2 from "node:fs";
+import path3 from "node:path";
+function loadBusinessSeoDetails() {
+  const projectRoot = process.cwd();
+  const configPaths = process.env.NODE_ENV === "production" ? [
+    path3.resolve(projectRoot, "dist/public/tenant-seo-config.json"),
+    path3.resolve(projectRoot, "client/public/tenant-seo-config.json")
+  ] : [path3.resolve(projectRoot, "client/public/tenant-seo-config.json")];
+  for (const configPath of configPaths) {
+    try {
+      const config = JSON.parse(fs2.readFileSync(configPath, "utf8"));
+      const name = String(config.name || "").trim();
+      const locality = String(config.locality || "\u0627\u0644\u062E\u0631\u0645\u0629").trim();
+      const description = String(config.description || "").trim();
+      if (name && description) return { name, locality, description };
+    } catch {
+    }
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Generated tenant SEO metadata is missing from the production build");
+  }
+  return {
+    name: "\u0645\u0642\u0647\u0649 \u062D\u0627\u0632",
+    locality: "\u0627\u0644\u062E\u0631\u0645\u0629",
+    description: "\u0634\u0627\u064A \u0648\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u0637\u0627\u0632\u062C\u0629 \u0628\u062C\u0648\u062F\u0629 \u0639\u0627\u0644\u064A\u0629 \u0641\u064A \u0645\u0642\u0647\u0649 \u062D\u0627\u0632 \u0628\u0627\u0644\u062E\u0631\u0645\u0629."
+  };
+}
+function getSiteOrigin(req) {
+  const configuredUrl = process.env.PUBLIC_SITE_URL?.trim();
+  if (configuredUrl) {
+    try {
+      const parsed = new URL(configuredUrl);
+      if (parsed.protocol === "https:" && !parsed.username && !parsed.password) {
+        return parsed.origin;
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+  const forwardedHost = req.get("x-forwarded-host")?.split(",")[0].trim();
+  const host = forwardedHost || req.get("host");
+  if (!host || !/^[a-z0-9.-]+(?::\d{1,5})?$/i.test(host)) return null;
+  try {
+    return new URL(`https://${host}`).origin;
+  } catch {
+    return null;
+  }
+}
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function replaceMeta(html, attribute, name, value) {
+  const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const matcher = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escapedName}["'])[^>]*>`, "i");
+  const tag = `<meta ${attribute}="${escapeHtml(name)}" content="${escapeHtml(value)}">`;
+  return html.replace(matcher, tag);
+}
+function escapeJsonForHtml(value) {
+  const serialized = JSON.stringify(value);
+  if (!serialized) throw new Error("Could not serialize SEO structured data");
+  return serialized.replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+var PUBLIC_PAGES = {
+  "/": {
+    title: (business) => `${business.name} | \u0634\u0627\u064A \u0648\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u0637\u0627\u0632\u062C\u0629 \u0641\u064A ${business.locality}`,
+    description: (business) => business.description
+  },
+  "/menu": {
+    title: (business) => `\u0642\u0627\u0626\u0645\u0629 ${business.name} | \u0634\u0627\u064A \u0648\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u0641\u064A ${business.locality}`,
+    description: (business) => `\u062A\u0635\u0641\u062D \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0634\u0627\u064A \u0648\u0627\u0644\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u0627\u0644\u0637\u0627\u0632\u062C\u0629 \u0645\u0646 ${business.name} \u0641\u064A ${business.locality}.`
+  }
+};
+function requestPath(req) {
+  try {
+    const pathname = new URL(req.originalUrl || "/", "https://request.invalid").pathname;
+    return pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
+  } catch {
+    return "/";
+  }
+}
+function injectSeoMetadata(html, req) {
+  const business = loadBusinessSeoDetails();
+  const route = requestPath(req);
+  const page = PUBLIC_PAGES[route];
+  const production = process.env.NODE_ENV === "production";
+  const origin = production && page ? getSiteOrigin(req) : null;
+  const indexable = Boolean(production && page && origin);
+  const title = page ? page.title(business) : business.name;
+  const description = page ? page.description(business) : business.description;
+  const imageUrl = origin ? `${origin}/tenant-og.jpg` : "/tenant-og.jpg";
+  let result = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  result = replaceMeta(result, "name", "title", title);
+  result = replaceMeta(result, "name", "description", description);
+  result = replaceMeta(result, "name", "robots", indexable ? "index, follow" : "noindex, nofollow");
+  result = replaceMeta(result, "property", "og:title", title);
+  result = replaceMeta(result, "property", "og:description", description);
+  result = replaceMeta(result, "property", "og:site_name", business.name);
+  result = replaceMeta(result, "property", "og:image", imageUrl);
+  result = replaceMeta(result, "name", "twitter:title", title);
+  result = replaceMeta(result, "name", "twitter:description", description);
+  result = replaceMeta(result, "name", "twitter:image", imageUrl);
+  const dynamicTags = [];
+  if (indexable && origin && page) {
+    const canonicalUrl = new URL(route === "/" ? "/" : route, origin).toString();
+    dynamicTags.push(`<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`);
+    dynamicTags.push(`<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`);
+    dynamicTags.push(`<meta name="twitter:url" content="${escapeHtml(canonicalUrl)}">`);
+    if (route === "/") {
+      const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        name: business.name,
+        description: business.description,
+        url: canonicalUrl,
+        image: imageUrl,
+        logo: `${origin}/pwa-192.png`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: business.locality,
+          addressCountry: "SA"
+        }
+      };
+      dynamicTags.push(`<script type="application/ld+json">${escapeJsonForHtml(structuredData)}</script>`);
+    }
+  }
+  return result.replace("<!-- SEO_DYNAMIC_TAGS -->", dynamicTags.join("\n")).replace("<!-- SEO_STRUCTURED_DATA -->", "");
+}
+function createRobotsTxt(req) {
+  if (process.env.NODE_ENV !== "production") {
+    return "User-agent: *\nDisallow: /\n";
+  }
+  const origin = getSiteOrigin(req);
+  if (!origin) return "User-agent: *\nDisallow: /\n";
+  return [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /api/",
+    "Disallow: /admin",
+    "Disallow: /employee",
+    "Disallow: /manager",
+    "Disallow: /kitchen",
+    "Disallow: /pos",
+    "Disallow: /cashier",
+    "Disallow: /owner",
+    "Disallow: /executive",
+    `Sitemap: ${origin}/sitemap.xml`,
+    ""
+  ].join("\n");
+}
+function createSitemapXml(req) {
+  if (process.env.NODE_ENV !== "production") return null;
+  const origin = getSiteOrigin(req);
+  if (!origin) return null;
+  const urls = ["/", "/menu"].map((route) => `<url><loc>${new URL(route, origin).toString()}</loc></url>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
+}
+
+// server/vite.ts
 var __filename3 = fileURLToPath3(import.meta.url);
-var __dirname3 = path3.dirname(__filename3);
+var __dirname3 = path4.dirname(__filename3);
 var viteLogger = createLogger();
 var STAFF_PATHS = ["/employee", "/manager", "/kitchen", "/pos", "/cashier", "/admin", "/owner", "/executive", "/0"];
 function isStaffPath(url) {
@@ -32466,13 +32627,13 @@ async function setupVite(app2, server) {
   app2.use("*", async (req, res, next) => {
     const url = req.originalUrl;
     try {
-      const clientTemplate = path3.resolve(
+      const clientTemplate = path4.resolve(
         __dirname3,
         "..",
         "client",
         "index.html"
       );
-      let template = await fs2.promises.readFile(clientTemplate, "utf-8");
+      let template = await fs3.promises.readFile(clientTemplate, "utf-8");
       template = template.replace(
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid9()}"`
@@ -32480,7 +32641,7 @@ async function setupVite(app2, server) {
       if (isStaffPath(url)) {
         template = injectStaffManifest(template);
       }
-      const page = await vite.transformIndexHtml(url, template);
+      const page = injectSeoMetadata(await vite.transformIndexHtml(url, template), req);
       res.status(200).set({
         "Content-Type": "text/html",
         "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
@@ -32494,8 +32655,8 @@ async function setupVite(app2, server) {
   });
 }
 function serveStatic(app2) {
-  const distPath = path3.resolve(__dirname3, "..", "dist", "public");
-  if (!fs2.existsSync(distPath)) {
+  const distPath = path4.resolve(__dirname3, "..", "dist", "public");
+  if (!fs3.existsSync(distPath)) {
     throw new Error(
       `Could not find the build directory: ${distPath}, make sure to build the client first`
     );
@@ -32503,6 +32664,7 @@ function serveStatic(app2) {
   const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
   app2.use(
     express.static(distPath, {
+      index: false,
       setHeaders: (res, filePath) => {
         const normalized = filePath.replace(/\\/g, "/");
         if (normalized.endsWith(".html")) {
@@ -32529,18 +32691,10 @@ function serveStatic(app2) {
       "Expires": "0",
       "Surrogate-Control": "no-store"
     });
-    const indexPath = path3.resolve(distPath, "index.html");
-    if (isStaffPath(req.originalUrl)) {
-      try {
-        let html = fs2.readFileSync(indexPath, "utf-8");
-        html = injectStaffManifest(html);
-        res.set("Content-Type", "text/html").end(html);
-      } catch {
-        res.sendFile(indexPath);
-      }
-    } else {
-      res.sendFile(indexPath);
-    }
+    const indexPath = path4.resolve(distPath, "index.html");
+    let html = fs3.readFileSync(indexPath, "utf-8");
+    if (isStaffPath(req.originalUrl)) html = injectStaffManifest(html);
+    res.type("html").send(injectSeoMetadata(html, req));
   });
 }
 
@@ -32927,12 +33081,12 @@ function apiMetricsMiddleware(req, res, next) {
       const isError = res.statusCode >= 500;
       const session2 = req.session;
       const employee = session2?.employee;
-      const path5 = req.route?.path ? `${req.baseUrl || ""}${req.route.path}` : url.split("?")[0].replace(/\/[a-f0-9]{20,}|\/\d{3,}/g, "/:id");
+      const path6 = req.route?.path ? `${req.baseUrl || ""}${req.route.path}` : url.split("?")[0].replace(/\/[a-f0-9]{20,}|\/\d{3,}/g, "/:id");
       buffer.push({
         id: nanoid10(),
         tenantId: employee?.tenantId,
         method: req.method,
-        path: path5,
+        path: path6,
         statusCode: res.statusCode,
         durationMs,
         isError,
@@ -32942,7 +33096,7 @@ function apiMetricsMiddleware(req, res, next) {
         createdAt: /* @__PURE__ */ new Date()
       });
       if (durationMs > SLOW_THRESHOLD_MS && Date.now() > STARTUP_GRACE_UNTIL) {
-        console.warn(`\u26A0\uFE0F  SLOW API: ${req.method} ${path5} took ${durationMs}ms (status ${res.statusCode})`);
+        console.warn(`\u26A0\uFE0F  SLOW API: ${req.method} ${path6} took ${durationMs}ms (status ${res.statusCode})`);
       }
       if (buffer.length >= 50) flush();
       else scheduleFlush();
@@ -32954,7 +33108,7 @@ function apiMetricsMiddleware(req, res, next) {
 
 // server/index.ts
 var __filename4 = fileURLToPath4(import.meta.url);
-var __dirname4 = path4.dirname(__filename4);
+var __dirname4 = path5.dirname(__filename4);
 var MONGODB_URI = process.env.MONGODB_URI;
 var TENANT_ID2 = process.env.TENANT_ID;
 var PROJECT_PLAN_TIER = process.env.PROJECT_PLAN_TIER;
@@ -32973,7 +33127,7 @@ if (!isValidBusinessConfig(businessConfig)) {
     throw new Error("BUSINESS_CONFIG_JSON must be valid in production; local tenant configuration is development-only");
   }
   try {
-    businessConfig = JSON.parse(readFileSync(path4.resolve(process.cwd(), ".local/tenant-business-config.json"), "utf8"));
+    businessConfig = JSON.parse(readFileSync(path5.resolve(process.cwd(), ".local/tenant-business-config.json"), "utf8"));
   } catch {
   }
   if (!isValidBusinessConfig(businessConfig)) {
@@ -33374,7 +33528,7 @@ app.use((req, res, next) => {
   }
   next();
 });
-app.use("/attached_assets", express2.static(path4.resolve(__dirname4, "..", "attached_assets"), {
+app.use("/attached_assets", express2.static(path5.resolve(__dirname4, "..", "attached_assets"), {
   setHeaders: (res, filePath) => {
     res.set("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400");
     if (filePath.endsWith(".png")) res.set("Content-Type", "image/png");
@@ -33383,13 +33537,13 @@ app.use("/attached_assets", express2.static(path4.resolve(__dirname4, "..", "att
   }
 }));
 app.get("/attached_assets/*", (req, res) => {
-  const brandLogo = path4.resolve(__dirname4, "..", "public", "images", "brand-logo.png");
+  const brandLogo = path5.resolve(__dirname4, "..", "public", "images", "brand-logo.png");
   res.set("Cache-Control", "public, max-age=60");
   res.sendFile(brandLogo, (err) => {
     if (err) res.status(404).json({ error: "Image not found" });
   });
 });
-app.use(express2.static(path4.resolve(__dirname4, "..", "public"), {
+app.use(express2.static(path5.resolve(__dirname4, "..", "public"), {
   setHeaders: (res, filePath) => {
     if (filePath.endsWith(".mp4") || filePath.endsWith(".mp3") || filePath.endsWith(".ogg") || filePath.endsWith(".wav")) {
       res.set("Content-Type", filePath.endsWith(".mp4") ? "video/mp4" : "audio/mpeg");
@@ -33401,7 +33555,7 @@ app.use(express2.static(path4.resolve(__dirname4, "..", "public"), {
 }));
 app.use((req, res, next) => {
   const start = Date.now();
-  const path5 = req.path;
+  const path6 = req.path;
   let capturedJsonResponse = void 0;
   const originalResJson = res.json;
   res.json = function(bodyJson, ...args) {
@@ -33410,8 +33564,8 @@ app.use((req, res, next) => {
   };
   res.on("finish", () => {
     const duration = Date.now() - start;
-    if (path5.startsWith("/api")) {
-      let logLine = `${req.method} ${path5} ${res.statusCode} in ${duration}ms`;
+    if (path6.startsWith("/api")) {
+      let logLine = `${req.method} ${path6} ${res.statusCode} in ${duration}ms`;
       if (capturedJsonResponse) {
         logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
       }
@@ -33428,6 +33582,20 @@ app.use((req, res, next) => {
   app.use(saasFeatureGate);
   const server = await registerRoutes(app);
   registerQiroxDataApi(app);
+  app.get("/robots.txt", (req, res) => {
+    res.type("text/plain").send(createRobotsTxt(req));
+  });
+  app.get("/sitemap.xml", (req, res) => {
+    const sitemap = createSitemapXml(req);
+    if (!sitemap) {
+      const status = app.get("env") === "production" ? 503 : 404;
+      res.status(status).type("text/plain").send(
+        status === 503 ? "A public production URL is required before generating the sitemap." : "The sitemap is generated after production publishing."
+      );
+      return;
+    }
+    res.type("application/xml").send(sitemap);
+  });
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "API endpoint not found" });
   });

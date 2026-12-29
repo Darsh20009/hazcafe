@@ -306,7 +306,7 @@ const resources = {
         "qr_title": "Card QR Code",
         "qr_desc": "Show this code to the cashier to earn points"
       },
-      "location.riyadh": "Yanbu",
+      "location.riyadh": "Al Khurmah",
       "status.open": "Open Now",
       "banner.1.title": "Exceptional Coffee",
       "banner.1.subtitle": "Discover unique flavors from the finest coffee beans",
@@ -1356,7 +1356,7 @@ const resources = {
       "status.cancelled": "ملغي",
       "status.refunded": "مسترد",
       "status.suspended": "معلق",
-      "location.riyadh": "ينبع",
+      "location.riyadh": "الخرمة",
       "status.open": "مفتوح الآن",
       "banner.1.title": "قهوة استثنائية",
       "banner.1.subtitle": "اكتشف نكهات مميزة من أجود حبوب البن",

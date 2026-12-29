@@ -91,7 +91,15 @@ const brandNameAr = safeDisplayName(config.businessName);
 const taglineEn = safeDisplayName(config.taglineEn || "Authentic flavor, quality in every detail");
 const taglineAr = safeDisplayName(config.taglineAr || "نكهة أصيلة .. بجودة عالية");
 const descriptionEn = safeDisplayName(config.descriptionEn || "Enjoy the finest tea and fresh pastries");
-const descriptionAr = safeDisplayName(config.descriptionAr || "استمتع بأفضل أنواع الشاي والمخبوزات الطازجة");
+const businessLocality = safeDisplayName(config.addressLocality || config.city || "الخرمة");
+const descriptionAr = safeDisplayName(
+  config.descriptionAr || `شاي ومخبوزات طازجة بجودة عالية في ${brandNameAr} في ${businessLocality}.`,
+);
+await writeFile(
+  resolve(root, "client/public/tenant-seo-config.json"),
+  JSON.stringify({ name: brandNameAr, description: descriptionAr, locality: businessLocality }, null, 2),
+  "utf8",
+);
 
 const color = config.primaryColor.toLowerCase();
 const rgb = [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16) / 255);
@@ -329,8 +337,33 @@ html = html.replace(
   /<body(?:\s[^>]*)?>/i,
   match => `${match}\n<!-- qirox-splash:start -->${splashMarkup({ ...config, ...brandingAssets })}<!-- qirox-splash:end -->`,
 );
-html = html.replace(/(<title[^>]*>)[\s\S]*?(<\/title>)/i, `$1${brandNameEn.replace(/[<>&\"']/g, "")}$2`);
-html = html.replace(/(<meta[^>]+(?:name|property)=['\"](?:description|og:title|og:description|twitter:title|twitter:description)['\"][^>]*content=['\"])[^'\"]*(['\"])/gi, `$1${brandNameEn.replace(/[<>&\"']/g, "")}$2`);
+const escapeHtmlAttribute = value => String(value)
+  .replace(/&/g, "&amp;")
+  .replace(/"/g, "&quot;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
+const pageTitle = `${brandNameAr} | شاي ومخبوزات طازجة في ${businessLocality}`;
+function setMetaTag(attribute, key, value) {
+  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const matcher = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${escapedKey}["'])[^>]*>`, "i");
+  const tag = `<meta ${attribute}="${escapeHtmlAttribute(key)}" content="${escapeHtmlAttribute(value)}">`;
+  if (matcher.test(html)) html = html.replace(matcher, tag);
+  else html = html.replace(/<\/head>/i, `${tag}\n</head>`);
+}
+html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttribute(pageTitle)}</title>`);
+setMetaTag("name", "title", pageTitle);
+setMetaTag("name", "description", descriptionAr);
+setMetaTag("name", "author", brandNameAr);
+setMetaTag("name", "application-name", brandNameAr);
+setMetaTag("name", "apple-mobile-web-app-title", brandNameAr);
+setMetaTag("name", "theme-color", color);
+setMetaTag("property", "og:title", pageTitle);
+setMetaTag("property", "og:description", descriptionAr);
+setMetaTag("property", "og:site_name", brandNameAr);
+setMetaTag("property", "og:image", "/tenant-og.jpg");
+setMetaTag("name", "twitter:title", pageTitle);
+setMetaTag("name", "twitter:description", descriptionAr);
+setMetaTag("name", "twitter:image", "/tenant-og.jpg");
 await writeFile(htmlPath, html);
 const mainPath = resolve(root, "client/src/main.tsx");
 let main = await readFile(mainPath, "utf8");

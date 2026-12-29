@@ -27,6 +27,7 @@ import {
 } from "./db-manager";
 import { qiroxSiteControl } from "./qirox-site-control";
 import { registerQiroxDataApi } from "./qirox-data-api";
+import { createRobotsTxt, createSitemapXml } from "./seo";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -609,6 +610,23 @@ app.use((req, res, next) => {
   app.use(saasFeatureGate);
   const server = await registerRoutes(app);
   registerQiroxDataApi(app);
+
+  app.get("/robots.txt", (req, res) => {
+    res.type("text/plain").send(createRobotsTxt(req));
+  });
+  app.get("/sitemap.xml", (req, res) => {
+    const sitemap = createSitemapXml(req);
+    if (!sitemap) {
+      const status = app.get("env") === "production" ? 503 : 404;
+      res.status(status).type("text/plain").send(
+        status === 503
+          ? "A public production URL is required before generating the sitemap."
+          : "The sitemap is generated after production publishing.",
+      );
+      return;
+    }
+    res.type("application/xml").send(sitemap);
+  });
 
   // 404 guard for unknown /api/* paths — must come BEFORE Vite SPA fallback
   // so unmatched API routes return JSON 404 instead of being swallowed by index.html

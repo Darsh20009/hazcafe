@@ -6,6 +6,7 @@ import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
+import { injectSeoMetadata } from "./seo";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -99,7 +100,7 @@ export async function setupVite(app: Express, server: Server) {
       if (isStaffPath(url)) {
         template = injectStaffManifest(template);
       }
-      const page = await vite.transformIndexHtml(url, template);
+      const page = injectSeoMetadata(await vite.transformIndexHtml(url, template), req);
       res.status(200).set({ 
         "Content-Type": "text/html",
         "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
@@ -129,6 +130,7 @@ export function serveStatic(app: Express) {
 
   app.use(
     express.static(distPath, {
+      index: false,
       setHeaders: (res, filePath) => {
         const normalized = filePath.replace(/\\/g, "/");
 
@@ -160,16 +162,8 @@ export function serveStatic(app: Express) {
       "Surrogate-Control": "no-store"
     });
     const indexPath = path.resolve(distPath, "index.html");
-    if (isStaffPath(req.originalUrl)) {
-      try {
-        let html = fs.readFileSync(indexPath, "utf-8");
-        html = injectStaffManifest(html);
-        res.set("Content-Type", "text/html").end(html);
-      } catch {
-        res.sendFile(indexPath);
-      }
-    } else {
-      res.sendFile(indexPath);
-    }
+    let html = fs.readFileSync(indexPath, "utf-8");
+    if (isStaffPath(req.originalUrl)) html = injectStaffManifest(html);
+    res.type("html").send(injectSeoMetadata(html, req));
   });
 }
