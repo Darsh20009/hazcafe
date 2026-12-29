@@ -4,12 +4,46 @@ import { splashMarkup } from "./splash-screen.mjs";
 
 const root = process.cwd();
 const required = ["businessName", "commercialRegNumber", "primaryColor"];
-let config;
-try {
-  config = JSON.parse(process.env.BUSINESS_CONFIG_JSON || "");
-} catch {
-  throw new Error("BUSINESS_CONFIG_JSON must be raw JSON without backslashes, code fences, or outer quotes");
+function parseBusinessConfig(value) {
+  const pending = [String(value || "").replace(/^\uFEFF/, "").trim()];
+  const seen = new Set();
+  if (!pending[0]) throw new Error("BUSINESS_CONFIG_JSON is required");
+
+  while (pending.length && seen.size < 16) {
+    const candidate = pending.shift().trim();
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+
+    try {
+      const parsed = JSON.parse(candidate);
+      if (typeof parsed === "string") {
+        pending.push(parsed);
+        continue;
+      }
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+    } catch {}
+
+    const unfenced = candidate
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+    if (unfenced !== candidate) pending.push(unfenced);
+
+    const unquoted = candidate.replace(/^["']([\s\S]*)["']$/, "$1").trim();
+    if (unquoted !== candidate) pending.push(unquoted);
+
+    const firstBrace = candidate.indexOf("{");
+    const lastBrace = candidate.lastIndexOf("}");
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      pending.push(candidate.slice(firstBrace, lastBrace + 1));
+    }
+
+    const unescaped = candidate.replace(/\\+"/g, '"').replace(/\\\\/g, "\\");
+    if (unescaped !== candidate) pending.push(unescaped);
+  }
+  throw new Error("BUSINESS_CONFIG_JSON must contain a JSON object or a JSON-encoded object string");
 }
+const config = parseBusinessConfig(process.env.BUSINESS_CONFIG_JSON);
 if (!config || typeof config !== "object" || required.some((key) => !String(config[key] || "").trim())) {
   throw new Error("BUSINESS_CONFIG_JSON must include businessName, commercialRegNumber and primaryColor");
 }
