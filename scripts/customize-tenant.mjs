@@ -4,26 +4,11 @@ import { splashMarkup } from "./splash-screen.mjs";
 
 const root = process.cwd();
 const required = ["businessName", "commercialRegNumber", "primaryColor"];
-const parseConfig = (value) => {
-  let parsed = JSON.parse(value);
-  if (typeof parsed === "string") parsed = JSON.parse(parsed);
-  return parsed;
-};
 let config;
 try {
-  const rawConfig = process.env.BUSINESS_CONFIG_JSON || "";
-  try {
-    config = parseConfig(rawConfig);
-  } catch (firstError) {
-    try {
-      config = parseConfig(rawConfig.replace(/\\"/g, '"'));
-    } catch {
-      throw firstError;
-    }
-  }
-} catch (error) {
-  const detail = error instanceof SyntaxError ? error.message : "invalid JSON";
-  throw new Error(`BUSINESS_CONFIG_JSON must contain valid JSON (${detail})`);
+  config = JSON.parse(process.env.BUSINESS_CONFIG_JSON || "");
+} catch {
+  throw new Error("BUSINESS_CONFIG_JSON must be raw JSON without backslashes, code fences, or outer quotes");
 }
 if (!config || typeof config !== "object" || required.some((key) => !String(config[key] || "").trim())) {
   throw new Error("BUSINESS_CONFIG_JSON must include businessName, commercialRegNumber and primaryColor");
