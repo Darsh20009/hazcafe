@@ -31,7 +31,7 @@ import { registerQiroxDataApi } from "./qirox-data-api";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const MONGODB_URI = process.env.MONGODB_URI;
+let MONGODB_URI = process.env.MONGODB_URI;
 const TENANT_ID = process.env.TENANT_ID;
 const PROJECT_PLAN_TIER = process.env.PROJECT_PLAN_TIER;
 if (!TENANT_ID) throw new Error("TENANT_ID is required for tenant isolation");
@@ -63,8 +63,20 @@ if (!isValidBusinessConfig(businessConfig)) {
 }
 process.env.BUSINESS_CONFIG_JSON = JSON.stringify(businessConfig);
 if (!MONGODB_URI) throw new Error("MONGODB_URI environment variable is required");
-const configuredDatabase = new URL(MONGODB_URI).pathname.replace(/^\/+/, "").split("/")[0];
-if (!configuredDatabase) throw new Error("MONGODB_URI must include this customer's database name in the path");
+let configuredDatabase = new URL(MONGODB_URI).pathname.replace(/^\/+/, "").split("/")[0];
+if (!configuredDatabase) {
+  const databaseName = String(businessConfig.databaseName || "haz_cafe");
+  if (!/^[a-zA-Z0-9_-]{1,63}$/.test(databaseName)) {
+    throw new Error("The configured tenant database name must use 1-63 letters, numbers, underscores, or hyphens");
+  }
+  const queryIndex = MONGODB_URI.indexOf("?");
+  const connectionBase = queryIndex === -1 ? MONGODB_URI : MONGODB_URI.slice(0, queryIndex);
+  const query = queryIndex === -1 ? "" : MONGODB_URI.slice(queryIndex);
+  MONGODB_URI = `${connectionBase.replace(/\/+$/, "")}/${databaseName}${query}`;
+  process.env.MONGODB_URI = MONGODB_URI;
+  configuredDatabase = databaseName;
+  console.warn(`[startup] MONGODB_URI omitted a database name; using the dedicated tenant database "${databaseName}".`);
+}
 if (/qirox/i.test(configuredDatabase)) throw new Error("MONGODB_URI cannot target the reserved shared Qirox database");
 
 // Track database connection status
