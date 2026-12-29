@@ -7,8 +7,9 @@ const required = ["businessName", "commercialRegNumber", "primaryColor"];
 let config;
 try {
   config = JSON.parse(process.env.BUSINESS_CONFIG_JSON || "");
-} catch {
-  throw new Error("BUSINESS_CONFIG_JSON must contain valid JSON");
+} catch (error) {
+  const detail = error instanceof SyntaxError ? error.message : "invalid JSON";
+  throw new Error(`BUSINESS_CONFIG_JSON must contain valid JSON (${detail})`);
 }
 if (!config || typeof config !== "object" || required.some((key) => !String(config[key] || "").trim())) {
   throw new Error("BUSINESS_CONFIG_JSON must include businessName, commercialRegNumber and primaryColor");
