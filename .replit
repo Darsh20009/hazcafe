@@ -37,5 +37,9 @@ TENANT_ID = "1234567890"
 PROJECT_PLAN_TIER = "pro"
 
 [[ports]]
+localPort = 5000
+externalPort = 5000
+
+[[ports]]
 localPort = 5001
 externalPort = 80
