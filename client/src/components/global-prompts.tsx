@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Bell, Smartphone, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { brand } from "@/lib/brand";
 import { useTranslate } from "@/lib/useTranslate";
 import { subscribeToPush } from "@/lib/push-utils";

@@ -44,9 +44,9 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <!-- Primary Meta Tags -->
-    <title>Restaurant</title>
+    <title>مقهى حاز</title>
     <meta name="title" content="BLACK ROSE CAFE | اطلب مشروبك المفضل">
-    <meta name="description" content="">
+    <meta name="description" content="مقهى حاز">
     <meta name="keywords" content="BLACK ROSE, قهوة, كافيه, طلب قهوة, نقاط ولاء, مشروبات, coffee, cafe, loyalty, delivery">
     <meta name="author" content="BLACK ROSE">
     <meta name="robots" content="index, follow">
@@ -56,8 +56,8 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.blackrose.com.sa/">
-    <meta property="og:title" content="">
-    <meta property="og:description" content="">
+    <meta property="og:title" content="مقهى حاز">
+    <meta property="og:description" content="مقهى حاز">
     <meta property="og:image" content="https://www.blackrose.com.sa/logo-512.png">
     <meta property="og:locale" content="ar_SA">
     <meta property="og:site_name" content="BLACK ROSE CAFE">
@@ -65,8 +65,8 @@
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.blackrose.com.sa/">
-    <meta property="twitter:title" content="">
-    <meta property="twitter:description" content="">
+    <meta property="twitter:title" content="مقهى حاز">
+    <meta property="twitter:description" content="مقهى حاز">
     <meta property="twitter:image" content="https://www.blackrose.com.sa/logo-512.png">
     
     <!-- PWA Meta Tags -->
@@ -112,7 +112,7 @@
     
     <!-- Meta Tags for SEO -->
     <meta name="theme-color" content="#BE1845">
-    <meta name="description" content="">
+    <meta name="description" content="مقهى حاز">
     
     <!-- Safari Pinned Tab -->
     <link rel="mask-icon" href="/logo.png" color="#BE1845">
@@ -239,6 +239,31 @@
     </style>
   </head>
   <body>
+<!-- qirox-splash:start -->
+    <style>
+      .qirox-app-splash { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: #fdeadb; opacity: 1; transition: opacity 240ms ease; }
+      .qirox-app-splash[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+      .qirox-app-splash__logo { width: min(86vw, 420px); height: min(90vh, 720px); object-fit: contain; }
+      .qirox-app-splash__name { color: #fff; font: 700 1.5rem/1.2 system-ui, sans-serif; text-align: center; }
+      @media (prefers-reduced-motion: reduce) { .qirox-app-splash { transition: none; } }
+    </style>
+    <div class="qirox-app-splash" id="qirox-app-splash" role="status" aria-live="polite" aria-label="مقهى حاز">
+      <img class="qirox-app-splash__logo" src="/tenant-splash.webp" alt="">
+    </div>
+    <script>
+      (() => {
+        const splash = document.getElementById("qirox-app-splash");
+        if (!splash) return;
+        const hide = () => {
+          splash.setAttribute("aria-hidden", "true");
+          window.setTimeout(() => splash.remove(), 260);
+        };
+        document.addEventListener("qirox:app-ready", hide, { once: true });
+        window.setTimeout(hide, 8000);
+      })();
+    </script><!-- qirox-splash:end -->
+
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     

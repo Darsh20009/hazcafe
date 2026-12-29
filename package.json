@@ -1,7 +1,7 @@
 {
-  "name": "restaurant-haz",
+  "name": "restaurant-tenant",
   "version": "1.0.0",
-  "description": "haz restaurant management system",
+  "description": "مقهى حاز restaurant management system",
   "type": "module",
   "license": "MIT",
   "scripts": {

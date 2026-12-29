@@ -540,7 +540,7 @@ function getOrderStatusMessage(status: string, orderNumber: string): string {
 // Maileroo Email Configuration - DISABLED IN FAVOR OF TURBOSMTP
 /*
 const mailerooApiKey = process.env.MAILEROO_API_KEY;
-const mailerooUser = process.env.MAILEROO_USER || 'cafe@Restaurant.com.sa';
+const mailerooUser = process.env.MAILEROO_USER || 'cafe@مقهى حاز.com.sa';
 */
 
 // Set transporter to null to satisfy the rest of the code that might reference it
@@ -582,7 +582,7 @@ function generateInvoiceHTML(invoiceNumber: string, data: any): string {
     <body>
       <div class="container">
         <div class="header">
-          <h1>Restaurant</h1>
+          <h1>مقهى حاز</h1>
           <p>فاتورة ضريبية</p>
         </div>
         
@@ -619,8 +619,8 @@ function generateInvoiceHTML(invoiceNumber: string, data: any): string {
         </div>
 
         <div class="footer">
-          <p>شكراً لتعاملك معنا | تم إصدار هذه الفاتورة من نظام Restaurant</p>
-          <p>© 2026 Restaurant - جميع الحقوق محفوظة</p>
+          <p>شكراً لتعاملك معنا | تم إصدار هذه الفاتورة من نظام مقهى حاز</p>
+          <p>© 2026 مقهى حاز - جميع الحقوق محفوظة</p>
         </div>
       </div>
     </body>
@@ -686,7 +686,7 @@ import { PrintJobModel } from "./models";
 function getAppBaseUrl(req?: import("express").Request): string {
   if (process.env.SITE_URL) return process.env.SITE_URL;
   if (req) return `${req.protocol}://${req.get('host')}`;
-  return `https://Restaurant.com.sa`;
+  return `https://مقهى حاز.com.sa`;
 }
 
 function generateOrderNotificationSVG(
@@ -769,7 +769,7 @@ function generateOrderNotificationSVG(
   <circle cx="880" cy="70" r="180" fill="#ffffff" fill-opacity="0.02"/>
   <circle cx="100" cy="460" r="130" fill="#ffffff" fill-opacity="0.02"/>
   <circle cx="500" cy="-40" r="240" fill="#7FD4A8" fill-opacity="0.03"/>
-  <text x="48" y="56" font-family="Arial,sans-serif" font-size="26" fill="#7FD4A8" font-weight="bold" letter-spacing="2">Restaurant</text>
+  <text x="48" y="56" font-family="Arial,sans-serif" font-size="26" fill="#7FD4A8" font-weight="bold" letter-spacing="2">مقهى حاز</text>
   ${orderTypeBadgeEl}
   <line x1="48" y1="72" x2="952" y2="72" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
   <text x="500" y="220" text-anchor="middle" font-family="Segoe UI Emoji,Apple Color Emoji,Arial" font-size="100">${cfg.icon}</text>
@@ -1718,7 +1718,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         config = await BusinessConfigModel.create({
           tenantId,
           tradeNameAr: "بلاك روز",
-          tradeNameEn: "Restaurant",
+          tradeNameEn: "مقهى حاز",
           activityType: "both",
           isFoodEnabled: true,
           isDrinksEnabled: true,
@@ -2284,7 +2284,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const branchName = branch ? branch.nameAr : "فرع غير معروف";
 
       // Use production domain for QR codes so they work after deployment
-      const PRODUCTION_DOMAIN = "https://www.Restaurant.com.sa";
+      const PRODUCTION_DOMAIN = "https://www.مقهى حاز.com.sa";
       const tableUrl = `${PRODUCTION_DOMAIN}/table-menu/${table.qrToken}`;
 
       res.json({
@@ -3048,7 +3048,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       if (!pg || pg.qahwaCardEnabled !== false) {
-        allMethods.push({ id: 'qahwa-card', nameAr: 'بطاقة بلاك روز', nameEn: 'Restaurant Card', details: 'ادفع ببطاقة الولاء', icon: 'fas fa-gift' });
+        allMethods.push({ id: 'qahwa-card', nameAr: 'بطاقة بلاك روز', nameEn: 'مقهى حاز Card', details: 'ادفع ببطاقة الولاء', icon: 'fas fa-gift' });
       }
 
       // STC Pay — only show if explicitly enabled
@@ -3621,7 +3621,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
               billing_data: {
                 first_name: (customerName || 'Guest').split(' ')[0] || 'Guest',
                 last_name: (customerName || 'Guest').split(' ').slice(1).join(' ') || 'Guest',
-                email: customerEmail || 'guest@Restaurant.com.sa',
+                email: customerEmail || 'guest@مقهى حاز.com.sa',
                 phone_number: customerPhone || '0500000000',
                 street: 'N/A', building: 'N/A', floor: 'N/A',
                 apartment: 'N/A', city: 'Yanbu', country: 'SAU',
@@ -3630,7 +3630,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
               customer: {
                 first_name: (customerName || 'Guest').split(' ')[0] || 'Guest',
                 last_name: (customerName || 'Guest').split(' ').slice(1).join(' ') || 'Guest',
-                email: customerEmail || 'guest@Restaurant.com.sa',
+                email: customerEmail || 'guest@مقهى حاز.com.sa',
                 phone_number: customerPhone || '0500000000',
               },
               extras: { order_ref: orderId || internalSessionId },
@@ -10413,7 +10413,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
               const { sendOrderNotificationEmail } = await import("./mail-service");
               await sendOrderNotificationEmail(
                 customerEmail,
-                customerName || 'عميل Restaurant',
+                customerName || 'عميل مقهى حاز',
                 updatedOrder.orderNumber,
                 status,
                 parseFloat(updatedOrder.totalAmount.toString()),
@@ -10864,7 +10864,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const wwdrRaw    = process.env.APPLE_WWDR_PEM      || readPemFile("wwdr.pem");
       const certRaw    = process.env.APPLE_SIGNER_CERT_PEM || readPemFile("signer_cert.pem");
       const keyRaw     = process.env.APPLE_SIGNER_KEY_PEM  || readPemFile("signer_key.pem");
-      const passTypeId = process.env.APPLE_PASS_TYPE_ID  || "pass.Restaurant.com.sa";
+      const passTypeId = process.env.APPLE_PASS_TYPE_ID  || "pass.مقهى حاز.com.sa";
       const teamId     = process.env.APPLE_TEAM_ID       || "V4K6RM59LS";
       const keyPhrase  = process.env.APPLE_KEY_PASSPHRASE;
 
@@ -10928,8 +10928,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         passTypeIdentifier: passTypeId,
         serialNumber: `BR-${rawDigits.slice(-9)}-${Date.now().toString(36).toUpperCase()}`,
         teamIdentifier: teamId,
-        organizationName: "Restaurant",
-        description: `بطاقة ولاء Restaurant`,
+        organizationName: "مقهى حاز",
+        description: `بطاقة ولاء مقهى حاز`,
         logoText: "",
         backgroundColor: "rgb(13, 13, 13)",
         foregroundColor: "rgb(245, 245, 245)",
@@ -19297,7 +19297,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         lines: req.body.lines,
         notes: req.body.notes,
         issuedBy,
-        sellerName: req.body.sellerName || "Restaurant",
+        sellerName: req.body.sellerName || "مقهى حاز",
         sellerVatNumber: req.body.sellerVatNumber || "311234567890003",
       });
       res.json({ success: true, invoice: serializeDoc(invoice) });
@@ -20407,7 +20407,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const BOM = '\uFEFF';
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-      res.setHeader('Content-Disposition', `attachment; filename="Restaurant-accounting-${period}.csv"`);
+      res.setHeader('Content-Disposition', `attachment; filename="مقهى حاز-accounting-${period}.csv"`);
       res.send(BOM + csvRows.join('\n'));
     } catch (error) {
       console.error("[ACCOUNTING EXPORT] Error:", error);
@@ -21081,7 +21081,7 @@ ${topItems.map((item, i) => `  ${i + 1}. ${item[0]}: ${item[1].count} طلب (${
         businessContext = "لم تتوفر بيانات المبيعات الآن.";
       }
 
-      const systemPrompt = `أنت مساعد ذكاء اصطناعي متخصص لإدارة المقاهي والمطاعم، تعمل لصالح نظام Restaurant.
+      const systemPrompt = `أنت مساعد ذكاء اصطناعي متخصص لإدارة المقاهي والمطاعم، تعمل لصالح نظام مقهى حاز.
 أنت خبير في:
 - تحليل المبيعات والأرباح
 - تحسين قائمة الطعام والتسعير
@@ -21480,7 +21480,7 @@ ${existingIngredients ? `المكونات الحالية: ${existingIngredients}
   });
 
   // ─── QIROX Studio External API Proxy ───────────────────────────────────────
-  const QIROX_STUDIO_BASE = "https://www.Restaurant.com.sa/api/v1";
+  const QIROX_STUDIO_BASE = "https://www.مقهى حاز.com.sa/api/v1";
   const qiroxStudioHeaders = () => ({
     Authorization: `Bearer ${process.env.QIROX_STUDIO_API_KEY || ""}`,
     "Content-Type": "application/json",
@@ -21492,13 +21492,13 @@ ${existingIngredients ? `المكونات الحالية: ${existingIngredients}
         headers: qiroxStudioHeaders(),
       });
       if (!response.ok) {
-        return res.status(response.status).json({ error: `Restaurant Studio API error: ${response.statusText}` });
+        return res.status(response.status).json({ error: `مقهى حاز Studio API error: ${response.statusText}` });
       }
       const data = await response.json();
       res.json(data);
     } catch (error: any) {
       console.error(`QIROX Studio proxy error (${endpoint}):`, error.message);
-      res.status(500).json({ error: "فشل الاتصال بـ Restaurant Studio API" });
+      res.status(500).json({ error: "فشل الاتصال بـ مقهى حاز Studio API" });
     }
   };
 
@@ -23094,7 +23094,7 @@ ${existingIngredients ? `المكونات الحالية: ${existingIngredients}
       const { WebhookModel } = await import("@shared/schema");
       const hook: any = await WebhookModel.findOne({ id: req.params.id }).lean();
       if (!hook) return res.status(404).json({ error: "Webhook not found" });
-      await publishEvent("webhook.test", { message: "This is a test event from Restaurant", timestamp: new Date().toISOString() }, hook.tenantId);
+      await publishEvent("webhook.test", { message: "This is a test event from مقهى حاز", timestamp: new Date().toISOString() }, hook.tenantId);
       res.json({ success: true, message: "Test event dispatched" });
     } catch (e: any) { res.status(500).json({ error: "Internal server error" }); }
   });
@@ -23898,7 +23898,7 @@ ${existingIngredients ? `المكونات الحالية: ${existingIngredients}
         )
       ).slice(0, 20).join('\n');
 
-      const systemPrompt = `أنت محلل مخزون ذكي لنظام Restaurant لإدارة المطاعم والكافيهات. 
+      const systemPrompt = `أنت محلل مخزون ذكي لنظام مقهى حاز لإدارة المطاعم والكافيهات.
 مهمتك تحليل بيانات المخزون واكتشاف: الهدر غير الطبيعي، السرقة المحتملة، نفاد المواد، والمشتريات الموصى بها.
 كن دقيقاً وعملياً. قدم أرقاماً واضحة وتوصيات قابلة للتنفيذ.`;
 
@@ -23967,7 +23967,7 @@ ${existingIngredients ? `المكونات الحالية: ${existingIngredients}
 - عدد الطلبات (30ي): ${orders30d.length} | (7ي): ${orders7d.length}
 - مواد منخفضة المخزون: ${lowStockItems || 'لا يوجد'}`;
 
-      const systemPrompt = `أنت مستشار أعمال ذكي (CEO AI) لنظام Restaurant. تحلل بيانات الكافيه وتجيب على أسئلة المدير بدقة ووضوح.
+      const systemPrompt = `أنت مستشار أعمال ذكي (CEO AI) لنظام مقهى حاز. تحلل بيانات الكافيه وتجيب على أسئلة المدير بدقة ووضوح.
 استخدم الأرقام والبيانات المقدمة لك. كن عملياً وحاسماً في توصياتك.`;
 
       const history = req.body.history || [];
@@ -24213,7 +24213,7 @@ ${existingIngredients ? `المكونات الحالية: ${existingIngredients}
         BusinessConfigModel.findOne({ tenantId }).lean(),
       ]);
 
-      const businessName = (config as any)?.businessName || "Restaurant";
+      const businessName = (config as any)?.businessName || "مقهى حاز";
       const systemPrompt = `أنت مساعد ذكي للموظفين في ${businessName}. اسمك "مساعد ${businessName} الذكي".
 
 المنتجات المتاحة (${items.length} منتج):
@@ -24290,7 +24290,7 @@ ${items.map((i: any) => `• ${i.nameAr}${i.nameEn ? ` (${i.nameEn})` : ""}: ${i
       const expByCat: Record<string, number> = {};
       for (const e of expenses as any[]) { expByCat[e.category] = (expByCat[e.category] || 0) + (e.totalAmount || 0); }
 
-      const systemPrompt = `أنت مدقق حسابات قانوني ومستشار مالي محترف لنظام Restaurant.
+      const systemPrompt = `أنت مدقق حسابات قانوني ومستشار مالي محترف لنظام مقهى حاز.
 
 ملخص البيانات المالية:
 ━━━━━━━━━━━━━━━━━━━━━━
@@ -24491,7 +24491,7 @@ ${revenueLines}
   // GET /api/v1 — discovery endpoint (no auth)
   app.get("/api/v1", (_req, res) => {
     res.json({
-      name: "Restaurant Open API",
+      name: "مقهى حاز Open API",
       version: "1.0",
       authentication: "Bearer qrx_live_... or qrx_test_...",
       docs: "/manager/ecosystem",

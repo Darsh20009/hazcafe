@@ -14,7 +14,7 @@ import { useTranslate } from "@/lib/useTranslate";
 import { useTranslation } from "react-i18next";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { isCapacitorNative, getServerUrl } from "@/lib/server-url";
 
 export default function MyCardPage() {

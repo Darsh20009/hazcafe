@@ -5,7 +5,7 @@ import { CheckCircle2, ChevronRight, ChevronLeft, Palette, LayoutDashboard, Spar
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { brand } from "@/lib/brand";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 
 // ── Step definitions ─────────────────────────────────────────────────────────
 type WizardStep = "welcome" | "dashboard" | "branding" | "done";
@@ -19,7 +19,7 @@ export default function AdminSetupWizard() {
 
   const [step, setStep] = useState<WizardStep>("welcome");
   const [dashStyle, setDashStyle] = useState<"detailed" | "simple">("detailed");
-  const [brandName, setBrandName] = useState(brand.nameAr);
+  const [brandName, setBrandName] = useState<string>(brand.nameAr);
 
   const tc = (ar: string, en: string) => (isAr ? ar : en);
   const stepIndex = STEPS.indexOf(step);

@@ -35,3 +35,7 @@ outputType = "webview"
 [userenv.shared]
 TENANT_ID = "1234567890"
 PROJECT_PLAN_TIER = "pro"
+
+[[ports]]
+localPort = 5001
+externalPort = 80

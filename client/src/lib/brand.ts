@@ -32,34 +32,34 @@ export const brand = {
   // ───────────────────────────────────────────────────────────────────────
 
   /** Full system name in English — shown in headers, titles, receipts, emails */
-  nameEn: "Restaurant",
+  nameEn: "مقهى حاز",
 
   /** Full system name in Arabic — shown in Arabic UI, receipts, notifications */
-  nameAr: "المطعم",
+  nameAr: "مقهى حاز",
 
   /** Short display name used in tight spaces (PWA label, browser tab) */
-  shortNameEn: "Restaurant",
+  shortNameEn: "مقهى حاز",
 
   /** Short display name in Arabic */
-  shortNameAr: "المطعم",
+  shortNameAr: "مقهى حاز",
 
   /** Internal system/platform brand — shown in the admin/staff panel header */
-  platformNameEn: "Restaurant",
+  platformNameEn: "مقهى حاز",
 
   /** Internal platform name in Arabic */
-  platformNameAr: "المطعم",
+  platformNameAr: "مقهى حاز",
 
   /** Tagline shown under the logo in customer-facing screens */
-  taglineEn: "",
+  taglineEn: "Authentic flavor, quality in every detail",
 
   /** Tagline in Arabic */
-  taglineAr: "",
+  taglineAr: "نكهة أصيلة .. بجودة عالية",
 
   /** One-line marketing description (used in meta tags, manifests) */
-  descriptionEn: "",
+  descriptionEn: "Enjoy the finest tea and fresh pastries",
 
   /** Arabic marketing description */
-  descriptionAr: "",
+  descriptionAr: "استمتع بأفضل أنواع الشاي والمخبوزات الطازجة",
 
   /** Keywords for SEO meta tag */
   keywords: "restaurant, cafe, menu",
@@ -72,28 +72,37 @@ export const brand = {
   // ───────────────────────────────────────────────────────────────────────
 
   /** Main customer-facing logo (used in customer app, receipts, loyalty card, QR cards) */
-  logoCustomer: "/tenant-logo.svg",
+  logoCustomer: "/tenant-logo.webp",
 
   /** Staff/employee portal logo (used in sidebars, login screens, employee app) */
-  logoStaff: "/tenant-logo.svg",
+  logoStaff: "/tenant-logo.webp",
+
+  /** Customer storefront hero image */
+  heroImageUrl: "/tenant-hero.webp",
+
+  /** Secondary customer storefront banner */
+  bannerImageUrl: "/tenant-banner.webp",
+
+  /** Startup splash artwork */
+  splashImageUrl: "/tenant-splash.webp",
 
   /** Favicon (browser tab icon) */
-  favicon: "/tenant-mark.svg",
+  favicon: "/tenant-logo.webp",
 
   /** Apple touch icon (iOS home screen) */
-  appleTouchIcon: "/tenant-mark.svg",
+  appleTouchIcon: "/tenant-logo.webp",
 
   /** Logo URL for imported asset (Vite @assets path) — used in TSX files with import */
-  logoAssetCustomer: "/tenant-logo.svg",
+  logoAssetCustomer: "/tenant-logo.webp",
 
   /** Staff logo asset path */
-  logoAssetStaff: "/tenant-logo.svg",
+  logoAssetStaff: "/tenant-logo.webp",
 
   /** Logo URL for email templates (must be absolute/public URL) */
-  logoEmailUrl: "",
+  logoEmailUrl: "/tenant-logo.webp",
 
   /** Open Graph / social share image */
-  ogImageUrl: "",
+  ogImageUrl: "/tenant-hero.webp",
 
 
   // ───────────────────────────────────────────────────────────────────────
@@ -104,18 +113,18 @@ export const brand = {
   colors: {
     /** Primary brand color — QIROX Purple (Foodics-style) */
     primary: {
-      h: 262,
-      s: 83,
-      l: 58,
-      hex: "#24433e",
+      h: 26,
+      s: 89,
+      l: 93,
+      hex: "#fdeadb",
     },
 
     /** Lighter primary variant (hover states) */
     primaryLight: {
-      h: 262,
-      s: 78,
-      l: 68,
-      hex: "#24433e",
+      h: 26,
+      s: 84,
+      l: 96,
+      hex: "#fdeadb",
     },
 
     /** App background — pure white */
@@ -123,23 +132,23 @@ export const brand = {
       h: 0,
       s: 0,
       l: 100,
-      hex: "#24433e",
+      hex: "#ffffff",
     },
 
     /** Card/surface color */
     surface: {
       h: 0,
       s: 0,
-      l: 7,
-      hex: "#24433e",
+      l: 100,
+      hex: "#ffffff",
     },
 
     /** Text accent (headings, active items) */
     accent: {
-      h: 345,
-      s: 75,
-      l: 65,
-      hex: "#24433e",
+      h: 26,
+      s: 89,
+      l: 93,
+      hex: "#fdeadb",
     },
   },
 
@@ -149,7 +158,7 @@ export const brand = {
   // ───────────────────────────────────────────────────────────────────────
 
   /** Theme color used by browser chrome */
-  themeColor: "#24433e",
+  themeColor: "#fdeadb",
 
   /** Background color shown while PWA is loading */
   pwaBackgroundColor: "#ffffff",
@@ -179,9 +188,9 @@ export const brand = {
   //  BUSINESS INFO
   // ───────────────────────────────────────────────────────────────────────
 
-  commercialRegister: "",
+  commercialRegister: "4030516486",
   taxNumber: "",
-  registrationNumber: "",
+  registrationNumber: "4030516486",
   saudiBusinessUrl: "",
 
 

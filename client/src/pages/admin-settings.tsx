@@ -1442,8 +1442,8 @@ export default function AdminSettings() {
                 </SelectTrigger>
                 <SelectContent className="font-ibm-arabic">
                   <SelectItem value="cafe">{tc("نظام كافيه فقط","Café System Only")}</SelectItem>
-                  <SelectItem value="restaurant">{tc("نظام مطعم فقط","Restaurant System Only")}</SelectItem>
-                  <SelectItem value="both">{tc("نظام مطعم وكافيه معاً","Restaurant & Café System")}</SelectItem>
+                  <SelectItem value="restaurant">{tc("نظام مطعم فقط","مقهى حاز System Only")}</SelectItem>
+                  <SelectItem value="both">{tc("نظام مطعم وكافيه معاً","مقهى حاز & Café System")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

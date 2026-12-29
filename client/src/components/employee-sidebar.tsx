@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { LayoutDashboard, ShoppingCart, ClipboardList, Settings, LogOut, User, BarChart3, Warehouse, Wallet, ChefHat, Table, Coffee, Languages, Clock, Truck, Building2, Brain, Tag, Monitor, Bell, BookOpen, Sparkles, CreditCard, X, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Employee } from '@shared/schema';
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 import { brand } from "@/lib/brand";
 
 interface EmployeeSidebarProps {

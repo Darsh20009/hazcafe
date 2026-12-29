@@ -168,7 +168,7 @@ export function useOrderWebSocket({
               if (Notification.permission === 'granted' && window.location.pathname !== '/employee/orders') {
                 const n = new Notification(message.title || 'طلب جديد', {
                   body: message.body || `طلب جديد بقيمة ${message.order?.totalAmount} ر.س`,
-                  icon: '/logo.png',
+                  icon: "/tenant-logo.webp",
                   tag: 'new-order',
                   requireInteraction: true,
                 });
@@ -182,7 +182,7 @@ export function useOrderWebSocket({
               if (Notification.permission === 'granted') {
                 const n = new Notification(message.title, {
                   body: message.body,
-                  icon: '/logo.png',
+                  icon: "/tenant-logo.webp",
                   tag: 'remote-alert',
                   requireInteraction: true
                 });

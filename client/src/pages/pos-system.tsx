@@ -43,7 +43,7 @@ import { useNotifications } from "@/hooks/use-notifications";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { queueOfflineOrder, syncOfflineOrders, countPendingOrders } from "@/lib/offline-queue";
 import type { CoffeeItem, Order, Table, Employee } from "@shared/schema";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { 
   printTaxInvoice, 
   buildReceiptPreviewHtml,

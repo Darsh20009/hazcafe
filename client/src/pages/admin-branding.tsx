@@ -11,7 +11,7 @@ import {
   Upload, Image, Palette, Type, Globe, Phone, Mail,
   Save, RefreshCw, Eye, Building2, CheckCircle2, Paintbrush
 } from "lucide-react";
-import qiroxLogo from "@assets/QIROX_LOGO_1768660955394.png";
+const qiroxLogo = "/tenant-logo.webp";
 
 // Load saved branding from localStorage (overrides brand.ts defaults at runtime)
 function loadBranding() {

@@ -1,4 +1,4 @@
-import cardFrame from "@assets/Screenshot_2026-04-23_at_2.48.53_AM_1776901738354.png";
+const cardFrame = "/tenant-card.svg";
 import SarIcon from "@/components/sar-icon";
 
 interface BlackRoseCardProps {

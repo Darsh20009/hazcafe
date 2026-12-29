@@ -177,8 +177,8 @@ const TahalyliPage = lazy(() => import("@/pages/tahalyli"));
 const CurbsidePage = lazy(() => import("@/pages/curbside"));
 const GeneralCheckin = lazy(() => import("@/pages/general-checkin"));
 const OnboardingPage = lazy(() => import("@/pages/onboarding"));
-import blackroseLogo from "@assets/blackrose-logo.png";
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
+const blackroseLogoStaff = "/tenant-logo.webp";
 import { brand } from "@/lib/brand";
 
 const PageLoader = () => (

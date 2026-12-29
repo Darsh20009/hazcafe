@@ -4,10 +4,10 @@ let transporter: any = null;
 let transporterInitialized = false;
 
 // ─── Brand helpers ────────────────────────────────────────────────────────────
-const BRAND_NAME = "Restaurant";
+const BRAND_NAME = "مقهى حاز";
 const BRAND_COLOR = "#BE1845";
 const BRAND_SECONDARY = "#1a1a1a";
-const LOGO_URL = "https://raw.githubusercontent.com/Darsh20009/Restaurant-cafe/main/client/public/logo.png";
+const LOGO_URL = "https://raw.githubusercontent.com/Darsh20009/مقهى حاز-cafe/main/client/public/logo.png";
 const from = () => `"${BRAND_NAME}" <${process.env.SMTP_FROM || "info@qirox.online"}>`;
 
 // ─── Email base template ──────────────────────────────────────────────────────
@@ -182,7 +182,7 @@ export async function sendOrderNotificationEmail(
       </div>
       ${itemsHtml}
       <p style="background:#f0f9f0;border-right:4px solid ${s.color};padding:14px;border-radius:4px;color:#333;">${s.msg}</p>
-      <div style="text-align:center;"><a class="btn" href="https://Restaurant.com.sa/track">تتبع طلبك</a></div>
+      <div style="text-align:center;"><a class="btn" href="https://مقهى حاز.com.sa/track">تتبع طلبك</a></div>
     `, `حالة طلبك: ${s.ar}`),
   });
 }
@@ -201,7 +201,7 @@ export async function sendWelcomeEmail(customerEmail: string, customerName: stri
         <li>📍 تتبع طلبك لحظة بلحظة</li>
         <li>🎁 الاستفادة من العروض الخاصة</li>
       </ul>
-      <div style="text-align:center;"><a class="btn" href="https://Restaurant.com.sa/menu">ابدأ طلبك الآن</a></div>
+      <div style="text-align:center;"><a class="btn" href="https://مقهى حاز.com.sa/menu">ابدأ طلبك الآن</a></div>
     `, "مرحباً بك في عائلتنا!"),
   });
 }
@@ -286,7 +286,7 @@ export async function sendLoyaltyPointsEmail(
         <p style="font-size:20px;font-weight:bold;color:#333;margin:12px 0 0;">${totalPoints} نقطة</p>
         <p style="color:#888;margin:4px 0;">إجمالي رصيدك</p>
       </div>
-      <div style="text-align:center;"><a class="btn" href="https://Restaurant.com.sa/loyalty">عرض بطاقتي</a></div>
+      <div style="text-align:center;"><a class="btn" href="https://مقهى حاز.com.sa/loyalty">عرض بطاقتي</a></div>
     `),
   });
 }
@@ -327,7 +327,7 @@ export async function sendPromotionEmail(
             <p style="margin:8px 0;font-size:28px;font-weight:bold;color:${BRAND_COLOR};">${discountCode}</p>
           </div>
         </div>` : ""}
-      <div style="text-align:center;"><a class="btn" href="https://Restaurant.com.sa/menu">تسوق الآن</a></div>
+      <div style="text-align:center;"><a class="btn" href="https://مقهى حاز.com.sa/menu">تسوق الآن</a></div>
     `),
   });
 }
@@ -388,7 +388,7 @@ export async function sendAbandonedCartEmail(customerEmail: string, customerName
       <h2>عربتك في انتظارك! 🛒</h2>
       <p>مرحباً ${customerName}،</p>
       <p>لاحظنا أنك أضفت أصنافاً لعربتك ولم تكمل الطلب. لا تدع قهوتك تبرد!</p>
-      <div style="text-align:center;"><a class="btn" href="https://Restaurant.com.sa/menu">أكمل طلبك الآن</a></div>
+      <div style="text-align:center;"><a class="btn" href="https://مقهى حاز.com.sa/menu">أكمل طلبك الآن</a></div>
     `),
   });
 }
@@ -439,14 +439,14 @@ export async function sendEmployeeWelcomeEmail(
       <p>يسعدنا انضمامك لفريق ${BRAND_NAME} بوظيفة <strong>${roleAr}</strong>.</p>
       <p>فيما يلي بيانات الدخول إلى بوابة الموظفين:</p>
       <div class="card">
-        <div class="row"><span class="label">رابط البوابة</span><span class="value"><a href="https://Restaurant.com.sa/employee">Restaurant.com.sa/employee</a></span></div>
+        <div class="row"><span class="label">رابط البوابة</span><span class="value"><a href="https://مقهى حاز.com.sa/employee">مقهى حاز.com.sa/employee</a></span></div>
         <div class="row"><span class="label">اسم المستخدم</span><span class="value" style="font-family:monospace;font-size:16px;">${username}</span></div>
         <div class="row"><span class="label">كلمة المرور المؤقتة</span><span class="value" style="font-family:monospace;font-size:16px;">${tempPassword}</span></div>
       </div>
       <p style="background:#fff3cd;border-right:4px solid #ffc107;padding:12px;border-radius:4px;color:#856404;">
         ⚠️ يُرجى تغيير كلمة المرور فور تسجيل دخولك لأول مرة.
       </p>
-      <div style="text-align:center;"><a class="btn" href="https://Restaurant.com.sa/employee">سجّل دخولك الآن</a></div>
+      <div style="text-align:center;"><a class="btn" href="https://مقهى حاز.com.sa/employee">سجّل دخولك الآن</a></div>
     `),
   });
 }
@@ -536,7 +536,7 @@ export async function sendAdminDailyReportEmail(report: {
       ${lowStockHtml}
 
       <div style="text-align:center;margin-top:24px;">
-        <a class="btn" href="https://Restaurant.com.sa/manager/dashboard">فتح لوحة التحكم</a>
+        <a class="btn" href="https://مقهى حاز.com.sa/manager/dashboard">فتح لوحة التحكم</a>
       </div>
     `, `الإيرادات: ${report.totalRevenue.toFixed(2)} ر.س | الطلبات: ${report.totalOrders}`),
   });
@@ -594,7 +594,7 @@ export async function sendAdminWeeklyReportEmail(report: {
       <table><tr><th>الصنف</th><th>عدد الطلبات</th></tr>${topItemsHtml}</table>` : ""}
 
       <div style="text-align:center;margin-top:24px;">
-        <a class="btn" href="https://Restaurant.com.sa/manager/analytics">عرض التحليلات الكاملة</a>
+        <a class="btn" href="https://مقهى حاز.com.sa/manager/analytics">عرض التحليلات الكاملة</a>
       </div>
     `, `الإيرادات الأسبوعية: ${report.totalRevenue.toFixed(2)} ر.س`),
   });

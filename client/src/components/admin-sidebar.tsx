@@ -10,7 +10,7 @@ import {
   BookOpen, Warehouse, UserCheck, Shield
 } from 'lucide-react';
 import { brand } from "@/lib/brand";
-import blackroseLogoStaff from "@assets/blackrose-staff-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 
 interface AdminSidebarProps {
   mobileOpen?: boolean;

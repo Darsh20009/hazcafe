@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import blackRoseLogo from "@assets/blackrose-logo.png";
+const blackRoseLogo = "/tenant-logo.webp";
 
 export default function QiroxLogin() {
   const [password, setPassword] = useState("");

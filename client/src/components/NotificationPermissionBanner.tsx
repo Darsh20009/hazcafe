@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Bell, Loader2, Share2, PlusSquare, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { useTranslate } from "@/lib/useTranslate";
 
 function isIOS() {

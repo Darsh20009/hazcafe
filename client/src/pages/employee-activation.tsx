@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { UserPlus, Eye, EyeOff } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useTranslate } from "@/lib/useTranslate";
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 
 export default function EmployeeActivation() {
   const [, setLocation] = useLocation();

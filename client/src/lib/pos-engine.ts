@@ -1,5 +1,5 @@
 /**
- * POS Engine — Professional Restaurant POS Business Logic
+ * POS Engine — Professional مقهى حاز POS Business Logic
  * ════════════════════════════════════════════════════════
  * Pure TypeScript — no React, no side effects.
  * All state types and calculation functions for the POS system.

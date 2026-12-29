@@ -18,7 +18,7 @@ export function splashMarkup(config = {}) {
     <style>
       .qirox-app-splash { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: ${color}; opacity: 1; transition: opacity 240ms ease; }
       .qirox-app-splash[aria-hidden="true"] { opacity: 0; pointer-events: none; }
-      .qirox-app-splash__logo { width: min(42vw, 180px); height: min(42vw, 180px); object-fit: contain; }
+      .qirox-app-splash__logo { width: min(86vw, 420px); height: min(90vh, 720px); object-fit: contain; }
       .qirox-app-splash__name { color: #fff; font: 700 1.5rem/1.2 system-ui, sans-serif; text-align: center; }
       @media (prefers-reduced-motion: reduce) { .qirox-app-splash { transition: none; } }
     </style>

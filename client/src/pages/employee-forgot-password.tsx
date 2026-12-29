@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { AtSign, Lock, Mail, Eye, EyeOff, Loader2, ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslate } from "@/lib/useTranslate";
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 
 type Step = "username" | "otp" | "password" | "done";
 type Method = "email" | "phone";

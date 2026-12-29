@@ -8,7 +8,7 @@ import {
   Coffee, Users, BarChart3, Globe, Shield, Headphones,
   Smartphone, ChefHat, Star
 } from "lucide-react";
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 
 const tc = (ar: string, en: string) => ar;
 

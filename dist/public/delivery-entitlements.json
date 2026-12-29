@@ -1,0 +1,12 @@
+{
+  "tier": "pro",
+  "monthlyEmailLimit": 1000,
+  "businessMailboxes": 0,
+  "postDeliveryRevisions": 5,
+  "postDeliveryFeatures": 0,
+  "prioritySupport": false,
+  "operationalStatus": "provisioning-required",
+  "requiresExternalEmailProvider": true,
+  "requiresManualMailboxProvisioning": false,
+  "requiresManualSupportProvisioning": false
+}

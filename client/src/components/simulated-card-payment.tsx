@@ -6,8 +6,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, CheckCircle, Eye, EyeOff, Shield, ArrowLeft, Lock } from "lucide-react";
 import SarIcon from "@/components/sar-icon";
 import { useTranslate } from "@/lib/useTranslate";
-import stcLogoPath from "@assets/image_1774411835083.png";
-import visaMadaLogoPath from "@assets/image_1774411855417.png";
+const stcLogoPath = "/payment-label-stc.svg";
+const visaMadaLogoPath = "/payment-label-card.svg";
 
 type CardType = "mada" | "visa" | "mastercard" | "amex" | "unknown";
 type PaymentStep = "form" | "processing" | "success";

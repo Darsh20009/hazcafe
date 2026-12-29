@@ -135,7 +135,7 @@ export function useNotifications(options?: UseNotificationsOptions) {
     if (Notification.permission === 'granted' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.ready.then((registration) => {
         registration.showNotification(title, {
-          icon: '/logo.png',
+          icon: "/tenant-logo.webp",
           badge: '/favicon.png',
           ...({ vibrate: [200, 100, 200] } as any),
           ...notifOptions,

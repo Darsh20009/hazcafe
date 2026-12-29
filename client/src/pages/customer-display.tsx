@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRealtimeEvent } from "@/hooks/useRealtimeEngine";
 import type { CoffeeItem } from "@shared/schema";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { useTranslate } from "@/lib/useTranslate";
 
 type DisplayMode = "idle" | "order-review" | "payment-processing" | "payment-success";

@@ -18,8 +18,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { brand } from "@/lib/brand";
 import i18n from "@/lib/i18n";
 import { useTranslation } from "react-i18next";
-import bannerImage1 from "@assets/blackrose-banner-1.png";
-import bannerImage2 from "@assets/blackrose-banner-2.png";
+const bannerImage1 = "/tenant-hero.webp";
+const bannerImage2 = "/tenant-banner.webp";
 import SarIcon from "@/components/sar-icon";
 
 type Step = "splash" | "language" | "location" | "menu" | "cart" | "payment" | "processing" | "success";

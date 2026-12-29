@@ -117,7 +117,7 @@ function CoffeeCard({ item, variants = [] }: CoffeeCardProps) {
             loading="lazy"
             onError={(e) => {
               const target = e.currentTarget as HTMLImageElement;
-              target.src = "/logo.png";
+              target.src = "/tenant-logo.webp";
             }}
             data-testid={`img-coffee-${selectedVariant.id}`}
           />

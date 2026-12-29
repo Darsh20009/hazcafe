@@ -192,3 +192,17 @@ if (!previewBase && import.meta.env.PROD && 'serviceWorker' in navigator) {
     }
   });
 }
+
+
+
+
+
+
+
+
+
+
+
+// qirox-splash-ready:start
+requestAnimationFrame(() => requestAnimationFrame(() => document.dispatchEvent(new Event("qirox:app-ready"))));
+// qirox-splash-ready:end

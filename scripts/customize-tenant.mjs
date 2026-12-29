@@ -16,19 +16,29 @@ if (!config || typeof config !== "object" || required.some((key) => !String(conf
 const tier = String(process.env.PROJECT_PLAN_TIER || "").toLowerCase();
 if (!["lite", "pro", "infinity"].includes(tier)) throw new Error("PROJECT_PLAN_TIER must be lite, pro, or infinity");
 if (!/^#[0-9a-f]{6}$/i.test(config.primaryColor)) throw new Error("BUSINESS_CONFIG_JSON.primaryColor must be a six-digit hex color");
-for (const key of ["websiteUrl", "commercialRegUrl", "logoUrl", "heroImageUrl", "splashImageUrl"]) {
-  if (config[key] && !/^\/(?:tenant-(?:logo|hero|splash)\.|uploads\/)/.test(String(config[key]))) {
+for (const key of ["websiteUrl", "commercialRegUrl", "logoUrl", "heroImageUrl", "bannerImageUrl", "splashImageUrl"]) {
+  if (config[key] && !/^\/(?:tenant-(?:logo|hero|banner|splash)\.|uploads\/)/.test(String(config[key]))) {
     let url;
     try { url = new URL(config[key]); } catch { throw new Error(`BUSINESS_CONFIG_JSON.${key} must be an HTTPS URL`); }
     if (url.protocol !== "https:" || url.username || url.password) throw new Error(`BUSINESS_CONFIG_JSON.${key} must be an HTTPS URL`);
   }
 }
+const brandingAssets = {
+  logoUrl: config.logoUrl || "/tenant-logo.webp",
+  heroImageUrl: config.heroImageUrl || "/tenant-hero.webp",
+  bannerImageUrl: config.bannerImageUrl || "/tenant-banner.webp",
+  splashImageUrl: config.splashImageUrl || "/tenant-splash.webp",
+};
 
 const safeDisplayName = value => String(value || "").trim().replace(/[<>"'`\\$]/g, character => ({
   "<": "‹", ">": "›", '"': "”", "'": "’", "`": "’", "\\": "＼", "$": "＄",
 }[character]));
 const brandNameEn = safeDisplayName(config.businessNameEn || config.businessName);
 const brandNameAr = safeDisplayName(config.businessName);
+const taglineEn = safeDisplayName(config.taglineEn || "Authentic flavor, quality in every detail");
+const taglineAr = safeDisplayName(config.taglineAr || "نكهة أصيلة .. بجودة عالية");
+const descriptionEn = safeDisplayName(config.descriptionEn || "Enjoy the finest tea and fresh pastries");
+const descriptionAr = safeDisplayName(config.descriptionAr || "استمتع بأفضل أنواع الشاي والمخبوزات الطازجة");
 
 const color = config.primaryColor.toLowerCase();
 const rgb = [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16) / 255);
@@ -55,20 +65,21 @@ const values = {
   shortNameAr: brandNameAr,
   platformNameEn: brandNameEn,
   platformNameAr: brandNameAr,
-  descriptionEn: brandNameEn,
-  descriptionAr: brandNameAr,
-  taglineEn: brandNameEn,
-  taglineAr: brandNameAr,
-  logoCustomer: config.logoUrl || "/tenant-mark.svg",
-  logoStaff: config.logoUrl || "/tenant-mark.svg",
-  heroImageUrl: config.heroImageUrl || "",
-  splashImageUrl: config.splashImageUrl || "",
-  favicon: config.logoUrl || "/tenant-mark.svg",
-  appleTouchIcon: config.logoUrl || "/tenant-mark.svg",
-  logoAssetCustomer: config.logoUrl || "/tenant-mark.svg",
-  logoAssetStaff: config.logoUrl || "/tenant-mark.svg",
-  logoEmailUrl: config.logoUrl || "",
-  ogImageUrl: config.logoUrl || "",
+  descriptionEn,
+  descriptionAr,
+  taglineEn,
+  taglineAr,
+  logoCustomer: brandingAssets.logoUrl,
+  logoStaff: brandingAssets.logoUrl,
+  heroImageUrl: brandingAssets.heroImageUrl,
+  bannerImageUrl: brandingAssets.bannerImageUrl,
+  splashImageUrl: brandingAssets.splashImageUrl,
+  favicon: brandingAssets.logoUrl,
+  appleTouchIcon: brandingAssets.logoUrl,
+  logoAssetCustomer: brandingAssets.logoUrl,
+  logoAssetStaff: brandingAssets.logoUrl,
+  logoEmailUrl: brandingAssets.logoUrl,
+  ogImageUrl: brandingAssets.heroImageUrl,
   themeColor: color,
   website: config.websiteUrl || "",
   websiteUrl: config.websiteUrl || "",
@@ -172,27 +183,27 @@ async function bindVisualAssets(directory) {
     else if (/\.(tsx|ts|jsx|js)$/.test(entry.name)) {
       let source = await readFile(file, "utf8");
       source = source.replace(/import\s+(\w+)\s+from\s+["']@assets\/[^"']*logo[^"']*["'];?/gi,
-        (_match, name) => `const ${name} = ${JSON.stringify(config.logoUrl || "/tenant-mark.svg")};`);
+        (_match, name) => `const ${name} = ${JSON.stringify(brandingAssets.logoUrl)};`);
       source = source.replace(/import\s+(\w+)\s+from\s+["']@assets\/([^"']+)["'];?/g, (match, name, asset) => {
         const replacements = {
           cardFrame: "/tenant-card.svg",
           stcLogoPath: "/payment-label-stc.svg",
           visaMadaLogoPath: "/payment-label-card.svg",
         };
-        const url = name === "bannerImage"
-          ? config.splashImageUrl || config.heroImageUrl || "/tenant-hero-brand.svg"
-          : /^banner(?:Image)?[12]$/.test(name)
-            ? config.heroImageUrl || "/tenant-hero-brand.svg" : replacements[name];
+        const url = name === "bannerImage" || /^banner(?:Image)?1$/.test(name)
+          ? brandingAssets.heroImageUrl
+          : /^banner(?:Image)?2$/.test(name)
+            ? brandingAssets.bannerImageUrl : replacements[name];
         if (!url) throw new Error(`Unsupported archived asset reference: ${asset}`);
         return `const ${name} = ${JSON.stringify(url)};`;
       });
-      if (config.logoUrl) source = source.replace(/(["'])\/logo\.(?:png|svg|webp)\1/g, JSON.stringify(config.logoUrl));
-      if (entry.name === "order-receipt.tsx" && config.logoUrl) {
+      source = source.replace(/(["'])\/logo\.(?:png|svg|webp)\1/g, JSON.stringify(brandingAssets.logoUrl));
+      if (entry.name === "order-receipt.tsx" && !source.includes('src={brand.logoCustomer} alt="" className="h-14 w-14')) {
         source = source.replace('<h1 className="text-2xl font-black leading-tight">', '<img src={brand.logoCustomer} alt="" className="h-14 w-14 object-contain rounded-lg bg-white mb-2" /><h1 className="text-2xl font-black leading-tight">');
       }
-      if (config.heroImageUrl && entry.name === "menu.tsx") {
+      if (entry.name === "menu.tsx") {
         source = source.replace(/import\s+(banner[12])\s+from\s+["'][^"']+["'];?/g,
-          (_match, name) => `const ${name} = ${JSON.stringify(config.heroImageUrl)};`);
+          (_match, name) => `const ${name} = ${JSON.stringify(name === "banner1" ? brandingAssets.heroImageUrl : brandingAssets.bannerImageUrl)};`);
       }
       await writeFile(file, source);
     }
@@ -260,7 +271,11 @@ await writeFile(resolve(root, "client/public", "delivery-entitlements.json"), JS
 const htmlPath = resolve(root, "client/index.html");
 let html = await readFile(htmlPath, "utf8");
 html = html.replace(/<!-- qirox-splash:start -->[\s\S]*?<!-- qirox-splash:end -->/g, "");
-html = html.replace(/<body(?:\s[^>]*)?>/i, match => match + splashMarkup(config));
+html = html.replace(/<style>\s*\.qirox-app-splash\b[\s\S]*?<\/script>/g, "");
+html = html.replace(
+  /<body(?:\s[^>]*)?>/i,
+  match => `${match}\n<!-- qirox-splash:start -->${splashMarkup({ ...config, ...brandingAssets })}<!-- qirox-splash:end -->`,
+);
 html = html.replace(/(<title[^>]*>)[\s\S]*?(<\/title>)/i, `$1${brandNameEn.replace(/[<>&\"']/g, "")}$2`);
 html = html.replace(/(<meta[^>]+(?:name|property)=['\"](?:description|og:title|og:description|twitter:title|twitter:description)['\"][^>]*content=['\"])[^'\"]*(['\"])/gi, `$1${brandNameEn.replace(/[<>&\"']/g, "")}$2`);
 await writeFile(htmlPath, html);
@@ -270,9 +285,9 @@ main = main.replace(/\/\/ qirox-splash-ready:start[\s\S]*?\/\/ qirox-splash-read
 main += '\n// qirox-splash-ready:start\nrequestAnimationFrame(() => requestAnimationFrame(() => document.dispatchEvent(new Event("qirox:app-ready"))));\n// qirox-splash-ready:end\n';
 await writeFile(mainPath, main);
 
-const logoUrl = config.logoUrl || "/tenant-mark.svg";
-const emailLogoSource = /^https:\/\//i.test(String(config.logoUrl || ""))
-  ? config.logoUrl
+const logoUrl = brandingAssets.logoUrl;
+const emailLogoSource = /^https:\/\//i.test(String(brandingAssets.logoUrl))
+  ? brandingAssets.logoUrl
   : "cid:tenant-logo@brand";
 const textExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".html", ".css", ".json", ".md", ".xml", ".svg", ".txt", ".yml", ".yaml"]);
 function rebrandText(source) {

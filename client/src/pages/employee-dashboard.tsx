@@ -13,7 +13,7 @@ import { LoadingState, EmptyState, ErrorState } from "@/components/ui/states";
 import { EmployeeSidebar } from "@/components/employee-sidebar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import html2canvas from "html2canvas";
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 import type { Employee } from "@shared/schema";
 import { useRealtimeEvent, useRealtimeStatus } from "@/hooks/useRealtimeEngine";
 import { queryClient } from "@/lib/queryClient";

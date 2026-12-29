@@ -77,7 +77,7 @@ export function NotificationBell({ userId, userType = "employee", clientType = "
     if (typeof Notification !== "undefined" && Notification.permission === "granted") {
       new Notification(notif.title, {
         body: notif.message,
-        icon: "/logo.png",
+        icon: "/tenant-logo.webp",
         tag: notif.id || `notif-${Date.now()}`,
       });
     }

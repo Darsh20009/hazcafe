@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { ChevronLeft, ChevronRight, Star, Zap, Gift, ArrowLeft } from "lucide-react";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { isCapacitorNative } from "@/lib/platform";
 
 const ONBOARDING_DONE_KEY = "br_onboarding_done";

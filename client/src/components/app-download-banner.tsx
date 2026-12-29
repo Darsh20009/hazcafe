@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { X, Download, Smartphone } from "lucide-react";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import { getDeviceType, isMobileDevice, isCapacitorNative, isPWAStandalone, isIOS, isAndroid } from "@/lib/platform";
 
 const BANNER_DISMISSED_KEY = "hide_app_banner";

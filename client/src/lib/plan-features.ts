@@ -85,7 +85,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Customer',
     categoryAr: 'العملاء',
     icon: '📱',
-    plan: 'lite',
+    plan: 'pro',
   },
   {
     key: 'menuManagement',
@@ -118,7 +118,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'HR',
     categoryAr: 'الموارد البشرية',
     icon: '👥',
-    plan: 'lite',
+    plan: 'infinity',
   },
   {
     key: 'basicReports',
@@ -129,7 +129,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Analytics',
     categoryAr: 'التحليلات',
     icon: '📊',
-    plan: 'lite',
+    plan: 'pro',
   },
   {
     key: 'tableManagement',
@@ -140,7 +140,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Operations',
     categoryAr: 'العمليات',
     icon: '🪑',
-    plan: 'pro',
+    plan: 'lite',
   },
   {
     key: 'inventoryManagement',
@@ -151,7 +151,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Inventory',
     categoryAr: 'المخزون',
     icon: '📦',
-    plan: 'pro',
+    plan: 'infinity',
   },
   {
     key: 'recipeManagement',
@@ -162,7 +162,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Inventory',
     categoryAr: 'المخزون',
     icon: '🧪',
-    plan: 'pro',
+    plan: 'infinity',
   },
   {
     key: 'supplierManagement',
@@ -173,7 +173,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Inventory',
     categoryAr: 'المخزون',
     icon: '🏭',
-    plan: 'pro',
+    plan: 'infinity',
   },
   {
     key: 'loyaltyProgram',
@@ -206,7 +206,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Operations',
     categoryAr: 'العمليات',
     icon: '🛵',
-    plan: 'pro',
+    plan: 'lite',
   },
   {
     key: 'payrollManagement',
@@ -217,7 +217,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'HR',
     categoryAr: 'الموارد البشرية',
     icon: '💰',
-    plan: 'pro',
+    plan: 'infinity',
   },
   {
     key: 'accountingModule',
@@ -250,7 +250,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Analytics',
     categoryAr: 'التحليلات',
     icon: '📈',
-    plan: 'pro',
+    plan: 'infinity',
   },
   {
     key: 'customBranding',
@@ -261,7 +261,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Branding',
     categoryAr: 'الهوية',
     icon: '🎨',
-    plan: 'pro',
+    plan: 'lite',
   },
   {
     key: 'reservations',
@@ -272,7 +272,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Operations',
     categoryAr: 'العمليات',
     icon: '📅',
-    plan: 'pro',
+    plan: 'lite',
   },
   {
     key: 'promotionsManagement',
@@ -294,7 +294,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Operations',
     categoryAr: 'العمليات',
     icon: '🏢',
-    plan: 'pro',
+    plan: 'infinity',
   },
   {
     key: 'warehouseManagement',
@@ -316,7 +316,7 @@ export const ALL_FEATURES: FeatureFlag[] = [
     category: 'Finance',
     categoryAr: 'المالية',
     icon: '🏦',
-    plan: 'infinity',
+    plan: 'pro',
   },
   {
     key: 'b2bMarketplace',

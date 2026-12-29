@@ -201,7 +201,7 @@ export default function OrderReceiptPage() {
                 <Coffee className="w-7 h-7" />
               </div>
               <div>
-                <h1 className="text-2xl font-black leading-tight">{tc(brand.nameAr, brand.nameEn)}</h1>
+                <img src={brand.logoCustomer} alt="" className="h-14 w-14 object-contain rounded-lg bg-white mb-2" /><h1 className="text-2xl font-black leading-tight">{tc(brand.nameAr, brand.nameEn)}</h1>
                 <p className="text-xs text-white/80">{tc(brand.taglineAr || "", brand.taglineEn || "")}</p>
               </div>
             </div>

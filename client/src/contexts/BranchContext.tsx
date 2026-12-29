@@ -46,10 +46,11 @@ export function BranchProvider({ children }: { children: ReactNode }) {
   });
   const [showBranchSelector, setShowBranchSelector] = useState(false);
 
-  const { data: branches = [], isLoading: branchesLoading } = useQuery<Branch[]>({
+  const { data: branchesData, isLoading: branchesLoading } = useQuery<Branch[]>({
     queryKey: ["/api/branches"],
     staleTime: 5 * 60 * 1000,
   });
+  const branches = Array.isArray(branchesData) ? branchesData : [];
 
   useEffect(() => {
     if (branchesLoading || branches.length === 0) return;

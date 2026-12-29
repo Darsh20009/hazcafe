@@ -34,7 +34,7 @@ export function CustomerNotificationListener() {
       navigator.serviceWorker.ready.then((reg) => {
         reg.showNotification(notif.title || "BLACK ROSE CAFE", {
           body: notif.message || notif.body || "",
-          icon: "/logo.png",
+          icon: "/tenant-logo.webp",
           badge: "/badge-icon.png",
           tag: notif.tag || `notif-${Date.now()}`,
           data: { url: notif.link || "/" },

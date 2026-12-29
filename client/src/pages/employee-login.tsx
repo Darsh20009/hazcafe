@@ -8,9 +8,9 @@ import { Input } from "@/components/ui/input";
 import { AtSign, Lock, Loader2, Eye, EyeOff, QrCode, Download, ArrowLeft } from "lucide-react";
 import type { Employee } from "@shared/schema";
 import { Html5QrcodeScanner } from "html5-qrcode";
-import blackroseLogoStaff from "@assets/blackrose-staff-logo.png";
-import qiroxLogo from "@assets/qirox-logo.png";
-import qiroxLogoStaff from "@assets/qirox-logo-staff.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
+const qiroxLogo = "/tenant-logo.webp";
+const qiroxLogoStaff = "/tenant-logo.webp";
 import { useTranslate } from "@/lib/useTranslate";
 import { brand } from "@/lib/brand";
 

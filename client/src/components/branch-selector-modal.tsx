@@ -4,7 +4,7 @@ import { MapPin, Phone, Navigation, CheckCircle2, Coffee, Star } from "lucide-re
 import { useBranch } from "@/contexts/BranchContext";
 import { useTranslation } from "react-i18next";
 import { brand } from "@/lib/brand";
-import logoSrc from "@assets/qirox-logo-customer.png";
+const logoSrc = "/tenant-logo.webp";
 import AppleMap from "@/components/apple-map";
 
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number) {

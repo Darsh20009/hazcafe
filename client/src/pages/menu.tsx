@@ -37,9 +37,8 @@ import {
   CheckCircle
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import banner1 from "@assets/blackrose-banner-1.png";
-import banner2 from "@assets/blackrose-banner-2.png";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
+import { brand } from "@/lib/brand";
 import type { CoffeeItem, IProductAddon, IPromoOffer } from "@shared/schema";
 import { AddToCartModal } from "@/components/add-to-cart-modal";
 import { motion, AnimatePresence } from "framer-motion";
@@ -238,7 +237,7 @@ export default function MenuPage() {
     const labels: Record<string,string> = {
       pending: 'في الانتظار', awaiting_payment: 'بانتظار الدفع',
       payment_confirmed: 'تم الدفع', in_progress: 'قيد التحضير',
-      ready: 'جاهز للاستلام ✅', out_for_delivery: 'في الطريق إليك 🚗',
+      ready: 'جاهز للاستلام', out_for_delivery: 'في الطريق إليك',
     };
     return labels[status] || status;
   };
@@ -271,7 +270,8 @@ export default function MenuPage() {
 
     // 2. Add fixed banner slides
     slides.push({
-      image: banner1,
+      image: brand.heroImageUrl,
+      artworkType: "hero",
       badge: t("menu.banner.default1.badge"),
       title: t("menu.banner.default1.title"),
       subtitle: t("menu.banner.default1.subtitle"),
@@ -280,7 +280,8 @@ export default function MenuPage() {
       couponImageUrl: undefined
     });
     slides.push({
-      image: banner2,
+      image: brand.bannerImageUrl,
+      artworkType: "about",
       badge: t("menu.banner.default2.badge"),
       title: t("menu.banner.default2.title"),
       subtitle: t("menu.banner.default2.subtitle"),
@@ -301,7 +302,7 @@ export default function MenuPage() {
       const cheapestName = i18n.language === 'ar' ? cheapest?.nameAr : (cheapest?.nameEn || cheapest?.nameAr);
       if (cheapest) {
         slides.push({
-          image: cheapest.imageUrl || banner1,
+          image: cheapest.imageUrl || brand.heroImageUrl,
           title: t("menu.banner.smart.cheapest_title", { name: cheapestName }),
           subtitle: t("menu.banner.smart.cheapest_subtitle"),
           badge: t("menu.banner.smart.cheapest_badge"),
@@ -317,7 +318,7 @@ export default function MenuPage() {
       const newestName = i18n.language === 'ar' ? newest?.nameAr : (newest?.nameEn || newest?.nameAr);
       if (newest && (newest as any).id !== (cheapest as any).id) {
         slides.push({
-          image: newest.imageUrl || banner2,
+          image: newest.imageUrl || brand.bannerImageUrl,
           title: t("menu.banner.smart.newest_title"),
           subtitle: t("menu.banner.smart.newest_subtitle", { name: newestName }),
           badge: t("menu.banner.smart.newest_badge"),
@@ -334,7 +335,8 @@ export default function MenuPage() {
     if (slides.length === 0) {
       slides.push(
         {
-          image: banner1,
+          image: brand.heroImageUrl,
+          artworkType: "hero",
           title: t("banner.1.title"),
           subtitle: t("banner.1.subtitle"),
           badge: t("banner.1.badge"),
@@ -345,7 +347,8 @@ export default function MenuPage() {
           couponImageUrl: undefined
         },
         {
-          image: banner2,
+          image: brand.bannerImageUrl,
+          artworkType: "about",
           title: t("banner.2.title"),
           subtitle: t("banner.2.subtitle"),
           badge: t("banner.2.badge"),
@@ -571,6 +574,7 @@ export default function MenuPage() {
   const prevBanner = () => {
     setCurrentBannerIndex((prev) => (prev - 1 + bannerSlides.length) % bannerSlides.length);
   };
+  const activeSlide = bannerSlides[currentBannerIndex];
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'ar' ? 'en' : 'ar';
@@ -593,10 +597,10 @@ export default function MenuPage() {
 
   return (
     <div className="min-h-screen bg-background scroll-smooth-ios" dir={i18n.language === 'ar' ? 'rtl' : 'ltr'}>
-      <header className="fixed top-0 inset-x-0 z-[60] bg-black/60 backdrop-blur-md border-b border-white/10 flex items-end justify-between px-4 pb-3 min-h-[64px]" style={{paddingTop: 'max(env(safe-area-inset-top, 0px), 12px)'}}>
+      <header className="fixed top-0 inset-x-0 z-[60] bg-[#5b321e]/85 backdrop-blur-md border-b border-white/15 flex items-end justify-between px-4 pb-3 min-h-[64px]" style={{paddingTop: 'max(env(safe-area-inset-top, 0px), 12px)'}}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-white/10 p-1.5 flex items-center justify-center">
-            <img src={blackroseLogo} alt="Logo" className="w-full h-full object-contain" />
+            <img src={blackroseLogo} alt={i18n.language === "ar" ? brand.nameAr : brand.nameEn} className="w-full h-full object-contain" />
           </div>
           <div className="flex flex-col">
             {(() => {
@@ -607,14 +611,18 @@ export default function MenuPage() {
                 return (
                   <>
                     <h1 className="text-base font-black text-white leading-tight" data-testid="text-car-menu-title">منيو السيارات</h1>
-                    <span className="text-[10px] font-bold text-white/60 tracking-wider">استلام من السيارة 🚗</span>
+                    <span className="text-[10px] font-bold text-white/60 tracking-wider">استلام من السيارة</span>
                   </>
                 );
               }
               return (
                 <>
-                  <h1 className="text-base font-black text-white leading-tight">BLACK ROSE  </h1>
-                  <span className="text-[10px] font-bold text-white/60 tracking-wider uppercase">CAFE</span>
+                  <h1 className="text-base font-black text-white leading-tight">
+                    {i18n.language === "ar" ? brand.nameAr : brand.nameEn}
+                  </h1>
+                  <span className="text-[10px] font-bold text-white/75 tracking-wider">
+                    {i18n.language === "ar" ? "شاي ومخبوزات" : "Tea & bakery"}
+                  </span>
                 </>
               );
             })()}
@@ -691,7 +699,28 @@ export default function MenuPage() {
 
         <div ref={bannerRef} className="w-full" style={{marginTop: 'calc(-1 * max(calc(env(safe-area-inset-top, 0px) + 64px), 76px))'}}>
 
-          <div className="relative h-[320px] sm:h-[400px] overflow-hidden shadow-lg border-b border-border/50">
+          <div
+            role="region"
+            aria-roledescription={tc("عرض شرائح", "carousel")}
+            aria-label={tc("عروض المتجر", "Store highlights")}
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                prevBanner();
+              } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                nextBanner();
+              }
+            }}
+            className={`relative overflow-hidden shadow-lg border-b border-border/50 ${
+              activeSlide.artworkType === "hero"
+                ? "aspect-[2/1]"
+                : activeSlide.artworkType === "about"
+                  ? "aspect-[8/1] min-h-[88px]"
+                  : "h-[320px] sm:h-[400px]"
+            }`}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentBannerIndex}
@@ -702,77 +731,101 @@ export default function MenuPage() {
                 className="absolute inset-0"
               >
                   <div className="relative h-full w-full">
-                    <img 
-                      src={bannerSlides[currentBannerIndex].couponImageUrl || bannerSlides[currentBannerIndex].image} 
-                      alt={bannerSlides[currentBannerIndex].title}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    {activeSlide.artworkType ? (
+                      <button
+                        type="button"
+                        onClick={() => setLocation("/my-offers")}
+                        aria-label={tc("استكشف العروض", "Explore offers")}
+                        className="absolute inset-0 block h-full w-full cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary focus-visible:outline-offset-[-4px]"
+                      >
+                        <img
+                          src={activeSlide.image}
+                          alt=""
+                          className="h-full w-full object-contain"
+                        />
+                      </button>
+                    ) : (
+                      <>
+                        <img
+                          src={activeSlide.couponImageUrl || activeSlide.image}
+                          alt={activeSlide.title || activeSlide.badge || tc("عرض المتجر", "Store offer")}
+                          className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      </>
+                    )}
                     
-                    {bannerSlides[currentBannerIndex].couponCode && (
+                    {activeSlide.couponCode && (
                       <div className="absolute top-4 right-4 z-20">
-                        <motion.div 
+                        <motion.button
+                          type="button"
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           whileHover={{ scale: 1.1 }}
                           onClick={() => {
-                            navigator.clipboard.writeText(bannerSlides[currentBannerIndex].couponCode!);
-                            toast({ title: t("checkout.coupon_copied") || "تم نسخ الكود", description: bannerSlides[currentBannerIndex].couponCode });
+                            navigator.clipboard.writeText(activeSlide.couponCode!);
+                            toast({ title: t("checkout.coupon_copied") || "تم نسخ الكود", description: activeSlide.couponCode });
                           }}
+                          aria-label={`${tc("نسخ رمز القسيمة", "Copy coupon code")}: ${activeSlide.couponCode}`}
                           className="bg-primary/90 backdrop-blur-md text-white px-4 py-2 rounded-2xl border-2 border-white/30 shadow-2xl flex items-center gap-2 cursor-pointer group transition-all"
                         >
                           <Tag className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                          <span className="text-sm font-black tracking-widest uppercase">{bannerSlides[currentBannerIndex].couponCode}</span>
-                        </motion.div>
+                          <span className="text-sm font-black tracking-widest uppercase">{activeSlide.couponCode}</span>
+                        </motion.button>
                       </div>
                     )}
 
-                    <div className={`absolute bottom-0 inset-x-0 p-8 text-white flex flex-col items-start gap-4`}>
-                      <div className="space-y-1">
-                        <Badge className="bg-accent/90 text-white border-0 px-3 py-1 font-bold text-[10px] uppercase tracking-wider animate-pulse">
-                          {bannerSlides[currentBannerIndex].badge}
-                        </Badge>
-                        <h2 className="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-2xl">
-                          {bannerSlides[currentBannerIndex].title}
-                        </h2>
-                        <p className="text-sm sm:text-lg text-white/90 font-medium max-w-md line-clamp-2 drop-shadow-xl">
-                          {bannerSlides[currentBannerIndex].subtitle}
-                        </p>
-                      </div>
-                      
-                      <Button
-                        disabled={!isStoreOpen()}
-                        onClick={() => {
-                          const slide = bannerSlides[currentBannerIndex];
-                          if (slide.linkType === 'product' && slide.linkId) {
-                            const product = coffeeItems.find(p => p.id === slide.linkId);
-                            if (product) {
-                              setSelectedItem(product);
-                              setIsModalOpen(true);
+                    {!activeSlide.artworkType && (
+                      <div className="absolute bottom-0 inset-x-0 flex flex-col items-start gap-4 p-8 text-white">
+                        <div className="space-y-1">
+                          <Badge className="bg-accent/90 text-white border-0 px-3 py-1 font-bold text-[10px] uppercase tracking-wider animate-pulse">
+                            {activeSlide.badge}
+                          </Badge>
+                          <h2 className="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-2xl">
+                            {activeSlide.title}
+                          </h2>
+                          <p className="text-sm sm:text-lg text-white/90 font-medium max-w-md line-clamp-2 drop-shadow-xl">
+                            {activeSlide.subtitle}
+                          </p>
+                        </div>
+
+                        <Button
+                          disabled={!isStoreOpen()}
+                          onClick={() => {
+                            const slide = activeSlide;
+                            if (slide.linkType === 'product' && slide.linkId) {
+                              const product = coffeeItems.find(p => p.id === slide.linkId);
+                              if (product) {
+                                setSelectedItem(product);
+                                setIsModalOpen(true);
+                              }
+                            } else if (slide.linkType === 'category' && slide.linkId) {
+                              setSelectedCategory(slide.linkId);
+                            } else if (slide.linkType === 'offer') {
+                              setLocation("/my-offers");
+                            } else if (slide.linkType === 'external' && slide.externalUrl) {
+                              window.open(slide.externalUrl, '_blank');
                             }
-                          } else if (slide.linkType === 'category' && slide.linkId) {
-                            setSelectedCategory(slide.linkId);
-                          } else if (slide.linkType === 'offer') {
-                            setLocation("/my-offers");
-                          } else if (slide.linkType === 'external' && slide.externalUrl) {
-                            window.open(slide.externalUrl, '_blank');
-                          }
-                        }}
-                        className="bg-white hover:bg-white/90 text-primary rounded-2xl px-8 h-12 text-base font-black shadow-2xl flex items-center gap-3 transition-all active:scale-95 group overflow-visible"
-                      >
-                        <span>{t("menu.add_to_cart")}</span>
-                        <ChevronLeft className={`w-5 h-5 transition-transform ${i18n.language === 'ar' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1 rotate-180'}`} />
-                      </Button>
-                    </div>
+                          }}
+                          className="bg-white hover:bg-white/90 text-primary rounded-2xl px-8 h-12 text-base font-black shadow-2xl flex items-center gap-3 transition-all active:scale-95 group overflow-visible"
+                        >
+                          <span>{t("menu.add_to_cart")}</span>
+                          <ChevronLeft className={`w-5 h-5 transition-transform ${i18n.language === 'ar' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1 rotate-180'}`} />
+                        </Button>
+                      </div>
+                    )}
                   </div>
               </motion.div>
             </AnimatePresence>
 
-            <div className="absolute bottom-6 right-6 flex gap-1.5 z-30">
+            <div className={`absolute ${activeSlide.artworkType === "about" ? "bottom-2" : "bottom-6"} right-6 flex gap-1.5 z-30`}>
               {bannerSlides.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => setCurrentBannerIndex(idx)}
+                  aria-label={`${tc("الانتقال إلى الشريحة", "Go to slide")} ${idx + 1}`}
+                  aria-pressed={idx === currentBannerIndex}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === currentBannerIndex ? "w-8 bg-white" : "w-1.5 bg-white/40"
                   }`}
@@ -868,7 +921,7 @@ export default function MenuPage() {
                   {/* Pulse bar for ready status */}
                   {activeOrder.status === 'ready' && (
                     <div className="bg-green-500 text-white text-xs font-bold text-center py-1.5 animate-pulse">
-                      🎉 طلبك جاهز! تفضل للاستلام
+                      طلبك جاهز! تفضل للاستلام
                     </div>
                   )}
                 </div>
@@ -918,7 +971,7 @@ export default function MenuPage() {
             <section className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">🎁</span>
+                  <Gift className="h-6 w-6 text-primary" aria-hidden="true" />
                   <h2 className="text-xl font-black text-foreground">عروضنا</h2>
                 </div>
                 <Badge variant="outline" className="text-xs text-primary border-primary/30 font-bold">
@@ -943,13 +996,13 @@ export default function MenuPage() {
                         addToCart(bi.coffeeItemId, bi.quantity || 1);
                       });
                       toast({
-                        title: `✅ ${offerName}`,
+                        title: offerName,
                         description: i18n.language === 'ar' ? "تمت إضافة الباقة للسلة" : "Bundle added to cart",
                         duration: 3000,
                       });
                     } else {
                       toast({
-                        title: `🎁 ${offerName}`,
+                        title: offerName,
                         description: i18n.language === 'ar' ? `سعر الباقة: ${offer.offerPrice} ر.س` : `Bundle price: ${offer.offerPrice} SAR`,
                         duration: 4000,
                       });
@@ -973,7 +1026,9 @@ export default function MenuPage() {
                             onError={(e) => { const el = e.currentTarget as HTMLImageElement; el.style.display = 'none'; el.parentElement!.querySelector('.offer-fallback')?.classList.remove('hidden'); }}
                           />
                         ) : null}
-                        <div className={`offer-fallback w-full h-full flex items-center justify-center text-5xl ${offer.imageUrl ? 'hidden' : ''}`}>🎁</div>
+                        <div className={`offer-fallback w-full h-full flex items-center justify-center ${offer.imageUrl ? 'hidden' : ''}`}>
+                          <Gift className="h-12 w-12 text-primary/60" aria-hidden="true" />
+                        </div>
                         {/* Discount badge */}
                         {discountPct > 0 && (
                           <div className={`absolute top-2 ${i18n.language === 'ar' ? 'left-2' : 'right-2'} bg-primary text-white text-xs font-black px-2.5 py-1 rounded-full shadow-lg`}>
@@ -982,7 +1037,7 @@ export default function MenuPage() {
                         )}
                         {/* Type badge */}
                         <div className={`absolute top-2 ${i18n.language === 'ar' ? 'right-2' : 'left-2'} bg-black/50 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full`}>
-                          {offer.offerType === 'bundle' ? '📦 باقة' : offer.offerType === 'bogo' ? '🎁 اشتر+احصل' : '🏷️ خصم'}
+                          {offer.offerType === 'bundle' ? 'باقة' : offer.offerType === 'bogo' ? 'اشتر+احصل' : 'خصم'}
                         </div>
                       </div>
 

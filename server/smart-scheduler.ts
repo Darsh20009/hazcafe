@@ -1,5 +1,5 @@
 /**
- * Restaurant — Smart Notification Scheduler
+ * مقهى حاز — Smart Notification Scheduler
  * نظام الإشعارات الذكي والتروجي
  *
  * يعمل كل دقيقة ويتحقق من الوقت السعودي (UTC+3)

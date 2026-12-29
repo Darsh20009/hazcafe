@@ -115,7 +115,7 @@ async function executeAction(action: any, event: string, data: any, tenantId?: s
     const t = setTimeout(() => ctrl.abort(), 10000);
     await fetch(config.url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "User-Agent": "Restaurant-Automation/1.0" },
+      headers: { "Content-Type": "application/json", "User-Agent": "مقهى حاز-Automation/1.0" },
       body,
       signal: ctrl.signal,
     }).finally(() => clearTimeout(t));
@@ -151,7 +151,7 @@ async function executeAction(action: any, event: string, data: any, tenantId?: s
   } else if (type === "email") {
     // Email via SMTP2GO API
     if (!config.to) return;
-    const subject = interpolate(config.subject || "Restaurant: {{event}}", { event, ...data });
+    const subject = interpolate(config.subject || "مقهى حاز: {{event}}", { event, ...data });
     const bodyHtml = interpolate(config.message || "<p>حدث: {{event}}</p><pre>{{json}}</pre>", { event, json: JSON.stringify(data, null, 2), ...data });
     const apiKey = process.env.SMTP2GO_API_KEY;
     if (!apiKey) return;
@@ -179,7 +179,7 @@ async function executeAction(action: any, event: string, data: any, tenantId?: s
   } else if (type === "sms") {
     // SMS via Unifonic
     if (!config.appSid || !config.to) return;
-    const text = interpolate(config.message || "Restaurant: {{event}}", { event, ...data });
+    const text = interpolate(config.message || "مقهى حاز: {{event}}", { event, ...data });
     await fetch("https://el.cloud.unifonic.com/rest/SMS/messages", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -236,10 +236,10 @@ export async function publishEvent(event: string, data: any, tenantId?: string):
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "X-Restaurant-Signature": sig,
-            "X-Restaurant-Event": event,
-            "X-Restaurant-Delivery": payload.id,
-            "User-Agent": "Restaurant-Webhooks/1.0",
+            "X-مقهى حاز-Signature": sig,
+            "X-مقهى حاز-Event": event,
+            "X-مقهى حاز-Delivery": payload.id,
+            "User-Agent": "مقهى حاز-Webhooks/1.0",
           },
           body,
           signal: ctrl.signal,
@@ -304,7 +304,7 @@ export const INTEGRATION_CATALOG = [
   { type: "zid", category: "ecommerce", nameAr: "زد", nameEn: "Zid", icon: "🏪", fields: ["accessToken", "storeId"], description: "منصة تجارة إلكترونية عربية" },
   { type: "woocommerce", category: "ecommerce", nameAr: "WooCommerce", nameEn: "WooCommerce", icon: "🛕", fields: ["siteUrl", "consumerKey", "consumerSecret"], description: "تكامل مع متجر WordPress" },
   // Automation Platforms
-  { type: "zapier", category: "automation", nameAr: "Zapier", nameEn: "Zapier", icon: "⚡", fields: ["webhookUrl"], description: "ربط Restaurant بـ 5000+ تطبيق عبر Zapier" },
+  { type: "zapier", category: "automation", nameAr: "Zapier", nameEn: "Zapier", icon: "⚡", fields: ["webhookUrl"], description: "ربط مقهى حاز بـ 5000+ تطبيق عبر Zapier" },
   { type: "make", category: "automation", nameAr: "Make (Integromat)", nameEn: "Make", icon: "🔄", fields: ["webhookUrl"], description: "أتمتة متقدمة عبر Make/Integromat" },
   { type: "n8n", category: "automation", nameAr: "n8n", nameEn: "n8n", icon: "🔀", fields: ["webhookUrl", "apiKey"], description: "أتمتة مفتوحة المصدر self-hosted" },
   { type: "google_sheets", category: "automation", nameAr: "Google Sheets", nameEn: "Google Sheets", icon: "📗", fields: ["webhookUrl"], description: "تصدير تلقائي للبيانات إلى Google Sheets" },
@@ -320,7 +320,7 @@ export const INTEGRATION_CATALOG = [
   // Payment devices
   { type: "payment_device", category: "payment_device", nameAr: "أجهزة الدفع", nameEn: "Payment Devices", icon: "💳", fields: ["deviceModel", "serialNumber", "merchantId", "terminalId", "ipAddress"], description: "ربط أجهزة POS والدفع المادية" },
   // Generic
-  { type: "generic_webhook", category: "messaging", nameAr: "Webhook مخصّص", nameEn: "Generic Webhook", icon: "🔗", fields: ["url", "secret"], description: "أرسل أحداث Restaurant لأي نظام خارجي" },
+  { type: "generic_webhook", category: "messaging", nameAr: "Webhook مخصّص", nameEn: "Generic Webhook", icon: "🔗", fields: ["url", "secret"], description: "أرسل أحداث مقهى حاز لأي نظام خارجي" },
 ];
 
 export const ECOSYSTEM_EVENTS = [

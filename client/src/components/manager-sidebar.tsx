@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
-import blackroseLogoStaff from "@assets/blackrose-staff-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 
 interface ManagerSidebarProps {
   manager: any;

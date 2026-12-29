@@ -4,7 +4,7 @@ import SarIcon from "@/components/sar-icon";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import QRCodeComponent from "@/components/qr-code";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 import {
   Tv, Grid3X3, Star, ArrowLeft, ChevronLeft, ChevronRight,
   Pause, Play, Layers, Sparkles, Coffee

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { Html5QrcodeScanner } from "html5-qrcode";
 import { Clock, Camera, CheckCircle2, AlertTriangle, XCircle, RefreshCw, QrCode, User, MapPin } from "lucide-react";
 import { useTranslate } from "@/lib/useTranslate";
-import blackroseLogoStaff from "@assets/blackrose-logo.png";
+const blackroseLogoStaff = "/tenant-logo.webp";
 
 type Stage = "idle" | "identified" | "photo" | "submitting" | "success" | "late" | "error";
 

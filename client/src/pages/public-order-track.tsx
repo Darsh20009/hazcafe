@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { fmtOrderNum } from "@/lib/print-utils";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 
 interface OrderItem {
   coffeeItem?: { nameAr?: string; nameEn?: string; price?: number };

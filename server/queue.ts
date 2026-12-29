@@ -1,5 +1,5 @@
 /**
- * Restaurant Background Job Queue
+ * مقهى حاز Background Job Queue
  * In-memory priority queue for async background tasks.
  * Swap `runJob` implementation for BullMQ/Redis when REDIS_URL is available.
  */

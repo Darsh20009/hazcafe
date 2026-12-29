@@ -27,11 +27,11 @@ function injectStaffManifest(html: string): string {
     )
     .replace(
       /<meta name="apple-mobile-web-app-title" content="[^"]*">/,
-      '<meta name="apple-mobile-web-app-title" content="Restaurant">'
+      '<meta name="apple-mobile-web-app-title" content="مقهى حاز">'
     )
     .replace(
       /<meta name="application-name" content="[^"]*">/,
-      '<meta name="application-name" content="Restaurant SYSTEMS">'
+      '<meta name="application-name" content="مقهى حاز SYSTEMS">'
     )
     .replace(
       /href="\/apple-touch-icon\.png[^"]*"/g,

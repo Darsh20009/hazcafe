@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Download, X, Smartphone, Monitor, Share, Plus, Zap, Wifi, Bell, ChevronRight } from "lucide-react";
-import blackroseLogo from "@assets/blackrose-logo.png";
+const blackroseLogo = "/tenant-logo.webp";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
