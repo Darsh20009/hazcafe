@@ -64,7 +64,8 @@ if (!isValidBusinessConfig(businessConfig)) {
 process.env.BUSINESS_CONFIG_JSON = JSON.stringify(businessConfig);
 if (!MONGODB_URI) throw new Error("MONGODB_URI environment variable is required");
 const configuredDatabase = new URL(MONGODB_URI).pathname.replace(/^\/+/, "").split("/")[0];
-if (!configuredDatabase || /qirox/i.test(configuredDatabase)) throw new Error("MONGODB_URI must target this customer's own database");
+if (!configuredDatabase) throw new Error("MONGODB_URI must include this customer's database name in the path");
+if (/qirox/i.test(configuredDatabase)) throw new Error("MONGODB_URI cannot target the reserved shared Qirox database");
 
 // Track database connection status
 let isDbConnected = false;
