@@ -500,7 +500,7 @@ export default function TableMenuNew() {
             <img src={blackroseLogo} alt="Logo" className="w-full h-full object-contain" />
           </div>
           <div className="flex flex-col">
-            <h1 className="text-base font-black text-white leading-tight">BLACK ROSE</h1>
+            <h1 className="text-base font-black text-white leading-tight">Haz Cafe</h1>
             <span className="text-[10px] font-bold text-white/60 tracking-wider uppercase">CAFE</span>
           </div>
         </div>

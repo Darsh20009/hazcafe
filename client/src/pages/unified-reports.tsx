@@ -159,7 +159,7 @@ export default function UnifiedReports() {
                       <span className="font-bold"><FC amount={summary?.cardSales || 0} /></span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm flex items-center gap-2"><Wallet className="w-4 h-4 text-purple-600" /> {tc("بطاقة بلاك روز", "BLACK ROSE Card")}</span>
+                      <span className="text-sm flex items-center gap-2"><Wallet className="w-4 h-4 text-purple-600" /> {tc("بطاقة مقهى حاز", "Haz Cafe Rewards Card")}</span>
                       <span className="font-bold"><FC amount={summary?.loyaltySales || 0} /></span>
                     </div>
                   </div>
@@ -171,7 +171,7 @@ export default function UnifiedReports() {
                             data={[
                               { name: tc('نقدي', 'Cash'), value: summary.cashSales },
                               { name: tc('شبكة', 'Card'), value: summary.cardSales },
-                              { name: tc('بطاقة بلاك روز', 'BLACK ROSE Card'), value: summary.loyaltySales },
+                              { name: tc('بطاقة مقهى حاز', 'Haz Cafe Rewards Card'), value: summary.loyaltySales },
                             ].filter(d => d.value > 0)}
                             cx="50%" cy="50%" innerRadius={40} outerRadius={70} dataKey="value"
                             label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
@@ -351,7 +351,7 @@ export default function UnifiedReports() {
                         <Tooltip formatter={(v: number) => formatCurrency(v)} />
                         <Bar dataKey="cashSales" stackId="a" fill="#2D9B6E" name={tc("نقدي", "Cash")} />
                         <Bar dataKey="cardSales" stackId="a" fill="#3b82f6" name={tc("شبكة", "Card")} />
-                        <Bar dataKey="loyaltySales" stackId="a" fill="#a855f7" name={tc("بطاقة بلاك روز", "BLACK ROSE Card")} />
+                        <Bar dataKey="loyaltySales" stackId="a" fill="#a855f7" name={tc("بطاقة مقهى حاز", "Haz Cafe Rewards Card")} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -404,7 +404,7 @@ export default function UnifiedReports() {
                   <div className="text-xs text-muted-foreground space-y-1">
                     <p>• <strong>1101</strong> — {tc("النقدية (مدين)", "Cash (Debit)")}</p>
                     <p>• <strong>1102</strong> — {tc("الشبكة/مدى (مدين)", "Card/Mada (Debit)")}</p>
-                    <p>• <strong>1103</strong> — {tc("بطاقة بلاك روز (مدين)", "BLACK ROSE Card (Debit)")}</p>
+                    <p>• <strong>1103</strong> — {tc("بطاقة مقهى حاز (مدين)", "Haz Cafe Rewards Card (Debit)")}</p>
                     <p>• <strong>4101</strong> — {tc("إيرادات المبيعات (دائن)", "Sales Revenue (Credit)")}</p>
                     <p>• <strong>2201</strong> — {tc("ضريبة القيمة المضافة (دائن)", "VAT (Credit)")}</p>
                   </div>

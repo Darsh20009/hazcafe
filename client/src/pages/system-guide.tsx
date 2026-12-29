@@ -59,8 +59,8 @@ function Kbd({ children }: { children: React.ReactNode }) {
 const SLIDES: Slide[] = [
   {
     id: "welcome",
-    titleAr: "مرحباً بك في نظام BLACK ROSE",
-    titleEn: "Welcome to BLACK ROSE SYSTEMS",
+    titleAr: "مرحباً بك في نظام Haz Cafe",
+    titleEn: "Welcome to Haz Cafe",
     subtitleAr: "دليلك السريع لاستغلال كل ميزة في النظام",
     subtitleEn: "Your quick guide to mastering every feature",
     icon: <Rocket className="w-8 h-8" />,
@@ -176,7 +176,7 @@ const SLIDES: Slide[] = [
       <div className="grid md:grid-cols-2 gap-4">
         <Feature tc={tc} icon={<Coffee className="w-5 h-5" />} titleAr="إضافة منتجات سريعة" titleEn="Quick add products" descAr="اضغط على المنتج → تخصيص (حجم/إضافات) → يُضاف للسلة فوراً. المنتجات البسيطة تُضاف بنقرة واحدة." descEn="Tap product → customize (size/addons) → added instantly. Simple products add with one tap." />
         <Feature tc={tc} icon={<Users className="w-5 h-5" />} titleAr="ربط العميل بالطلب" titleEn="Link customer to order" descAr="ابحث برقم الجوال → النقاط والولاء تطبق تلقائياً + سجل الطلبات السابق." descEn="Search by phone → loyalty points apply automatically + past order history." />
-        <Feature tc={tc} icon={<CreditCard className="w-5 h-5" />} titleAr="3 طرق دفع" titleEn="3 payment methods" descAr="نقدي / شبكة (مدى/فيزا/Apple Pay) / بطاقة BLACK ROSE الذكية للولاء." descEn="Cash / Card (mada/Visa/Apple Pay) / BLACK ROSE smart loyalty card." />
+        <Feature tc={tc} icon={<CreditCard className="w-5 h-5" />} titleAr="3 طرق دفع" titleEn="3 payment methods" descAr="نقدي / شبكة (مدى/فيزا/Apple Pay) / بطاقة Haz Cafe الذكية للولاء." descEn="Cash / Card (mada/Visa/Apple Pay) / Haz Cafe smart loyalty card." />
         <Feature tc={tc} icon={<Receipt className="w-5 h-5" />} titleAr="طباعة ZATCA" titleEn="ZATCA print" descEn="Auto-generates a tax invoice with QR code complying with Saudi e-invoicing." descAr="ينشئ فاتورة ضريبية تلقائياً برمز QR متوافقة مع الفوترة الإلكترونية السعودية." />
         <Feature tc={tc} icon={<Award className="w-5 h-5" />} titleAr="خصومات وعروض" titleEn="Discounts & promos" descAr="أضف كود خصم، استبدل نقاط الولاء، طبّق عرض الباقات — كله من نفس الشاشة." descEn="Add discount code, redeem loyalty points, apply bundle offers — all from one screen." />
         <Feature tc={tc} icon={<Sparkles className="w-5 h-5" />} titleAr="وضع غير متصل" titleEn="Offline mode" descAr="إذا انقطع الإنترنت، الطلبات تُحفظ محلياً وتُرسل تلقائياً عند العودة." descEn="If internet drops, orders save locally and sync automatically on reconnect." />

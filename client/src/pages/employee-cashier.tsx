@@ -74,7 +74,7 @@ ${data.items.map(item => {
 
 سنبلغك عند اكتمال طلبك. شكراً لتعاملك معنا!
 
-BLACK ROSE CAFE
+Haz Cafe
 `.trim();
 
  const phoneNumber = data.phone.replace(/[^0-9]/g, '');
@@ -365,7 +365,7 @@ export default function EmployeeCashier() {
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
       // Show customer details for confirmation
-      const pmLabels: Record<string, string> = { cash: tc("نقداً","Cash"), pos: tc("شبكة","Network"), "pos-network": tc("شبكة","Network"), "qahwa-card": tc("بطاقة بلاك روز","BLACK ROSE Card"), "loyalty-card": tc("بطاقة ولاء","Loyalty Card") };
+      const pmLabels: Record<string, string> = { cash: tc("نقداً","Cash"), pos: tc("شبكة","Network"), "pos-network": tc("شبكة","Network"), "qahwa-card": tc("بطاقة مقهى حاز","Haz Cafe Rewards Card"), "loyalty-card": tc("بطاقة ولاء","Loyalty Card") };
       const pmLabel = pmLabels[orderData.paymentMethod] || tc("شبكة","Network");
       const confirmMessage = `تأكيد الدفع (${pmLabel}) للعميل: ${orderData.customerInfo.customerName}\nرقم الجوال: ${orderData.customerInfo.phoneNumber}\nالإجمالي: ${orderData.totalAmount} ريال`;
       if (!window.confirm(confirmMessage)) {
@@ -401,7 +401,7 @@ export default function EmployeeCashier() {
     },
  onSuccess: async (order) => {
  const paymentMethodAr = paymentMethod === "cash" ? tc("نقدي","Cash") : 
- paymentMethod === "qahwa-card" || paymentMethod === "loyalty-card" ? tc("بطاقة بلاك روز","BLACK ROSE Card") :
+ paymentMethod === "qahwa-card" || paymentMethod === "loyalty-card" ? tc("بطاقة مقهى حاز","Haz Cafe Rewards Card") :
  tc("شبكة","Network");
  
  const orderTypeAr = orderType === 'dine-in' ? tc('في الكافيه','Dine-in') :
@@ -942,7 +942,7 @@ export default function EmployeeCashier() {
        
        // Update lastOrder state using pre-captured values (form resets in onSuccess)
        const pmLabel = capturedPaymentMethod === "cash" ? tc("نقدي","Cash") :
-         capturedPaymentMethod === "qahwa-card" || capturedPaymentMethod === "loyalty-card" ? tc("بطاقة بلاك روز","BLACK ROSE Card") :
+         capturedPaymentMethod === "qahwa-card" || capturedPaymentMethod === "loyalty-card" ? tc("بطاقة مقهى حاز","Haz Cafe Rewards Card") :
          tc("إلكتروني","Electronic");
        setLastOrder({
          orderNumber: order.orderNumber,
@@ -1015,7 +1015,7 @@ export default function EmployeeCashier() {
  <div className="flex items-center justify-between mb-6">
  <div className="flex items-center gap-3">
  <div className="w-12 h-12 flex-shrink-0">
- <img src={blackroseLogoStaff} alt="BLACK ROSE" className="w-full h-full object-contain rounded-2xl" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+ <img src={blackroseLogoStaff} alt="Haz Cafe" className="w-full h-full object-contain rounded-2xl" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
  </div>
  <div>
  <h1 className="text-2xl font-bold text-primary">{tc("نظام الكاشير","Cashier System")}</h1>
@@ -1611,7 +1611,7 @@ export default function EmployeeCashier() {
     <SelectContent className="bg-gray-50 border-gray-300 text-gray-900">
       <SelectItem value="cash">{tc("نقدي","Cash")}</SelectItem>
       <SelectItem value="pos-network">{tc("شبكة","Network")}</SelectItem>
-      <SelectItem value="qahwa-card">{tc("بطاقة بلاك روز (ولاء)","BLACK ROSE Card (Loyalty)")}</SelectItem>
+      <SelectItem value="qahwa-card">{tc("بطاقة مقهى حاز (ولاء)","Haz Cafe Rewards Card (Loyalty)")}</SelectItem>
     </SelectContent>
  </Select>
  {paymentMethod === 'qahwa-card' && loyaltyCard && (

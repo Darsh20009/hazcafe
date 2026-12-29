@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useState } from "react";
 import QRCode from "qrcode";
 import JsBarcode from "jsbarcode";
-const blackroseLogo = "/tenant-logo.webp";
+const cafeLogo = brand.logoCustomer;
 import SarIcon from "@/components/sar-icon";
 import { brand } from "@/lib/brand";
 import { VAT_RATE } from "@/lib/constants";
@@ -41,8 +41,8 @@ interface TaxInvoiceProps {
 const VAT_NUMBER = "312718675800003";
 const COMPANY_NAME = brand.shortNameAr;
 const COMPANY_NAME_EN = brand.nameEn;
-const COMPANY_CR = "1163184110";
-const COMPANY_VAT_NAME = "شركة بلاك روز للخدمات الغذائية"; // Added for ZATCA compliance
+const COMPANY_CR = brand.commercialRegister;
+const COMPANY_VAT_NAME = brand.nameAr;
 const DEFAULT_BRANCH = "";
 const DEFAULT_ADDRESS = "";
 
@@ -193,15 +193,15 @@ export const TaxInvoicePrint = forwardRef<HTMLDivElement, TaxInvoiceProps>(
         <div className="max-w-[80mm] mx-auto bg-white text-black p-3 font-sans" dir="rtl">
           <div className="text-center mb-4 pb-4 border-b-2 border-dashed border-gray-800">
             <img
-              src={blackroseLogo}
-              alt="BLACK ROSE CAFE"
-              style={{ filter: 'invert(1)', mixBlendMode: 'multiply', width: '90px', height: '90px', objectFit: 'contain', margin: '0 auto 6px' }}
+              src={cafeLogo}
+              alt={brand.nameAr}
+              style={{ width: '90px', height: '90px', objectFit: 'contain', margin: '0 auto 6px' }}
             />
             <h1 className="text-2xl font-bold text-gray-900">{COMPANY_NAME}</h1>
             <p className="text-sm text-gray-600 font-medium">{COMPANY_NAME_EN}</p>
             <p className="text-xs text-gray-500 mt-1">{displayBranchName}</p>
             <p className="text-xs text-gray-400">{displayBranchAddress}</p>
-            <p className="text-xs font-bold text-amber-700 mt-1">www.blackrose.com.sa</p>
+            {brand.websiteUrl && <p className="text-xs font-bold text-gray-900 mt-1">{brand.websiteUrl}</p>}
             <div className="mt-3 pt-3 border-t border-gray-300">
               <p className="text-lg font-bold text-gray-900">فاتورة ضريبية مبسطة</p>
               <p className="text-xs text-gray-500">Simplified Tax Invoice</p>

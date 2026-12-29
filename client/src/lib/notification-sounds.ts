@@ -1,5 +1,5 @@
 /**
- * Notification Sound System — BLACK ROSE CAFE
+ * Notification Sound System — Haz Cafe
  *
  * Rules:
  * - Only staff pages (dashboard, POS, kitchen, cashier) call playNotificationSound

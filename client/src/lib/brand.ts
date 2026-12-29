@@ -32,19 +32,19 @@ export const brand = {
   // ───────────────────────────────────────────────────────────────────────
 
   /** Full system name in English — shown in headers, titles, receipts, emails */
-  nameEn: "مقهى حاز",
+  nameEn: "Haz Cafe",
 
   /** Full system name in Arabic — shown in Arabic UI, receipts, notifications */
   nameAr: "مقهى حاز",
 
   /** Short display name used in tight spaces (PWA label, browser tab) */
-  shortNameEn: "مقهى حاز",
+  shortNameEn: "Haz Cafe",
 
   /** Short display name in Arabic */
   shortNameAr: "مقهى حاز",
 
   /** Internal system/platform brand — shown in the admin/staff panel header */
-  platformNameEn: "مقهى حاز",
+  platformNameEn: "Haz Cafe",
 
   /** Internal platform name in Arabic */
   platformNameAr: "مقهى حاز",

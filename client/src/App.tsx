@@ -498,7 +498,7 @@ function AppContent() {
       <CustomerNotificationListener />
       {/* Native iOS: APNs push + Home Screen Quick Actions */}
       <NativeAppInit />
-      <Suspense fallback={null}>
+      <Suspense fallback={<PageLoader />}>
         <AppRouter />
       </Suspense>
       {/* Modals inside Router to ensure they can use routing hooks if needed */}

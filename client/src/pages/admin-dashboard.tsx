@@ -26,7 +26,7 @@ export default function AdminDashboard() {
   const [loadingInsights, setLoadingInsights] = useState(false);
 
   useEffect(() => {
-    document.title = tc("لوحة تحكم الإدارة", "Admin Dashboard") + " - BLACK ROSE CAFE";
+    document.title = tc("لوحة تحكم الإدارة", "Admin Dashboard") + " - Haz Cafe";
   }, []);
 
   const { data: session } = useQuery<any>({ queryKey: ['/api/verify-session'] });

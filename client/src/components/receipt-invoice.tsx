@@ -19,7 +19,7 @@ function parseNum(v: any): number {
   return isNaN(n) ? 0 : n;
 }
 
-function createZatcaPayload(fields: Array<[number, string]>): string {
+export function createZatcaPayload(fields: Array<[number, string]>): string {
   const encoder = new TextEncoder();
   const chunks = fields.map(([tag, value]) => {
     const bytes = encoder.encode(value);
@@ -433,7 +433,7 @@ export function ReceiptInvoice({ order, variant = "button", precomputedTrackingQ
         <div style={{ textAlign: "center", fontSize: "13px", fontWeight: 700, padding: "2px 0 4px" }}>
           "قهوة تُقال .. وورد يُهدى"
         </div>
-        <div style={{ textAlign: "center", fontSize: "11px", color: "#555", paddingBottom: "8px" }}>BLACK ROSE CAFE</div>
+        <div style={{ textAlign: "center", fontSize: "11px", color: "#555", paddingBottom: "8px" }}>Haz Cafe</div>
 
         {/* ── 10. Tracking QR barcode — small on right with text beside it ── */}
         {trackingQrUrl && (
@@ -464,7 +464,7 @@ export function ReceiptInvoice({ order, variant = "button", precomputedTrackingQ
 
         {/* ── 12. Powered by ── */}
         <div style={{ borderTop: "1px dashed #ccc", textAlign: "center", padding: "10px 0", marginTop: "4px", fontFamily: "Arial, sans-serif", fontSize: "11px", color: "#555", letterSpacing: "0.3px" }}>
-          Powered by BLACK ROSE SYSTEMS
+          Powered by Haz Cafe
         </div>
 
         <div style={{ height: "16px" }} />

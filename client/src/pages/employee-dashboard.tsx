@@ -62,9 +62,9 @@ export default function EmployeeDashboard() {
 
   // Set SEO metadata
   useEffect(() => {
-    document.title = "Employee Dashboard - BLACK ROSE SYSTEMS | Order Management";
+    document.title = "Employee Dashboard - Haz Cafe | Order Management";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', 'BLACK ROSE SYSTEMS Employee Dashboard - Track orders, leave requests and notifications');
+    if (metaDesc) metaDesc.setAttribute('content', 'Haz Cafe Employee Dashboard - Track orders, leave requests and notifications');
   }, []);
   const [leaveRequests, setLeaveRequests] = useState<LeaveRequest[]>([]);
   const [pendingOrders, setPendingOrders] = useState<Order[]>([]);
@@ -539,10 +539,10 @@ export default function EmployeeDashboard() {
                     <div className="bg-gradient-to-r from-primary via-primary to-primary/80 p-6 relative">
                       <div className="flex items-center justify-center gap-4 mb-2">
                         <div className="w-20 h-20 flex items-center justify-center shadow-lg rounded-lg">
-                          <img src={blackroseLogoStaff} alt="BLACK ROSE SYSTEMS Logo" className="w-full h-full object-contain rounded-lg" />
+                          <img src={blackroseLogoStaff} alt="Haz Cafe Logo" className="w-full h-full object-contain rounded-lg" />
                         </div>
                         <div className="text-white text-right">
-                          <h3 className="text-2xl font-bold">BLACK ROSE SYSTEMS</h3>
+                          <h3 className="text-2xl font-bold">Haz Cafe</h3>
                           <p className="text-white/80 text-xs">Staff Portal</p>
                         </div>
                       </div>

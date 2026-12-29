@@ -25,9 +25,9 @@ export default function ResetPassword() {
   const [token, setToken] = useState("");
 
   useEffect(() => {
-    document.title = tc("إعادة تعيين كلمة المرور - BLACK ROSE CAFE", "Reset Password - BLACK ROSE CAFE");
+    document.title = tc("إعادة تعيين كلمة المرور - Haz Cafe", "Reset Password - Haz Cafe");
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', tc('إعادة تعيين كلمة المرور على BLACK ROSE CAFE - أدخل كلمة مرور جديدة آمنة', 'Reset your BLACK ROSE CAFE password - enter a new secure password'));
+    if (metaDesc) metaDesc.setAttribute('content', tc('إعادة تعيين كلمة المرور على Haz Cafe - أدخل كلمة مرور جديدة آمنة', 'Reset your Haz Cafe password - enter a new secure password'));
   }, [tc]);
 
   useEffect(() => {
@@ -153,7 +153,7 @@ export default function ResetPassword() {
                 <CheckCircle className="w-8 h-8 text-primary" />
               </div>
             ) : (
-              <img src={blackroseLogoStaff} alt="BLACK ROSE" className="h-12 object-contain" />
+              <img src={blackroseLogoStaff} alt="Haz Cafe" className="h-12 object-contain" />
             )}
           </div>
           <CardTitle className="text-3xl font-bold text-foreground">

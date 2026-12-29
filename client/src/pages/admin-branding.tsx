@@ -318,8 +318,8 @@ export default function AdminBrandingPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {field('nameAr', 'اسم الكافيه بالعربية', 'مثال: بلاك روز كافيه')}
-              {field('nameEn', 'Cafe Name (English)', 'e.g. BLACK ROSE CAFE')}
+              {field('nameAr', 'اسم الكافيه بالعربية', 'مثال: مقهى حاز')}
+              {field('nameEn', 'Cafe Name (English)', 'e.g. Haz Cafe')}
               {field('taglineAr', 'الشعار التسويقي بالعربية', 'مثال: تجربة قهوة فاخرة')}
               {field('taglineEn', 'Tagline (English)', 'e.g. Luxury Coffee Experience')}
             </CardContent>

@@ -3029,7 +3029,7 @@ export default function AdminSettings() {
                   <Gift className="w-6 h-6 text-amber-600" />
                 </div>
                 <div>
-                  <CardTitle className="text-xl font-bold">{tc("بطاقة بلاك روز والعروض","Loyalty Card & Offers")}</CardTitle>
+                  <CardTitle className="text-xl font-bold">{tc("بطاقة مقهى حاز والعروض","Loyalty Card & Offers")}</CardTitle>
                   <CardDescription>{tc("إدارة نظام النقاط والخصومات والعروض الترويجية","Manage points system, discounts, and promotions")}</CardDescription>
                 </div>
               </div>

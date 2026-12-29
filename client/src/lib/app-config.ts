@@ -7,7 +7,7 @@
 //  ╚══▀▀═╝ ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝    ╚══════╝   ╚═╝   ╚══════╝   ╚═╝   ╚══════╝╚═╝     ╚═╝
 //
 // ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
-// ║  BLACK ROSE MASTER FRONTEND CONFIGURATION                                                     ║
+// ║  Haz Cafe MASTER FRONTEND CONFIGURATION                                                     ║
 // ║  File: client/src/lib/app-config.ts                                                      ║
 // ║                                                                                           ║
 // ║  🎯 THIS IS THE SINGLE SOURCE OF TRUTH FOR:                                              ║
@@ -37,7 +37,7 @@ export const STACK = {
   pushNotif: "Web Push VAPID — keys in VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY",
   email:     "SMTP2GO — key in SMTP2GO_API_KEY, from: SMTP_FROM",
   ai:        "Kimi / Moonshot AI — key in KIMI_API_KEY",
-  payments:  "Geidea (card + Apple Pay), Cash, BLACK ROSE Loyalty Card",
+  payments:  "Geidea (card + Apple Pay), Cash, Haz Cafe Loyalty Card",
   port:      5000,
   workflow:  "Start application → npm run dev",
 } as const;

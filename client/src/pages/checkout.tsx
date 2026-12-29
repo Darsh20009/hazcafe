@@ -64,7 +64,7 @@ function LoyaltyCheckoutCard({
 
   return (
     <div className="space-y-3" data-testid="loyalty-checkout-section">
-      {/* Main card — Black Rose Design */}
+      {/* Main card — Haz Cafe Design */}
       <BlackRoseCard
         phone={loyaltyCard?.phoneNumber || loyaltyCard?.customerPhone}
         points={loyaltyPoints}

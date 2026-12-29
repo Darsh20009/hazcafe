@@ -223,7 +223,7 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
         ctx.font          = "bold 58px 'Georgia', 'Times New Roman', serif";
         ctx.textAlign     = "center";
         ctx.textBaseline  = "alphabetic";
-        ctx.fillText("BLACK ROSE", W / 2, nameY);
+        ctx.fillText("Haz Cafe", W / 2, nameY);
 
         ctx.fillStyle     = C.gold;
         ctx.font          = "22px 'Georgia', serif";

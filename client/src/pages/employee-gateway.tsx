@@ -14,9 +14,9 @@ export default function EmployeeGateway() {
   const tc = useTranslate();
 
   useEffect(() => {
-    document.title = tc("بوابة الموظفين - BLACK ROSE CAFE | نظام الإدارة", "Staff Gateway - BLACK ROSE CAFE | Management System");
+    document.title = tc("بوابة الموظفين - Haz Cafe | نظام الإدارة", "Staff Gateway - Haz Cafe | Management System");
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', tc("بوابة دخول الموظفين لنظام إدارة BLACK ROSE CAFE", "Staff login gateway for BLACK ROSE CAFE management system"));
+    if (metaDesc) metaDesc.setAttribute('content', tc("بوابة دخول الموظفين لنظام إدارة Haz Cafe", "Staff login gateway for Haz Cafe management system"));
   }, []);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function EmployeeGateway() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2 font-playfair">BLACK ROSE SYSTEMS</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2 font-playfair">Haz Cafe</h1>
           <p className="text-muted-foreground font-cairo">{tc("بوابة الموظفين", "Staff Portal")}</p>
         </div>
 

@@ -124,7 +124,7 @@ export function AppDownloadBanner() {
       <div dir="rtl" style={BANNER_STYLE}>
         <img
           src={blackroseLogo}
-          alt="BLACK ROSE"
+          alt="Haz Cafe"
           style={{ width: 44, height: 44, borderRadius: 10, objectFit: "cover", flexShrink: 0 }}
         />
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -177,7 +177,7 @@ export function AppDownloadBanner() {
         <div dir="rtl" style={BANNER_STYLE}>
           <img
             src={blackroseLogo}
-            alt="BLACK ROSE"
+            alt="Haz Cafe"
             style={{ width: 44, height: 44, borderRadius: 10, objectFit: "cover", flexShrink: 0 }}
           />
           <div style={{ flex: 1, minWidth: 0 }}>

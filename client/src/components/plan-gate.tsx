@@ -109,8 +109,8 @@ export function PlanGate({ feature, children, fallback }: PlanGateProps) {
 
         <p className="text-xs text-muted-foreground">
           {tc(
-            "للترقية أو الاستفسار، تواصل مع فريق BLACK ROSE",
-            "To upgrade or inquire, contact the BLACK ROSE team"
+            "للترقية أو الاستفسار، تواصل مع فريق Haz Cafe",
+            "To upgrade or inquire, contact the Haz Cafe team"
           )}
         </p>
       </div>

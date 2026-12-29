@@ -46,9 +46,9 @@ export default function QiroxLogin() {
         <div className="bg-[#111111] border border-[#1e1e1e] rounded-2xl p-8 shadow-2xl">
           <div className="text-center mb-8">
             <div className="w-20 h-20 mx-auto mb-4">
-              <img src={blackRoseLogo} alt="BLACK ROSE CAFE" className="w-full h-full object-contain rounded-2xl" />
+              <img src={blackRoseLogo} alt="Haz Cafe" className="w-full h-full object-contain rounded-2xl" />
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">BLACK ROSE</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Haz Cafe</h1>
             <p className="text-[#666] text-sm mt-1">System Control Panel</p>
           </div>
 
@@ -95,7 +95,7 @@ export default function QiroxLogin() {
 
           <div className="mt-6 pt-6 border-t border-[#1e1e1e] text-center">
             <p className="text-[#444] text-xs">
-              BLACK ROSE SYSTEMS v3.0 — Restricted Access
+              Haz Cafe v3.0 — Restricted Access
             </p>
           </div>
         </div>

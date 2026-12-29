@@ -94,7 +94,7 @@ export default function PosSystem() {
   const PAYMENT_METHOD_LABELS: Record<string, string> = {
     cash: tc("نقدي","Cash"),
     card: tc("شبكة","Network"),
-    "qahwa-card": tc("بطاقة بلاك روز","BLACK ROSE Card"),
+    "qahwa-card": tc("بطاقة مقهى حاز","Haz Cafe Rewards Card"),
     split: tc("نقدي + شبكة","Cash + Network"),
   };
   const dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
@@ -2003,9 +2003,9 @@ export default function PosSystem() {
         <header className="flex flex-col sm:flex-row items-center justify-between px-3 py-2 sm:px-6 sm:py-3 border-b bg-card gap-2 sm:gap-0">
           <div className="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-start">
             <div className="flex items-center gap-2">
-              <img src={blackroseLogo} alt="BLACK ROSE CAFE" className="h-9 sm:h-11 w-auto object-contain" />
+              <img src={blackroseLogo} alt="Haz Cafe" className="h-9 sm:h-11 w-auto object-contain" />
               <div>
-                <h1 className="text-lg sm:text-2xl font-black tracking-tight text-primary">BLACK ROSE CAFE</h1>
+                <h1 className="text-lg sm:text-2xl font-black tracking-tight text-primary">Haz Cafe</h1>
                 {currentBranch && (
                   <div className="flex items-center gap-1">
                     <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">{currentBranch.nameAr}</span>
@@ -3320,7 +3320,7 @@ export default function PosSystem() {
                 </div>
                 {usePoints && pointsDiscount > 0 && (
                   <div className="flex justify-between text-[10px] sm:text-sm text-amber-600">
-                    <span className="font-bold">{i18n.language === 'ar' ? 'خصم بطاقة بلاك روز' : 'بطاقة بلاك روز'}</span>
+                    <span className="font-bold">{i18n.language === 'ar' ? 'خصم بطاقة مقهى حاز' : 'بطاقة مقهى حاز'}</span>
                     <span className="font-bold flex items-center gap-1">- {pointsDiscount.toFixed(2)} <SarIcon size={11} /></span>
                   </div>
                 )}
@@ -3995,7 +3995,7 @@ export default function PosSystem() {
                 </div>
                 {usePoints && pointsDiscount > 0 && (
                   <div className="flex justify-between text-sm text-amber-600">
-                    <span className="font-bold">{i18n.language === 'ar' ? 'خصم بطاقة بلاك روز' : 'بطاقة بلاك روز Discount'}</span>
+                    <span className="font-bold">{i18n.language === 'ar' ? 'خصم بطاقة مقهى حاز' : 'بطاقة مقهى حاز Discount'}</span>
                     <span className="font-bold">- {pointsDiscount.toFixed(2)} {t('pos.currency')}</span>
                   </div>
                 )}

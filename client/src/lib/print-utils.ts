@@ -499,7 +499,7 @@ export async function printShiftThermal(p: {
   openedAt?: string;
   closedAt?: string;
   reportTitle?: string;
-}, bizName = 'BLACK ROSE CAFE'): Promise<void> {
+}, bizName = 'Haz Cafe'): Promise<void> {
   const { loadPrinterSettings, buildShiftReportEscPos, buildShiftReportCanvas, thermalPrint } = await import('./thermal-printer');
   const ps = loadPrinterSettings();
 
@@ -632,7 +632,7 @@ export async function printEmployeeCard(data: EmployeePrintData): Promise<void> 
 <body>
   <div class="card">
     <div class="header">
-      <div class="company-name">BLACK ROSE CAFE</div>
+      <div class="company-name">Haz Cafe</div>
       <div class="employee-title">بطاقة تعريف الموظف</div>
     </div>
     <div class="employee-name">${data.employeeName}</div>
@@ -704,10 +704,9 @@ export async function printKitchenOrder(data: KitchenOrderData): Promise<void> {
 }
 
 const VAT_NUMBER = "312718675800003";
-const COMPANY_NAME = "BLACK ROSE CAFE";
-const COMPANY_NAME_EN = "BLACK ROSE CAFE";
-const COMPANY_CR = "7025559423";
-const COMPANY_WEBSITE = "blackrose.com.sa";
+const COMPANY_NAME = brand.nameAr;
+const COMPANY_NAME_EN = brand.nameEn;
+const COMPANY_CR = brand.commercialRegister;
 const DEFAULT_BRANCH = "";
 const DEFAULT_ADDRESS = "";
 
@@ -1144,7 +1143,7 @@ export async function buildReceiptPreviewHtml(data: TaxInvoiceData): Promise<str
     data.paymentMethod === 'cash'   ? 'نقدي' :
     data.paymentMethod === 'card'   ? 'شبكة' :
     data.paymentMethod === 'split'  ? 'مقسّم' :
-    data.paymentMethod === 'qahwa-card' ? 'بطاقة بلاك روز' :
+    data.paymentMethod === 'qahwa-card' ? 'بطاقة مقهى حاز' :
     (data.paymentMethod || 'نقدي');
 
   const pmIcon =
@@ -1158,10 +1157,10 @@ export async function buildReceiptPreviewHtml(data: TaxInvoiceData): Promise<str
     ⭐ +${(data as any).loyaltyPoints} نقطة أضيفت لرصيدك
   </div>` : '';
 
-  // ── رأس بلاك روز الكلاسيكي (شعار متباعد الحروف + بـلـاك روز + فاصل cafe · كافيه) ──
+  // ── رأس مقهى حاز الكلاسيكي (شعار متباعد الحروف + بـلـاك روز + فاصل cafe · كافيه) ──
   const brandHeaderHtml = `
     <div style="text-align:center;padding:6px 0 10px;">
-      <div style="font-size:32px;font-weight:700;color:#000;letter-spacing:8px;text-transform:uppercase;line-height:1;">BLACK ROSE</div>
+      <div style="font-size:32px;font-weight:700;color:#000;letter-spacing:8px;text-transform:uppercase;line-height:1;">Haz Cafe</div>
       <div style="font-size:17px;font-weight:700;color:#000;letter-spacing:4px;line-height:1.3;direction:rtl;margin-top:2px;">بـلـاك روز</div>
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:5px 0 2px;">
         <span style="flex:1;height:1px;background:#000;max-width:45px;display:block;"></span>
@@ -1636,7 +1635,7 @@ export async function printCustomerPickupReceipt(data: TaxInvoiceData & { delive
     <div class="footer">
       <p style="font-weight: 600;">شكراً لزيارتكم</p>
       <p>نتمنى لكم تجربة ممتعة</p>
-      <p style="margin-top: 8px;">@BLACK ROSE CAFE</p>
+      <p style="margin-top: 8px;">@Haz Cafe</p>
     </div>
   </div>
 </body>
@@ -1987,7 +1986,7 @@ export async function printSimpleReceipt(data: TaxInvoiceData): Promise<void> {
       <p>شكراً لزيارتكم</p>
       <p style="font-size: 12px; color: #666;">نتمنى لكم تجربة ممتعة</p>
       <p style="margin-top: 12px; font-size: 12px;">تابعونا على وسائل التواصل الاجتماعي</p>
-      <p style="font-family: monospace;">@BLACK ROSE CAFE</p>
+      <p style="font-family: monospace;">@Haz Cafe</p>
     </div>
   </div>
 

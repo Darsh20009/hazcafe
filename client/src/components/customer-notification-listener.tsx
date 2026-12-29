@@ -32,7 +32,7 @@ export function CustomerNotificationListener() {
       "serviceWorker" in navigator
     ) {
       navigator.serviceWorker.ready.then((reg) => {
-        reg.showNotification(notif.title || "BLACK ROSE CAFE", {
+        reg.showNotification(notif.title || "Haz Cafe", {
           body: notif.message || notif.body || "",
           icon: "/tenant-logo.webp",
           badge: "/badge-icon.png",

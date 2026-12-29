@@ -120,7 +120,7 @@ export default function PricingPage() {
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={blackroseLogoStaff} alt="BLACK ROSE" className="h-10 object-contain" />
+            <img src={blackroseLogoStaff} alt="Haz Cafe" className="h-10 object-contain" />
           </div>
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={() => navigate("/")}>
@@ -283,7 +283,7 @@ export default function PricingPage() {
 
       {/* Footer */}
       <footer className="border-t border-border mt-12 py-6 text-center text-sm text-muted-foreground">
-        <p>© 2026 BLACK ROSE SYSTEMS — {tc("جميع الحقوق محفوظة", "All rights reserved")}</p>
+        <p>© 2026 Haz Cafe — {tc("جميع الحقوق محفوظة", "All rights reserved")}</p>
       </footer>
     </div>
   );

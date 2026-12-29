@@ -62,7 +62,7 @@ export default function ManagerForgotPassword() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-3 text-center pb-6">
           <div className="flex justify-center">
-            <img src={blackroseLogoStaff} alt="BLACK ROSE SYSTEMS" className="w-16 h-16 object-contain rounded-xl" />
+            <img src={blackroseLogoStaff} alt="Haz Cafe" className="w-16 h-16 object-contain rounded-xl" />
           </div>
           <CardTitle className="text-2xl font-bold">{tc("نسيت كلمة المرور؟", "Forgot Password?")}</CardTitle>
           <CardDescription>

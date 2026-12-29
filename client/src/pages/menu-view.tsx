@@ -139,9 +139,9 @@ export default function MenuView() {
         {/* ── Top Bar ── */}
         <div className="relative z-20 flex items-center justify-between px-6 pt-6 pb-2">
           <div className="flex items-center gap-3">
-            <img src={blackroseLogo} alt="Black Rose" className="w-10 h-10 rounded-xl" />
+            <img src={blackroseLogo} alt="Haz Cafe" className="w-10 h-10 rounded-xl" />
             <div>
-              <p className="text-white font-black text-base leading-tight tracking-wide">BLACK ROSE CAFE</p>
+              <p className="text-white font-black text-base leading-tight tracking-wide">Haz Cafe</p>
               <p className="text-amber-400 text-xs font-medium tracking-widest uppercase">قائمة المشروبات</p>
             </div>
           </div>
@@ -325,8 +325,8 @@ export default function MenuView() {
         {/* Header */}
         <div className="sticky top-0 z-30 bg-black/90 backdrop-blur border-b border-white/5 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={blackroseLogo} alt="Black Rose" className="w-8 h-8 rounded-lg" />
-            <span className="text-white font-black text-sm">BLACK ROSE CAFE</span>
+            <img src={blackroseLogo} alt="Haz Cafe" className="w-8 h-8 rounded-lg" />
+            <span className="text-white font-black text-sm">Haz Cafe</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -386,8 +386,8 @@ export default function MenuView() {
     <div className="min-h-screen bg-black">
       <div className="sticky top-0 z-30 bg-black/90 backdrop-blur border-b border-white/5 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <img src={blackroseLogo} alt="Black Rose" className="w-8 h-8 rounded-lg" />
-          <span className="text-white font-black text-sm">BLACK ROSE CAFE</span>
+          <img src={blackroseLogo} alt="Haz Cafe" className="w-8 h-8 rounded-lg" />
+          <span className="text-white font-black text-sm">Haz Cafe</span>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => setMode("portrait")} className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 rounded-full text-black text-xs font-semibold" data-testid="button-portrait">

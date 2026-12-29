@@ -1298,15 +1298,17 @@ select {
 
 
 
-/* Haz Cafe brand colors */
-:root {
-  --primary: 19 70% 62%;
-  --primary-light: 19 70% 68%;
-  --primary-foreground: 20 35% 12%;
-  --accent: 19 70% 62%;
-  --accent-foreground: 20 35% 12%;
-  --ring: 19 70% 62%;
-  --brand-primary: #e3865b;
-  --brand-secondary: #e79875;
-}
+
+
+
+
+
+
+
+
+
+
+/* QIROX CUSTOMER COLORS */
+:root { --primary: 19 70% 62%; --primary-light: 19 70% 68%; --primary-foreground: 20 35% 12%; --accent: 19 70% 62%; --accent-foreground: 20 35% 12%; --ring: 19 70% 62%; --brand-primary: #e3865b; --brand-secondary: #e79875; }
+[class*="text-primary"], [class*="text-accent"], [class*="text-destructive"], [class*="text-success"], [class*="text-warning"] { color: hsl(var(--foreground)) !important; }
 /* END QIROX CUSTOMER COLORS */

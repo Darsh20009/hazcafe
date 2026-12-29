@@ -169,9 +169,9 @@ export default function EmployeeForgotPassword() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-40 h-28 mb-4">
-            <img src={blackroseLogoStaff} alt="BLACK ROSE SYSTEMS" className="w-full h-full object-contain" />
+            <img src={blackroseLogoStaff} alt="Haz Cafe" className="w-full h-full object-contain" />
           </div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">BLACK ROSE SYSTEMS</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Haz Cafe</h1>
           <p className="text-muted-foreground">{tc("استعادة كلمة المرور", "Password Recovery")}</p>
         </div>
 

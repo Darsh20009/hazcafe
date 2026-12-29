@@ -153,7 +153,7 @@ export default function CustomerDisplay() {
     };
   }, []);
 
-  const branchName = businessConfig?.tradeNameAr || businessConfig?.tradeNameEn || "BLACK ROSE CAFE";
+  const branchName = businessConfig?.tradeNameAr || businessConfig?.tradeNameEn || "Haz Cafe";
   const formatPrice = (n: number) => `${n.toFixed(2)} ${tc("ر.س", "SAR")}`;
 
   return (

@@ -367,7 +367,7 @@ function QRPanel({ onSuccess }: { onSuccess: (r: CheckInResult) => void }) {
       )}
 
       <div className="text-xs text-gray-500 text-center max-w-xs">
-        افتح تطبيق BLACK ROSE من هاتفك ← ملفي ← اعرض QR الكيوسك
+        افتح تطبيق Haz Cafe من هاتفك ← ملفي ← اعرض QR الكيوسك
       </div>
     </div>
   );

@@ -75,7 +75,7 @@ export default function InventoryAI() {
           <Sparkles className="w-5 h-5 text-white" />
         </div>
         <div>
-          <h1 className="font-bold text-base leading-tight">ذكاء مخزون BLACK ROSE</h1>
+          <h1 className="font-bold text-base leading-tight">ذكاء مخزون Haz Cafe</h1>
           <p className="text-xs text-muted-foreground">كشف الهدر · توقع النفاد · اقتراح الشراء · كشف السرقة</p>
         </div>
       </div>

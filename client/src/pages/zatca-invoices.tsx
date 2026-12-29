@@ -814,7 +814,7 @@ export default function ZATCAInvoicesPage() {
                   <Input
                     value={settingsForm.tradeNameAr}
                     onChange={(e) => setSettingsForm(f => ({ ...f, tradeNameAr: e.target.value }))}
-                    placeholder="BLACK ROSE CAFE"
+                    placeholder="Haz Cafe"
                     data-testid="input-trade-name-ar"
                   />
                 </div>
@@ -823,7 +823,7 @@ export default function ZATCAInvoicesPage() {
                   <Input
                     value={settingsForm.tradeNameEn}
                     onChange={(e) => setSettingsForm(f => ({ ...f, tradeNameEn: e.target.value }))}
-                    placeholder="BLACK ROSE CAFE"
+                    placeholder="Haz Cafe"
                     data-testid="input-trade-name-en"
                   />
                 </div>

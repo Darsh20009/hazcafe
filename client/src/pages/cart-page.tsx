@@ -33,12 +33,12 @@ export default function CartPage() {
 
   // Set SEO metadata
   useEffect(() => {
-    document.title = isAr ? "سلة التسوق - BLACK ROSE CAFE | اكتمل طلبك" : "Shopping Cart - BLACK ROSE CAFE";
+    document.title = isAr ? "سلة التسوق - Haz Cafe | اكتمل طلبك" : "Shopping Cart - Haz Cafe";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', isAr 
-        ? 'سلة التسوق الخاصة بك في BLACK ROSE CAFE - أضف المزيد من القهوة المفضلة وانتقل للدفع' 
-        : 'Your shopping cart at BLACK ROSE CAFE - add more of your favorite coffee and proceed to checkout');
+        ? 'سلة التسوق الخاصة بك في Haz Cafe - أضف المزيد من القهوة المفضلة وانتقل للدفع'
+        : 'Your shopping cart at Haz Cafe - add more of your favorite coffee and proceed to checkout');
     }
   }, [isAr]);
 

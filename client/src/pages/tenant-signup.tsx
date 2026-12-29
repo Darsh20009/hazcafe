@@ -179,10 +179,10 @@ export default function TenantSignup() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <img src={blackroseLogo} alt="BLACK ROSE CAFE" className="w-16 h-16 object-contain rounded-xl" />
+            <img src={blackroseLogo} alt="Haz Cafe" className="w-16 h-16 object-contain rounded-xl" />
           </div>
           <h1 className="text-4xl font-bold text-foreground mb-2">
-            انضم إلى BLACK ROSE CAFE
+            انضم إلى Haz Cafe
           </h1>
           <p className="text-muted-foreground text-lg">
             أكمل البيانات الخاصة بمتجرك لبدء رحلتك مع نظام إدارة المقاهي الأفضل

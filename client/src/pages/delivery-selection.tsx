@@ -261,7 +261,7 @@ export default function DeliverySelectionPage() {
   const [reservationToTime, setReservationToTime] = useState<string>('');
 
   useEffect(() => {
-    document.title = `${t("nav.branch_selection")} - BLACK ROSE CAFE`;
+    document.title = `${t("nav.branch_selection")} - Haz Cafe`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', t("delivery.subtitle"));
   }, [t]);

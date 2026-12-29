@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import html2canvas from 'html2canvas';
 import QRCode from 'qrcode';
-import { ReceiptInvoice } from '@/components/receipt-invoice';
+import { createZatcaPayload, ReceiptInvoice } from '@/components/receipt-invoice';
+import brand from '@/lib/brand';
 
 export interface PreviewOrderInput {
   orderNumber: string;
@@ -54,7 +55,13 @@ export async function renderReceiptPreviewToPng(input: PreviewOrderInput): Promi
     (async () => {
       try {
         const ts = input.createdAt ? new Date(input.createdAt).toISOString() : new Date().toISOString();
-        const payload = btoa(`\x01\x10BLACK ROSE CAFE\x02\x0F312718675800003\x03\x14${ts}\x04\x08${totalAmount.toFixed(2)}\x05\x08${vat.toFixed(2)}`);
+        const payload = createZatcaPayload([
+          [1, brand.nameAr],
+          [2, "312718675800003"],
+          [3, ts],
+          [4, totalAmount.toFixed(2)],
+          [5, vat.toFixed(2)],
+        ]);
         return await QRCode.toDataURL(payload, { width: 180, margin: 1, errorCorrectionLevel: 'M' });
       } catch { return ''; }
     })(),

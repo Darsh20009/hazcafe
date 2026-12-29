@@ -93,9 +93,9 @@ export default function ManagerLogin() {
       <div className="w-full max-w-md">
         <div className="text-center mb-4 sm:mb-6">
           <div className="inline-flex items-center justify-center w-20 h-14 sm:w-32 sm:h-20 mb-2 sm:mb-3">
-            <img src={blackroseLogoStaff} alt="BLACK ROSE SYSTEMS" className="w-full h-full object-contain" />
+            <img src={blackroseLogoStaff} alt="Haz Cafe" className="w-full h-full object-contain" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold font-playfair text-foreground mb-1">BLACK ROSE CAFE</h1>
+          <h1 className="text-xl sm:text-2xl font-bold font-playfair text-foreground mb-1">Haz Cafe</h1>
           <p className="text-muted-foreground text-sm font-cairo">{tc("تسجيل دخول المدير", "Manager Login")}</p>
         </div>
 

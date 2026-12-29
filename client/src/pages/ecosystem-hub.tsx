@@ -102,7 +102,7 @@ function OverviewTab({ onTabSwitch }: { onTabSwitch: (t: string) => void }) {
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3">
             <div className="h-8 w-8 rounded-lg bg-violet-500/20 border border-violet-400/30 flex items-center justify-center"><Zap className="h-4 w-4 text-violet-300" /></div>
-            <span className="text-xs text-gray-400 font-mono">BLACK ROSE Integration Engine v2.0</span>
+            <span className="text-xs text-gray-400 font-mono">Haz Cafe Integration Engine v2.0</span>
           </div>
           <h2 className="text-xl font-bold mb-1">اربط نظامك بالعالم</h2>
           <p className="text-sm text-gray-400 leading-relaxed mb-4">

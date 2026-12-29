@@ -273,7 +273,7 @@ export default function LoyaltyCardComponent({ card, showActions = true, compact
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <Coffee className="w-5 h-5" />
-              <span className="font-bold text-lg">{tc("بطاقة بلاك روز", "BLACK ROSE Card")}</span>
+              <span className="font-bold text-lg">{tc("بطاقة مقهى حاز", "Haz Cafe Rewards Card")}</span>
               <Badge className={`${currentTier.badgeColor} text-white text-xs`}>{currentTier.nameAr}</Badge>
             </div>
             <p className="text-sm opacity-90 truncate" data-testid="text-customer-name-compact">{card.customerName}</p>
@@ -439,7 +439,7 @@ export default function LoyaltyCardComponent({ card, showActions = true, compact
             className="gap-2"
             data-testid="button-apple-wallet"
             onClick={() => {
-              const url = `https://blackrose.com.sa/api/loyalty/cards/${card.id}/apple-wallet-pass`;
+              const url = `${window.location.origin}/api/loyalty/cards/${card.id}/apple-wallet-pass`;
               window.open(url, '_blank');
             }}
           >

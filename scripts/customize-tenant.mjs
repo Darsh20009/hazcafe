@@ -308,7 +308,7 @@ css = css.replace(/\/\* QIROX CUSTOMER COLORS \*\/[\s\S]*?\/\* END QIROX CUSTOME
 const primary = hazBrandColors.primary;
 const primaryLight = hazBrandColors.primaryLight;
 const primaryForeground = "20 35% 12%";
-css += `\n/* QIROX CUSTOMER COLORS */\n:root { --primary: ${primary.h} ${primary.s}% ${primary.l}%; --primary-light: ${primaryLight.h} ${primaryLight.s}% ${primaryLight.l}%; --primary-foreground: ${primaryForeground}; --accent: ${primary.h} ${primary.s}% ${primary.l}%; --accent-foreground: ${primaryForeground}; --ring: ${primary.h} ${primary.s}% ${primary.l}%; --brand-primary: ${color}; --brand-secondary: ${config.secondaryColor || hazBrandColors.primaryLight.hex}; }\n[class*="text-primary"], [class*="text-accent"], [class*="text-destructive"], [class*="text-success"], [class*="text-warning"] { color: hsl(var(--foreground)) !important; }\n/* END QIROX CUSTOMER COLORS */\n`;
+css += `\n/* QIROX CUSTOMER COLORS */\n:root { --primary: ${primary.h} ${primary.s}% ${primary.l}%; --primary-light: ${primaryLight.h} ${primaryLight.s}% ${primaryLight.l}%; --primary-foreground: ${primaryForeground}; --accent: ${primary.h} ${primary.s}% ${primary.l}%; --accent-foreground: ${primaryForeground}; --ring: ${primary.h} ${primary.s}% ${primary.l}%; --brand-primary: ${hazBrandColors.primary.hex}; --brand-secondary: ${hazBrandColors.primaryLight.hex}; }\n[class*="text-primary"], [class*="text-accent"], [class*="text-destructive"], [class*="text-success"], [class*="text-warning"] { color: hsl(var(--foreground)) !important; }\n/* END QIROX CUSTOMER COLORS */\n`;
 await writeFile(cssPath, css);
 
 const deliveryEntitlements = {

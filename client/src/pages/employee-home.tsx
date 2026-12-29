@@ -81,9 +81,9 @@ export default function EmployeeHome() {
       <div className="bg-card border-b border-border px-4 py-4">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={blackroseLogo} alt="BLACK ROSE" className="w-9 h-9 object-contain rounded-lg" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+            <img src={blackroseLogo} alt="Haz Cafe" className="w-9 h-9 object-contain rounded-lg" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
             <div>
-              <p className="text-xs text-muted-foreground leading-none mb-0.5">BLACK ROSE CAFE</p>
+              <p className="text-xs text-muted-foreground leading-none mb-0.5">Haz Cafe</p>
               <h1 className="text-sm font-bold text-foreground leading-none">{tc("بوابة الموظفين", "Employee Portal")}</h1>
             </div>
           </div>

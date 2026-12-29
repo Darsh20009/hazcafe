@@ -113,7 +113,7 @@ export default function CustomerProfilePage() {
         <div className="container mx-auto flex justify-between items-center gap-2">
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
             <Coffee className="w-6 h-6" />
-            BLACK ROSE CAFE
+            Haz Cafe
           </h1>
           <Button onClick={handleLogout} variant="ghost" className="text-white hover:text-white hover:bg-white/20" data-testid="button-logout">
             <LogOut className="ml-2 w-4 h-4" />

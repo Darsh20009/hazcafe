@@ -102,7 +102,7 @@ export default function PromoPage() {
           <div className="w-32 h-32 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 shadow-2xl flex items-center justify-center p-4">
             <img
               src={blackroseLogo}
-              alt="Black Rose Cafe"
+              alt="Haz Cafe"
               className="w-full h-full object-contain"
               data-testid="img-promo-logo"
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
@@ -118,7 +118,7 @@ export default function PromoPage() {
           className="text-center mb-6"
         >
           <h1 className="text-2xl font-black tracking-[0.3em] text-white uppercase">
-            BLACK ROSE
+            Haz Cafe
           </h1>
           <p className="text-[#BE1845] text-xs font-bold tracking-[0.45em] uppercase mt-0.5">
             CAFE
@@ -160,7 +160,7 @@ export default function PromoPage() {
                 <img src={blackroseLogo} alt="logo" className="h-12 w-12" />
                 <div className={isAr ? "text-right" : "text-left"}>
                   <p className="text-[11px] text-[#6b3a1a] font-semibold tracking-wide">
-                    BLACK ROSE CAFE
+                    Haz Cafe
                   </p>
                   <p className="text-[11px] text-neutral-500">
                     {tc("كوبون خصم مقدم لك", "A discount coupon for you")}

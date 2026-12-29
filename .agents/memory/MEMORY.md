@@ -1,2 +1,3 @@
 - [Development business config fallback](development-business-config-fallback.md) — use ignored local tenant settings only when the secret is malformed; production must validate the secret.
 - [Business location](business-location.md) — customer-facing location is Al Khurmah (الخرمة), not Yanbu.
+- [Haz Cafe brand direction](haz-cafe-brand-direction.md) — use “مقهى حاز” / “Haz Cafe” with warm cream and rust surfaces and near-black text.

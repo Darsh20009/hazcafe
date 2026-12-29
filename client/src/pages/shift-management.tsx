@@ -165,7 +165,7 @@ function sharePeriodsToWhatsApp(periods: any[], dateLabel: string) {
   msg += `   عدد الطلبات: ${totalOrders}\n`;
   msg += `   إجمالي المبيعات: ${fmt(totalSales)}\n`;
   msg += `   نقدي: ${fmt(totalCash)} | شبكة: ${fmt(totalCard)}\n`;
-  msg += `\n_تم التصدير من نظام BLACK ROSE CAFE_`;
+  msg += `\n_تم التصدير من نظام Haz Cafe CAFE_`;
 
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -190,7 +190,7 @@ function shareShiftToWhatsApp(shift: any) {
     const diff = shift.cashDifference || 0;
     msg += `\n💵 فرق الصندوق: ${diff >= 0 ? '+' : ''}${fmt(diff)}\n`;
   }
-  msg += `\n_تم التصدير من نظام BLACK ROSE CAFE_`;
+  msg += `\n_تم التصدير من نظام Haz Cafe CAFE_`;
 
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -784,7 +784,7 @@ export default function ShiftManagement() {
 
     const html = `<div style="font-family:'Cairo',Arial,sans-serif;font-size:12px;padding:5px 3px;direction:rtl;color:#000;background:#fff;">
   <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:6px;">
-    <div style="font-size:15px;font-weight:bold;">BLACK ROSE CAFE</div>
+    <div style="font-size:15px;font-weight:bold;">Haz Cafe</div>
     <div style="font-size:11px;color:#555;">تقرير Z — إغلاق الوردية</div>
     <div style="font-size:11px;color:#555;">${shift.shiftNumber}</div>
   </div>
@@ -822,7 +822,7 @@ export default function ShiftManagement() {
   )}
   ${shift.closingNotes ? sec('ملاحظات', `<p style="margin:0;font-size:11px;">${shift.closingNotes}</p>`) : ''}
   <div style="text-align:center;margin-top:8px;border-top:1px dashed #aaa;padding-top:6px;font-size:10px;color:#666;">
-    BLACK ROSE SYSTEMS — ${new Date().toLocaleString('ar-SA')}
+    Haz Cafe — ${new Date().toLocaleString('ar-SA')}
   </div>
 </div>`;
     const win = window.open('', '_blank', 'width=400,height=700');
@@ -978,7 +978,7 @@ ${html}
                     {Object.entries(activeShift.paymentBreakdown || {}).map(([key, value]) => {
                       if (!value || value === 0) return null;
                       const labels: Record<string, string> = {
-                        cash: 'نقدي', card: 'شبكة', loyalty: 'بطاقة بلاك روز'
+                        cash: 'نقدي', card: 'شبكة', loyalty: 'بطاقة مقهى حاز'
                       };
                       return (
                         <div key={key} className="flex justify-between items-center">
@@ -1388,7 +1388,7 @@ ${html}
                   {Object.entries(selectedZReport.paymentBreakdown || {}).map(([key, value]) => {
                     if (!value || value === 0) return null;
                     const labels: Record<string, string> = {
-                      cash: 'نقدي', card: 'شبكة', loyalty: 'بطاقة بلاك روز'
+                      cash: 'نقدي', card: 'شبكة', loyalty: 'بطاقة مقهى حاز'
                     };
                     return (
                       <div key={key} className="flex justify-between">

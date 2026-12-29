@@ -195,11 +195,11 @@ export default function CustomerAuth() {
         <CardHeader className="space-y-3 text-center pb-6">
           <div className="flex justify-center">
             <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg border border-border bg-muted">
-              <img src={blackroseLogo} alt="BLACK ROSE CAFE" className="w-full h-full object-cover rounded-2xl" />
+              <img src={blackroseLogo} alt="Haz Cafe" className="w-full h-full object-cover rounded-2xl" />
             </div>
           </div>
           <CardTitle className="tracking-tight text-3xl font-bold text-foreground">
-            {i18n.language === 'ar' ? "مرحباً بك في BLACK ROSE CAFE" : "Welcome to BLACK ROSE CAFE"}
+            {i18n.language === 'ar' ? "مرحباً بك في Haz Cafe" : "Welcome to Haz Cafe"}
           </CardTitle>
           <CardDescription className="text-lg text-[#b2babc]">
             {i18n.language === 'ar' ? "سجل دخولك للحصول على حسابك الخاص" : "Sign in to access your account"}

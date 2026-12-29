@@ -283,7 +283,7 @@ export default function HardwareManagementPage() {
   }, [printerPort]);
 
   const testPrint = useCallback(async () => {
-    const ok = await sendToPrinter([INIT, ALIGN_CENTER, BOLD_ON, encodeArabic('BLACK ROSE CAFE'), BOLD_OFF, encodeArabic(tc('اختبار الطابعة', 'Printer Test')), encodeArabic(new Date().toLocaleString('ar-SA')), FEED, ...(autoCut ? [CUT] : [])]);
+    const ok = await sendToPrinter([INIT, ALIGN_CENTER, BOLD_ON, encodeArabic('Haz Cafe'), BOLD_OFF, encodeArabic(tc('اختبار الطابعة', 'Printer Test')), encodeArabic(new Date().toLocaleString('ar-SA')), FEED, ...(autoCut ? [CUT] : [])]);
     if (ok) toast({ title: tc('✅ تمت الطباعة', '✅ Printed Successfully') });
   }, [sendToPrinter, autoCut]);
 
@@ -300,8 +300,8 @@ export default function HardwareManagementPage() {
       crypto.getRandomValues(challenge);
       const cred = await navigator.credentials.create({
         publicKey: {
-          challenge, rp: { name: 'BLACK ROSE CAFE', id: window.location.hostname },
-          user: { id: new Uint8Array(16), name: 'employee', displayName: 'BLACK ROSE Employee' },
+          challenge, rp: { name: 'Haz Cafe', id: window.location.hostname },
+          user: { id: new Uint8Array(16), name: 'employee', displayName: 'Haz Cafe Employee' },
           pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
           authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
           timeout: 60000,

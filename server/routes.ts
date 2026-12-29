@@ -1717,7 +1717,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!config) {
         config = await BusinessConfigModel.create({
           tenantId,
-          tradeNameAr: "بلاك روز",
+          tradeNameAr: "مقهى حاز",
           tradeNameEn: "مقهى حاز",
           activityType: "both",
           isFoodEnabled: true,

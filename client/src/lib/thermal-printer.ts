@@ -87,7 +87,7 @@ export interface PrinterSettings {
   /** ترميز العربية: utf8 للطابعات الحديثة (Xprinter/Epson) | cp864 لطابعات ProPOS/CP864 القديمة */
   arabicEncoding?: 'utf8' | 'cp864';
   /** الرابط العام للمتجر (يُستخدم لباركود تتبع الطلب)
-   *  مثال: https://blackrose.com.sa
+   *  مثال: رابط الموقع العام المحدد للمنشأة
    *  إذا تُرك فارغاً يستخدم window.location.origin */
   publicBaseUrl?: string;
 }
@@ -716,7 +716,7 @@ export function buildEscPosReceipt(data: EscPosReceiptData): Uint8Array {
   buf.push(...enc('** شكراً لزيارتكم **'), 0x0a);
   buf.push(...CMD.BOLD_OFF);
   buf.push(...enc('الاسعار شاملة ضريبة القيمة المضافة'), 0x0a);
-  buf.push(...enc('BLACK ROSE CAFE'), 0x0a);
+  buf.push(...enc('Haz Cafe'), 0x0a);
 
   if (data.skipCut) {
     // Caller will append more data (e.g. QR raster) before cutting
@@ -1422,7 +1422,7 @@ export async function buildShiftReportCanvas(opts: ShiftReportOpts): Promise<HTM
 
   // ── FOOTER ────────────────────────────────────────────────────────────────
   drawDash();
-  drawCenter(`BLACK ROSE SYSTEMS — ${new Date().toLocaleString('ar-SA')}`, Math.round(FS * 0.8), false, '#666');
+  drawCenter(`Haz Cafe — ${new Date().toLocaleString('ar-SA')}`, Math.round(FS * 0.8), false, '#666');
 
   y += 40; // feed before cut
 
@@ -1608,7 +1608,7 @@ export async function buildGenericReportCanvas(opts: GenericReportOpts): Promise
 
   // ── FOOTER ──
   drawDash();
-  drawCenter(opts.footer || `BLACK ROSE SYSTEMS — ${new Date().toLocaleString('ar-SA')}`, Math.round(FS * 0.8), false, '#666');
+  drawCenter(opts.footer || `Haz Cafe — ${new Date().toLocaleString('ar-SA')}`, Math.round(FS * 0.8), false, '#666');
 
   y += 40; // feed before cut
 
@@ -2497,7 +2497,7 @@ export function getBluetoothState(): { connected: boolean; deviceName: string | 
  * 5. Falls back to browser print dialog
  */
 /**
- * Cloud Print Queue mode — posts the job to the BLACK ROSE CAFE server.
+ * Cloud Print Queue mode — posts the job to the Haz Cafe server.
  * A local print-agent.js running near the printer picks up the job and prints.
  */
 export async function queuePrint(escData: Uint8Array, printerIp: string, printerPort = 9100): Promise<PrintResult> {

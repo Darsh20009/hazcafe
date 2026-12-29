@@ -40,7 +40,7 @@ export default function ForgotPassword() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    document.title = tc("نسيت كلمة المرور - BLACK ROSE CAFE | إعادة تعيين", "Forgot Password - BLACK ROSE CAFE | Reset");
+    document.title = tc("نسيت كلمة المرور - Haz Cafe | إعادة تعيين", "Forgot Password - Haz Cafe | Reset");
   }, [tc]);
 
   const err = (msg: string) => toast({ title: tc("خطأ", "Error"), description: msg, variant: "destructive" });
@@ -209,7 +209,7 @@ export default function ForgotPassword() {
       <Card className="w-full max-w-md border-primary/30 bg-card backdrop-blur shadow-xl">
         <CardHeader className="space-y-3 text-center pb-4">
           <div className="flex justify-center mb-1">
-            <img src={blackroseLogoStaff} alt="BLACK ROSE" className="h-12 object-contain" />
+            <img src={blackroseLogoStaff} alt="Haz Cafe" className="h-12 object-contain" />
           </div>
           <CardTitle className="text-2xl font-bold text-foreground">{titles[step]}</CardTitle>
           <CardDescription className="text-muted-foreground">{descs[step]}</CardDescription>

@@ -170,7 +170,7 @@ export default function PaymentMethods({
     const isSelected = selectedMethod === method.id;
     const isComingSoon = COMING_SOON_METHODS.includes(method.id as string);
 
-    // Filter for POS: Only Cash, Network (pos), and BLACK ROSE Card (qahwa-card)
+    // Filter for POS: Only Cash, Network (pos), and Haz Cafe Rewards Card (qahwa-card)
     const allowedPosMethods = ['cash', 'pos', 'qahwa-card'];
     const isPosRoute = window.location.pathname.includes('/employee/pos');
     if (isPosRoute && !allowedPosMethods.includes(method.id as string)) {
@@ -425,12 +425,12 @@ export default function PaymentMethods({
                                   onSelectMethod(method.id);
                                   toast({
                                     title: tc("تم اختيار الدفع بالبطاقة", "Card payment selected"),
-                                    description: tc("سيتم خصم قيمة الطلب من رصيد بطاقة بلاك روز الخاصة بك", "The order value will be deducted from your card balance"),
+                                    description: tc("سيتم خصم قيمة الطلب من رصيد بطاقة مقهى حاز الخاصة بك", "The order value will be deducted from your card balance"),
                                   });
                                 }}
                               >
                                 <Zap className="w-4 h-4 ml-2" />
-                                {tc("ادفع ببطاقة بلاك روز (كوبي)", "Pay with Black Rose Card (Copy)")}
+                                {tc("ادفع ببطاقة مقهى حاز (كوبي)", "Pay with Haz Cafe Rewards Card (Copy)")}
                               </Button>
                                {foundCard && (
                               <Button 

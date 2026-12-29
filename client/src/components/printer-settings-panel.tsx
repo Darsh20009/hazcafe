@@ -385,7 +385,7 @@ export default function PrinterSettingsPanel() {
       const pw = settings.paperWidth;
 
       const escData = await buildReceiptBitmapEscPos({
-        shopName: 'BLACK ROSE CAFE',
+        shopName: 'Haz Cafe',
         vatNumber: '---',
         branchName: 'مرحبا في نظام Qirox Studio',
         orderNumber: 'TEST',

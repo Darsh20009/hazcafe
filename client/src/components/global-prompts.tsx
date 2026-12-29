@@ -205,7 +205,7 @@ export function GlobalPrompts() {
               {/* Header row */}
               <div className="flex items-center gap-3 mb-3">
                 <div className="relative shrink-0">
-                  <img src={blackroseLogo} alt="BLACK ROSE" className="w-10 h-10 rounded-xl border border-white/10" />
+                  <img src={blackroseLogo} alt="Haz Cafe" className="w-10 h-10 rounded-xl border border-white/10" />
                   <div className="absolute -bottom-1 -left-1 w-5 h-5 bg-[#C8A53A] rounded-full flex items-center justify-center border border-[#0f1117]">
                     <Bell className="w-2.5 h-2.5 text-black" />
                   </div>
