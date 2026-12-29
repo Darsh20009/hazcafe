@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import brand from "@/lib/brand";
 
 export default function PrivacyPolicy() {
   return (
@@ -15,7 +16,7 @@ export default function PrivacyPolicy() {
         <div className="space-y-8">
           <div className="text-center border-b pb-8">
             <h1 className="text-3xl font-bold mb-2">سياسة الخصوصية</h1>
-            <p className="text-muted-foreground text-sm">Privacy Policy — BLACK ROSE CAFE</p>
+            <p className="text-muted-foreground text-sm">Privacy Policy — {brand.nameEn}</p>
             <p className="text-xs text-muted-foreground mt-1">آخر تحديث: مايو 2026</p>
           </div>
 
@@ -24,7 +25,7 @@ export default function PrivacyPolicy() {
             <section>
               <h2 className="text-lg font-semibold mb-2">١. المقدمة</h2>
               <p>
-                مرحباً بك في تطبيق BLACK ROSE CAFE. نحن نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية.
+                مرحباً بك في تطبيق {brand.nameAr}. نحن نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية.
                 تصف هذه السياسة كيفية جمع معلوماتك واستخدامها وحمايتها عند استخدام تطبيقنا وموقعنا الإلكتروني.
               </p>
             </section>
@@ -104,9 +105,10 @@ export default function PrivacyPolicy() {
                 لأي استفسار حول سياسة الخصوصية أو بياناتك:
               </p>
               <div className="mt-2 p-3 bg-muted rounded-lg text-muted-foreground">
-                <p>BLACK ROSE CAFE</p>
-                <p>البريد الإلكتروني: <a href="mailto:cafe@qiroxstudio.online" className="text-primary underline">cafe@qiroxstudio.online</a></p>
-                <p>الموقع: <a href="https://www.blackrose.com.sa" className="text-primary underline">www.blackrose.com.sa</a></p>
+                <p>{brand.nameAr}</p>
+                {brand.emailSupport && <p>البريد الإلكتروني: <a href={`mailto:${brand.emailSupport}`} className="text-primary underline">{brand.emailSupport}</a></p>}
+                {brand.websiteUrl && <p>الموقع: <a href={brand.websiteUrl} className="text-primary underline">{brand.websiteUrl}</a></p>}
+                {!brand.emailSupport && !brand.websiteUrl && <p>للطلبات المتعلقة بالخصوصية، يرجى التواصل مباشرةً مع إدارة المقهى.</p>}
               </div>
             </section>
           </div>
@@ -116,7 +118,7 @@ export default function PrivacyPolicy() {
             <h2 className="text-xl font-bold mb-4 text-center">Privacy Policy (English)</h2>
             <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
               <p>
-                <strong className="text-foreground">1. Introduction.</strong> BLACK ROSE CAFE ("we", "us") respects your privacy.
+                <strong className="text-foreground">1. Introduction.</strong> {brand.nameEn} ("we", "us") respects your privacy.
                 This policy explains how we collect, use, and protect your personal information when you use our app or website.
               </p>
               <p>
@@ -142,17 +144,17 @@ export default function PrivacyPolicy() {
               </p>
               <p>
                 <strong className="text-foreground">7. Your Rights.</strong> You may access, correct, or delete your data at any time
-                by contacting us at <a href="mailto:cafe@qiroxstudio.online" className="text-primary underline">cafe@qiroxstudio.online</a>.
+                {brand.emailSupport ? <>by contacting us at <a href={`mailto:${brand.emailSupport}`} className="text-primary underline">{brand.emailSupport}</a>.</> : "by contacting cafe management directly."}
               </p>
               <p>
-                <strong className="text-foreground">8. Contact.</strong> BLACK ROSE CAFE ·{" "}
-                <a href="mailto:cafe@qiroxstudio.online" className="text-primary underline">cafe@qiroxstudio.online</a>
+                <strong className="text-foreground">8. Contact.</strong> {brand.nameEn}
+                {brand.emailSupport && <> · <a href={`mailto:${brand.emailSupport}`} className="text-primary underline">{brand.emailSupport}</a></>}
               </p>
             </div>
           </div>
 
           <div className="text-center text-xs text-muted-foreground border-t pt-6">
-            © 2026 BLACK ROSE CAFE — جميع الحقوق محفوظة
+            © 2026 {brand.nameAr} — جميع الحقوق محفوظة
           </div>
         </div>
       </div>

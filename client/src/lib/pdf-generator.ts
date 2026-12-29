@@ -1,6 +1,7 @@
 import type { Order } from "@shared/schema";
 import type { PaymentMethod } from "@shared/schema";
 import QRCode from "qrcode";
+import brand from "@/lib/brand";
 
 interface CartItem {
   coffeeItemId: string;
@@ -69,7 +70,7 @@ export const generatePDF = async (
   cartItems: CartItem[],
   paymentMethod: PaymentMethod
 ): Promise<Blob> => {
-  const websiteUrl = 'https://www.blackrose.com.sa';
+  const websiteUrl = window.location.origin;
   const qrCodeDataURL = await QRCode.toDataURL(websiteUrl, {
     width: 120,
     margin: 2,
@@ -89,53 +90,53 @@ export const generatePDF = async (
 <html dir="rtl" lang="ar">
 <head>
   <meta charset="UTF-8">
-  <title>فاتورة - BLACK ROSE CAFE</title>
+  <title>فاتورة - ${brand.nameAr}</title>
   <style>
     body { font-family: Arial, sans-serif; direction: rtl; padding: 40px; color: #000; font-size: 14px; line-height: 1.6; }
-    h1 { color: #B8860B; text-align: center; font-size: 36px; margin: 0; }
-    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #D4AF37; padding-bottom: 20px; margin-bottom: 30px; background: linear-gradient(135deg, #FFF8DC, #FFFBEB); padding: 20px; border-radius: 12px; }
-    .section { background: linear-gradient(135deg, #FFF8DC, #FFFBEB); padding: 20px; border-radius: 12px; border: 2px solid #D4AF37; margin-bottom: 20px; }
+    h1 { color: #17110d; text-align: center; font-size: 36px; margin: 0; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #b45319; padding-bottom: 20px; margin-bottom: 30px; background: linear-gradient(135deg, #fff4e8, #f8f1e6); padding: 20px; border-radius: 12px; }
+    .section { background: linear-gradient(135deg, #fffaf4, #f8f1e6); padding: 20px; border-radius: 12px; border: 2px solid #dfc8b1; margin-bottom: 20px; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
     th { background: #f8f9fa; padding: 12px; border: 1px solid #ddd; font-weight: bold; text-align: right; }
-    .total { font-size: 18px; font-weight: bold; color: #D4AF37; }
-    .footer { text-align: center; border-top: 4px solid #D4AF37; padding-top: 20px; margin-top: 30px; color: #8B6F47; }
+    .total { font-size: 18px; font-weight: bold; color: #17110d; }
+    .footer { text-align: center; border-top: 4px solid #b45319; padding-top: 20px; margin-top: 30px; color: #33251c; }
     @media print { button { display: none; } }
   </style>
 </head>
 <body>
   <div class="header">
     <div style="flex:1;text-align:center;">
-      <h1>BLACK ROSE CAFE</h1>
-      <p style="color:#8B6F47;font-size:16px;margin:8px 0;">تجربة قهوة استثنائية</p>
-      <p style="color:#666;font-style:italic;">"لكل لحظة قهوة ، لحظة نجاح"</p>
+      <h1>${brand.nameAr}</h1>
+      <p style="color:#17110d;font-size:16px;margin:8px 0;">شاي ومخبوزات طازجة</p>
+      <p style="color:#33251c;font-style:italic;">${brand.taglineAr}</p>
     </div>
     <div style="text-align:center;padding:0 20px;">
-      <img src="${qrCodeDataURL}" alt="QR Code" style="width:100px;height:100px;border:2px solid #D4AF37;border-radius:8px;" />
-      <p style="margin:8px 0 0;color:#8B6F47;font-size:11px;">امسح للوصول للموقع</p>
+      <img src="${qrCodeDataURL}" alt="QR Code" style="width:100px;height:100px;border:2px solid #b45319;border-radius:8px;" />
+      <p style="margin:8px 0 0;color:#17110d;font-size:11px;">امسح لزيارة الموقع</p>
     </div>
   </div>
 
   <div class="section">
-    <h2 style="color:#D4AF37;text-align:center;margin-top:0;">فاتورة استلام الطلب</h2>
+    <h2 style="color:#17110d;text-align:center;margin-top:0;">فاتورة استلام الطلب</h2>
     <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
-      <span style="font-weight:bold;color:#8B6F47;">اسم العميل:</span>
-      <span style="font-weight:bold;color:#D4AF37;">${(order.customerInfo as any)?.customerName || 'غير محدد'}</span>
+      <span style="font-weight:bold;color:#17110d;">اسم العميل:</span>
+      <span style="font-weight:bold;color:#17110d;">${(order.customerInfo as any)?.customerName || 'غير محدد'}</span>
     </div>
     <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
-      <span style="font-weight:bold;color:#8B6F47;">رقم الطلب:</span>
+      <span style="font-weight:bold;color:#17110d;">رقم الطلب:</span>
       <span style="font-weight:bold;">${order.orderNumber}</span>
     </div>
     <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
-      <span style="font-weight:bold;color:#8B6F47;">التاريخ:</span>
+      <span style="font-weight:bold;color:#17110d;">التاريخ:</span>
       <span>${new Date(order.createdAt).toLocaleDateString('ar-SA')}</span>
     </div>
     <div style="display:flex;justify-content:space-between;">
-      <span style="font-weight:bold;color:#8B6F47;">الوقت:</span>
+      <span style="font-weight:bold;color:#17110d;">الوقت:</span>
       <span>${new Date(order.createdAt).toLocaleTimeString('ar-SA')}</span>
     </div>
   </div>
 
-  <h3 style="color:#D4AF37;">تفاصيل الطلب</h3>
+  <h3 style="color:#17110d;">تفاصيل الطلب</h3>
   <table>
     <thead>
       <tr>
@@ -151,7 +152,7 @@ export const generatePDF = async (
   </div>
 
   <div class="section">
-    <h3 style="color:#D4AF37;margin-top:0;">طريقة الدفع</h3>
+    <h3 style="color:#17110d;margin-top:0;">طريقة الدفع</h3>
     <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
       <span style="font-weight:bold;">الطريقة:</span>
       <span>${paymentMethodNames[paymentMethod] || paymentMethod}</span>
@@ -163,13 +164,13 @@ export const generatePDF = async (
   </div>
 
   <div class="footer">
-    <p style="font-size:18px;font-weight:bold;color:#B8860B;">شكراً لاختياركم BLACK ROSE CAFE</p>
-    <p style="font-style:italic;">"لكل لحظة قهوة ، لحظة نجاح"</p>
-    <p style="font-size:12px;color:#888;">${new Date().toLocaleDateString('ar-SA')} | ${new Date().toLocaleTimeString('ar-SA')}</p>
+    <p style="font-size:18px;font-weight:bold;color:#17110d;">شكراً لاختياركم ${brand.nameAr}</p>
+    <p style="font-style:italic;color:#33251c;">${brand.taglineAr}</p>
+    <p style="font-size:12px;color:#33251c;">${new Date().toLocaleDateString('ar-SA')} | ${new Date().toLocaleTimeString('ar-SA')}</p>
   </div>
 
   <div style="text-align:center;margin-top:20px;">
-    <button onclick="window.print()" style="background:#D4AF37;color:#fff;border:none;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer;">طباعة / حفظ PDF</button>
+    <button onclick="window.print()" style="background:#e3865b;color:#17110d;border:1px solid #b45319;padding:12px 30px;font-size:16px;border-radius:8px;cursor:pointer;">طباعة / حفظ PDF</button>
   </div>
 </body>
 </html>`;

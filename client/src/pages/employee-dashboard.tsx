@@ -13,11 +13,12 @@ import { LoadingState, EmptyState, ErrorState } from "@/components/ui/states";
 import { EmployeeSidebar } from "@/components/employee-sidebar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import html2canvas from "html2canvas";
-const blackroseLogoStaff = "/tenant-logo.webp";
 import type { Employee } from "@shared/schema";
 import { useRealtimeEvent, useRealtimeStatus } from "@/hooks/useRealtimeEngine";
 import { queryClient } from "@/lib/queryClient";
 import { playNotificationSound } from "@/lib/notification-sounds";
+import brand from "@/lib/brand";
+const blackroseLogoStaff = brand.logoStaff;
 
 interface LeaveRequest {
   id: string;
@@ -669,7 +670,7 @@ export default function EmployeeDashboard() {
                       </div>
 
                       <div className="border-t-2 border-primary/20 pt-6 mt-6 space-y-2 text-right">
-                        <p className="text-primary/90 text-xs">{t('employee.website')}</p>
+                        {brand.websiteUrl && <p className="text-primary/90 text-xs break-all">{brand.websiteUrl}</p>}
                         <p className="text-primary/60 text-xs">{t('employee.rights')}</p>
                       </div>
                     </div>

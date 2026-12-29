@@ -356,7 +356,7 @@ export default function AdminReports() {
         </table>
 
         <div style="text-align:center;margin-top:10px;font-size:10px;color:#777;border-top:1px solid #ccc;padding-top:6px;">
-          <div>${brand.nameEn} — www.blackrose.com.sa</div>
+          <div>${brand.nameEn}</div>
           <div>تم الإصدار: ${printDate} ${printTime}</div>
         </div>
       </div>`;

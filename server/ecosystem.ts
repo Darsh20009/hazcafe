@@ -155,13 +155,18 @@ async function executeAction(action: any, event: string, data: any, tenantId?: s
     const bodyHtml = interpolate(config.message || "<p>حدث: {{event}}</p><pre>{{json}}</pre>", { event, json: JSON.stringify(data, null, 2), ...data });
     const apiKey = process.env.SMTP2GO_API_KEY;
     if (!apiKey) return;
+    const sender = process.env.SMTP_FROM?.trim();
+    if (!sender) {
+      console.warn("[ecosystem] Skipping email notification because SMTP_FROM is not configured for this tenant.");
+      return;
+    }
     await fetch("https://api.smtp2go.com/v3/email/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         api_key: apiKey,
         to: [config.to],
-        sender: process.env.SMTP_FROM || "cafe@qiroxstudio.online",
+        sender,
         subject,
         html_body: bodyHtml,
       }),

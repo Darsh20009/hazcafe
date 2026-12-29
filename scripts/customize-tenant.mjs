@@ -86,8 +86,14 @@ const brandingAssets = {
 const safeDisplayName = value => String(value || "").trim().replace(/[<>"'`\\$]/g, character => ({
   "<": "‹", ">": "›", '"': "”", "'": "’", "`": "’", "\\": "＼", "$": "＄",
 }[character]));
-const brandNameEn = safeDisplayName(config.businessNameEn || config.businessName);
-const brandNameAr = safeDisplayName(config.businessName);
+const configuredBrandNameEn = safeDisplayName(config.businessNameEn);
+const configuredBrandNameAr = safeDisplayName(config.businessName);
+const brandNameEn = configuredBrandNameEn && !/black\s+rose/i.test(configuredBrandNameEn)
+  ? configuredBrandNameEn
+  : "Haz Cafe";
+const brandNameAr = configuredBrandNameAr && !/بلاك\s+روز|black\s+rose/i.test(configuredBrandNameAr)
+  ? configuredBrandNameAr
+  : "مقهى حاز";
 const taglineEn = safeDisplayName(config.taglineEn || "Authentic flavor, quality in every detail");
 const taglineAr = safeDisplayName(config.taglineAr || "نكهة أصيلة .. بجودة عالية");
 const descriptionEn = safeDisplayName(config.descriptionEn || "Enjoy the finest tea and fresh pastries");
@@ -102,20 +108,13 @@ await writeFile(
 );
 
 const color = config.primaryColor.toLowerCase();
-const rgb = [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16) / 255);
-const max = Math.max(...rgb);
-const min = Math.min(...rgb);
-const delta = max - min;
-let hue = 0;
-if (delta) {
-  if (max === rgb[0]) hue = ((rgb[1] - rgb[2]) / delta) % 6;
-  else if (max === rgb[1]) hue = (rgb[2] - rgb[0]) / delta + 2;
-  else hue = (rgb[0] - rgb[1]) / delta + 4;
-}
-hue = Math.round((hue * 60 + 360) % 360);
-const lightness = (max + min) / 2;
-const saturation = delta ? delta / (1 - Math.abs(2 * lightness - 1)) : 0;
-const hsl = { h: hue, s: Math.round(saturation * 100), l: Math.round(lightness * 100) };
+const hazBrandColors = {
+  primary: { h: 19, s: 70, l: 62, hex: "#e3865b" },
+  primaryLight: { h: 19, s: 70, l: 68, hex: "#e79875" },
+  background: { h: 34, s: 56, l: 95, hex: "#f8f1e6" },
+  surface: { h: 36, s: 60, l: 98, hex: "#fdfaf4" },
+  accent: { h: 19, s: 70, l: 62, hex: "#e3865b" },
+};
 
 const brandPath = resolve(root, "client/src/lib/brand.ts");
 let brand = await readFile(brandPath, "utf8");
@@ -141,9 +140,11 @@ const values = {
   logoAssetStaff: brandingAssets.logoUrl,
   logoEmailUrl: brandingAssets.logoUrl,
   ogImageUrl: brandingAssets.heroImageUrl,
-  themeColor: color,
+  themeColor: hazBrandColors.primary.hex,
   website: config.websiteUrl || "",
   websiteUrl: config.websiteUrl || "",
+  emailNoReply: config.emailNoReply || "",
+  emailSupport: config.emailSupport || "",
   commercialRegister: config.commercialRegNumber,
   registrationNumber: config.commercialRegNumber,
   taxNumber: config.taxNumber || "",
@@ -166,13 +167,7 @@ if (colorsStart >= 0) {
   }
   if (close > open) {
     let colors = brand.slice(open, close + 1);
-    const replacements = {
-      primary: { ...hsl, hex: color },
-      primaryLight: { h: hsl.h, s: Math.max(0, hsl.s - 5), l: Math.min(96, hsl.l + 30), hex: color },
-      background: { h: 0, s: 0, l: 100, hex: "#ffffff" },
-      surface: { h: 0, s: 0, l: 100, hex: "#ffffff" },
-      accent: { ...hsl, hex: config.secondaryColor || color },
-    };
+    const replacements = hazBrandColors;
     for (const [name, values] of Object.entries(replacements)) {
       const start = colors.search(new RegExp(`\\b${name}\\s*:\\s*\\{`));
       if (start < 0) continue;
@@ -310,9 +305,10 @@ ${anchor}`);
 const cssPath = resolve(root, "client/src/index.css");
 let css = await readFile(cssPath, "utf8");
 css = css.replace(/\/\* QIROX CUSTOMER COLORS \*\/[\s\S]*?\/\* END QIROX CUSTOMER COLORS \*\//g, "");
-const luminance = rgb.reduce((sum, v, i) => sum + (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][i], 0);
-const foreground = luminance > .179 ? "0 0% 9%" : "0 0% 100%";
-css += `\n/* QIROX CUSTOMER COLORS */\n:root { --primary: ${hsl.h} ${hsl.s}% ${hsl.l}%; --primary-foreground: ${foreground}; --ring: ${hsl.h} ${hsl.s}% ${hsl.l}%; --brand-primary: ${color}; --brand-secondary: ${config.secondaryColor || color}; }\n/* END QIROX CUSTOMER COLORS */\n`;
+const primary = hazBrandColors.primary;
+const primaryLight = hazBrandColors.primaryLight;
+const primaryForeground = "20 35% 12%";
+css += `\n/* QIROX CUSTOMER COLORS */\n:root { --primary: ${primary.h} ${primary.s}% ${primary.l}%; --primary-light: ${primaryLight.h} ${primaryLight.s}% ${primaryLight.l}%; --primary-foreground: ${primaryForeground}; --accent: ${primary.h} ${primary.s}% ${primary.l}%; --accent-foreground: ${primaryForeground}; --ring: ${primary.h} ${primary.s}% ${primary.l}%; --brand-primary: ${color}; --brand-secondary: ${config.secondaryColor || hazBrandColors.primaryLight.hex}; }\n[class*="text-primary"], [class*="text-accent"], [class*="text-destructive"], [class*="text-success"], [class*="text-warning"] { color: hsl(var(--foreground)) !important; }\n/* END QIROX CUSTOMER COLORS */\n`;
 await writeFile(cssPath, css);
 
 const deliveryEntitlements = {
@@ -356,7 +352,7 @@ setMetaTag("name", "description", descriptionAr);
 setMetaTag("name", "author", brandNameAr);
 setMetaTag("name", "application-name", brandNameAr);
 setMetaTag("name", "apple-mobile-web-app-title", brandNameAr);
-setMetaTag("name", "theme-color", color);
+setMetaTag("name", "theme-color", hazBrandColors.primary.hex);
 setMetaTag("property", "og:title", pageTitle);
 setMetaTag("property", "og:description", descriptionAr);
 setMetaTag("property", "og:site_name", brandNameAr);
@@ -383,6 +379,18 @@ function rebrandText(source) {
     .replaceAll(brandNameEn, protectedBrandEn)
     .replaceAll(brandNameAr, protectedBrandAr)
     .replace(/https:\/\/raw\.githubusercontent\.com\/cluny\.cafe\/logo\.png/gi, emailLogoSource)
+    .replace(/\bJoin the Black Rose World\b/gi, `Join ${brandNameEn}`)
+    .replace(/انضم لعالم بلاك\s+روز/g, `انضم إلى ${brandNameAr}`)
+    .replace(/\bBLACK\s+ROSE\s+SYSTEMS\b/gi, brandNameEn)
+    .replace(/\bBLACK\s+ROSE\s+CAFE\b/gi, brandNameEn)
+    .replace(/\bBLACK\s+ROSE\s+POINTS(?:\s+DISCOUNT)?\b/gi, `${brandNameEn} points`)
+    .replace(/\bBLACK\s+ROSE\s+CARD\b/gi, `${brandNameEn} Rewards Card`)
+    .replace(/\bBLACK\s+ROSE\b/gi, brandNameEn)
+    .replace(/خصم نقاط بلاك\s+روز/g, `خصم نقاط ${brandNameAr}`)
+    .replace(/نقاط بلاك\s+روز/g, `نقاط ${brandNameAr}`)
+    .replace(/بطاقة بلاك\s+روز/g, `بطاقة ${brandNameAr}`)
+    .replace(/بلاك\s+روز\s+كافيه/g, brandNameAr)
+    .replace(/بلاك\s+روز/g, brandNameAr)
     .replace(/\bCLUNY\s+(?:CAFE|SYSTEMS)\b/gi, brandNameEn)
     .replace(/\bCLUNY\b/gi, brandNameEn)
     .replace(/\bCluny\s+(?:Cafe|Systems)\b/g, brandNameEn)

@@ -121,54 +121,44 @@ a, button, input, select, textarea, label, [role="button"] {
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* ═══════════════════════════════════════════════════════════════
-     🎨 BLACK ROSE - Elegant Modern Design
-     Light Grey Background with Dark Accents
-     ═══════════════════════════════════════════════════════════════ */
-  
-  /* Base Colors - Clean White & Dark */
-  --background: 0 0% 100%; /* Pure white background */
-  --foreground: 0 0% 0%; /* Absolute black text */
-  --border: 0 0% 90%; /* Subtle border */
-  --card: 0 0% 98%; /* Slightly grey cards */
-  --card-foreground: 0 0% 10%; 
-  --card-border: 0 0% 92%;
+  /* Haz Cafe — tea-stain cream, toasted pastry, and logo rust */
+  --background: 34 56% 95%;
+  --foreground: 20 35% 12%;
+  --border: 27 25% 82%;
+  --card: 36 60% 98%;
+  --card-foreground: 20 35% 12%;
+  --card-border: 28 27% 84%;
 
-  /* Sidebar - Light/Glass Theme */
-  --sidebar: 0 0% 98%; 
-  --sidebar-foreground: 0 0% 10%; 
-  --sidebar-border: 0 0% 90%;
-  --sidebar-primary: 0 0% 0%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 0 0% 94%;
-  --sidebar-accent-foreground: 0 0% 0%;
-  --sidebar-ring: 0 0% 20%;
+  --sidebar: 31 49% 92%;
+  --sidebar-foreground: 20 35% 12%;
+  --sidebar-border: 27 25% 80%;
+  --sidebar-primary: 19 70% 62%;
+  --sidebar-primary-foreground: 20 35% 12%;
+  --sidebar-accent: 29 47% 86%;
+  --sidebar-accent-foreground: 20 35% 12%;
+  --sidebar-ring: 19 70% 48%;
 
-  /* Primary - QIROX Purple (Foodics-style UI) */
-  --primary: 262 83% 58%;
-  --primary-foreground: 0 0% 100%;
+  /* Warm rust is deliberately light enough to carry a near-black label */
+  --primary: 19 70% 62%;
+  --primary-light: 19 70% 68%;
+  --primary-foreground: 20 35% 12%;
 
-  /* Secondary - Neutral Grey */
-  --secondary: 0 0% 85%; 
-  --secondary-foreground: 0 0% 20%;
+  --secondary: 31 42% 87%;
+  --secondary-foreground: 20 35% 12%;
 
-  /* Muted */
-  --muted: 0 0% 60%;
-  --muted-foreground: 0 0% 45%;
+  /* Muted surfaces stay cream; muted copy remains dark and readable */
+  --muted: 31 34% 89%;
+  --muted-foreground: 22 25% 29%;
 
-  /* Accent */
-  --accent: 0 0% 80%; 
-  --accent-foreground: 0 0% 0%;
+  --accent: 19 70% 62%;
+  --accent-foreground: 20 35% 12%;
+  --ring: 19 70% 62%;
 
-  /* Ring */
-  --ring: 0 0% 20%;
-
-  /* Charts - Premium Palette */
-  --chart-1: 160 55% 42%; /* Teal Green */
-  --chart-2: 200 70% 50%; /* Ocean Blue */
-  --chart-3: 160 70% 40%; /* Emerald */
-  --chart-4: 0 75% 55%; /* Ruby */
-  --chart-5: 270 60% 55%; /* Amethyst */
+  --chart-1: 19 78% 35%;
+  --chart-2: 32 65% 42%;
+  --chart-3: 148 38% 31%;
+  --chart-4: 2 58% 43%;
+  --chart-5: 215 32% 36%;
 
   /* Typography */
   --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
@@ -177,19 +167,19 @@ a, button, input, select, textarea, label, [role="button"] {
   --font-mono: 'SF Mono', Menlo, monospace;
   --radius: 0.625rem; /* 10px - subtle rounded corners */
 
-  /* Premium Shadows with Gold Tint */
-  --shadow-2xs: 0 1px 2px 0 rgba(43, 40, 35, 0.03);
-  --shadow-xs: 0 1px 3px 0 rgba(43, 40, 35, 0.05);
-  --shadow-sm: 0 2px 4px -1px rgba(43, 40, 35, 0.06), 0 1px 2px -1px rgba(43, 40, 35, 0.04);
-  --shadow: 0 4px 6px -1px rgba(43, 40, 35, 0.08), 0 2px 4px -2px rgba(43, 40, 35, 0.05);
-  --shadow-md: 0 6px 10px -2px rgba(43, 40, 35, 0.1), 0 3px 6px -3px rgba(43, 40, 35, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(43, 40, 35, 0.12), 0 4px 6px -4px rgba(43, 40, 35, 0.08);
-  --shadow-xl: 0 20px 25px -5px rgba(43, 40, 35, 0.15), 0 8px 10px -6px rgba(43, 40, 35, 0.1);
-  --shadow-2xl: 0 25px 50px -12px rgba(43, 40, 35, 0.25);
+  /* Soft toasted-wood depth */
+  --shadow-2xs: 0 1px 2px 0 rgba(74, 43, 25, 0.04);
+  --shadow-xs: 0 1px 3px 0 rgba(74, 43, 25, 0.06);
+  --shadow-sm: 0 2px 4px -1px rgba(74, 43, 25, 0.08), 0 1px 2px -1px rgba(74, 43, 25, 0.04);
+  --shadow: 0 4px 6px -1px rgba(74, 43, 25, 0.1), 0 2px 4px -2px rgba(74, 43, 25, 0.06);
+  --shadow-md: 0 6px 10px -2px rgba(74, 43, 25, 0.12), 0 3px 6px -3px rgba(74, 43, 25, 0.07);
+  --shadow-lg: 0 10px 15px -3px rgba(74, 43, 25, 0.14), 0 4px 6px -4px rgba(74, 43, 25, 0.08);
+  --shadow-xl: 0 20px 25px -5px rgba(74, 43, 25, 0.17), 0 8px 10px -6px rgba(74, 43, 25, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(74, 43, 25, 0.24);
   
-  /* Gold Glow Shadows */
-  --shadow-gold: 0 4px 14px -2px rgba(212, 175, 55, 0.25);
-  --shadow-gold-lg: 0 10px 30px -5px rgba(212, 175, 55, 0.35);
+  /* Brand-rust shadows */
+  --shadow-gold: 0 4px 14px -2px rgba(168, 68, 22, 0.18);
+  --shadow-gold-lg: 0 10px 30px -5px rgba(168, 68, 22, 0.24);
 
   --tracking-normal: 0em;
   --spacing: 0.25rem;
@@ -217,98 +207,92 @@ a, button, input, select, textarea, label, [role="button"] {
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 
   /* ── Semantic Colours – must be present in light mode ───────────── */
-  --destructive: 0 72% 51%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive: 4 78% 68%;
+  --destructive-foreground: 20 35% 12%;
 
-  --success: 142 71% 45%;
-  --success-foreground: 0 0% 100%;
+  --success: 142 42% 58%;
+  --success-foreground: 20 35% 12%;
 
   --warning: 38 92% 50%;
   --warning-foreground: 0 0% 5%;
 
-  /* Popover / dropdown background */
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 10%;
-  --popover-border: 0 0% 90%;
-
-  /* Input surface */
-  --input: 0 0% 92%;
+  /* Popovers and fields use warm surfaces with dark labels */
+  --popover: 36 60% 98%;
+  --popover-foreground: 20 35% 12%;
+  --popover-border: 27 25% 82%;
+  --input: 30 32% 86%;
 }
 
 .dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  --button-outline: rgba(36,21,15, .14);
+  --badge-outline: rgba(36,21,15, .08);
 
-  --opaque-button-border-intensity: 9;
+  --opaque-button-border-intensity: -8;
 
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --elevate-1: rgba(74,43,25, .035);
+  --elevate-2: rgba(74,43,25, .075);
 
-  /* ═══════════════════════════════════════════════════════════════
-     🌙 BLACK ROSE DARK MODE - Modern Night Theme
-     ═══════════════════════════════════════════════════════════════ */
-  
-  --background: 220 25% 10%; /* Deep navy */
-  --foreground: 0 0% 100%; /* Pure white text */
-  --border: 220 20% 18%; /* Subtle dark border */
-  --card: 220 22% 14%; /* Elevated card surface */
-  --card-foreground: 0 0% 92%; /* Light text */
-  --card-border: 220 18% 20%; /* Card border */
+  /* Dark mode intentionally retains Haz Cafe's light, cream surfaces:
+     readable copy stays near-black in every mode. */
+  --background: 34 56% 95%;
+  --foreground: 20 35% 12%;
+  --border: 27 25% 82%;
+  --card: 36 60% 98%;
+  --card-foreground: 20 35% 12%;
+  --card-border: 28 27% 84%;
 
-  --sidebar: 180 40% 12%; /* Deep teal sidebar */
-  --sidebar-foreground: 0 0% 92%; /* Light text */
-  --sidebar-border: 180 35% 16%; /* Dark border */
-  --sidebar-primary: 160 55% 50%; /* Bright green */
-  --sidebar-primary-foreground: 0 0% 100%; /* White text */
-  --sidebar-accent: 180 30% 20%; /* Elevated accent */
-  --sidebar-accent-foreground: 0 0% 90%; /* Light text */
-  --sidebar-ring: 160 55% 50%; /* Green ring */
+  --sidebar: 31 49% 92%;
+  --sidebar-foreground: 20 35% 12%;
+  --sidebar-border: 27 25% 80%;
+  --sidebar-primary: 19 70% 62%;
+  --sidebar-primary-foreground: 20 35% 12%;
+  --sidebar-accent: 29 47% 86%;
+  --sidebar-accent-foreground: 20 35% 12%;
+  --sidebar-ring: 19 70% 48%;
 
-  --popover: 220 22% 14%; /* Card surface */
-  --popover-foreground: 0 0% 92%; /* Light text */
-  --popover-border: 220 18% 20%; /* Border */
+  --popover: 36 60% 98%;
+  --popover-foreground: 20 35% 12%;
+  --popover-border: 27 25% 82%;
 
-  --primary: 160 55% 48%; /* Bright teal green */
-  --primary-foreground: 0 0% 100%; /* White text */
+  --primary: 19 70% 62%;
+  --primary-light: 19 70% 68%;
+  --primary-foreground: 20 35% 12%;
+  --secondary: 31 42% 87%;
+  --secondary-foreground: 20 35% 12%;
+  --muted: 31 34% 89%;
+  --muted-foreground: 22 25% 29%;
+  --accent: 19 70% 62%;
+  --accent-foreground: 20 35% 12%;
 
-  --secondary: 220 18% 20%; /* Dark secondary */
-  --secondary-foreground: 0 0% 88%; /* Light text */
+  --destructive: 4 78% 68%;
+  --destructive-foreground: 20 35% 12%;
 
-  --muted: 220 12% 35%; /* Muted gray */
-  --muted-foreground: 220 10% 60%; /* Gray text */
+  --success: 145 42% 58%;
+  --success-foreground: 20 35% 12%;
 
-  --accent: 200 70% 55%; /* Bright blue accent */
-  --accent-foreground: 0 0% 100%; /* Light text */
+  --warning: 38 88% 66%;
+  --warning-foreground: 20 35% 12%;
 
-  --destructive: 0 70% 55%;
-  --destructive-foreground: 0 0% 100%;
+  --input: 30 32% 86%;
+  --ring: 19 70% 62%;
 
-  --success: 160 70% 45%;
-  --success-foreground: 0 0% 100%;
+  --chart-1: 19 70% 48%;
+  --chart-2: 32 65% 42%;
+  --chart-3: 148 38% 31%;
+  --chart-4: 2 58% 43%;
+  --chart-5: 215 32% 36%;
 
-  --warning: 38 95% 55%;
-  --warning-foreground: 38 100% 12%;
+  --shadow-2xs: 0 1px 2px 0 rgba(74, 43, 25, 0.04);
+  --shadow-xs: 0 1px 3px 0 rgba(74, 43, 25, 0.06);
+  --shadow-sm: 0 2px 4px -1px rgba(74, 43, 25, 0.08), 0 1px 2px -1px rgba(74, 43, 25, 0.04);
+  --shadow: 0 4px 6px -1px rgba(74, 43, 25, 0.1), 0 2px 4px -2px rgba(74, 43, 25, 0.06);
+  --shadow-md: 0 6px 10px -2px rgba(74, 43, 25, 0.12), 0 3px 6px -3px rgba(74, 43, 25, 0.07);
+  --shadow-lg: 0 10px 15px -3px rgba(74, 43, 25, 0.14), 0 4px 6px -4px rgba(74, 43, 25, 0.08);
+  --shadow-xl: 0 20px 25px -5px rgba(74, 43, 25, 0.17), 0 8px 10px -6px rgba(74, 43, 25, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(74, 43, 25, 0.24);
 
-  --input: 220 20% 16%;
-  --ring: 160 55% 48%;
-
-  --chart-1: 160 55% 48%;
-  --chart-2: 200 70% 55%;
-  --chart-3: 160 70% 45%;
-  --chart-4: 0 70% 55%;
-  --chart-5: 270 60% 60%;
-
-  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-  --shadow-xs: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 6px 10px -2px rgba(0, 0, 0, 0.45), 0 3px 6px -3px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.35);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.55), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-
-  --shadow-gold: 0 4px 14px -2px rgba(212, 175, 55, 0.2);
-  --shadow-gold-lg: 0 10px 30px -5px rgba(212, 175, 55, 0.3);
+  --shadow-gold: 0 4px 14px -2px rgba(168, 68, 22, 0.18);
+  --shadow-gold-lg: 0 10px 30px -5px rgba(168, 68, 22, 0.24);
 }
 
 @layer base {
@@ -416,8 +400,8 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .kpi-card {
-    background: linear-gradient(135deg, hsl(225 22% 14%) 0%, hsl(225 22% 12%) 100%);
-    border-color: hsl(225 18% 20%);
+    background: hsl(var(--card));
+    border-color: hsl(var(--card-border));
   }
 
   .dark .kpi-card:hover {
@@ -445,8 +429,8 @@ a, button, input, select, textarea, label, [role="button"] {
 
   /* Gold Gradient Header */
   .header-gold {
-    background: linear-gradient(135deg, hsl(225 25% 15%) 0%, hsl(225 22% 18%) 100%);
-    color: hsl(40 20% 95%);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
   /* Executive Title */
@@ -517,9 +501,9 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .table-premium thead th {
-    background: hsl(225 22% 14%);
-    color: hsl(40 20% 75%);
-    border-bottom-color: hsl(225 18% 22%);
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    border-bottom-color: hsl(var(--border));
   }
 
   .table-premium tbody tr {
@@ -531,7 +515,7 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .table-premium tbody tr:hover {
-    background: hsl(225 22% 15%);
+    background: hsl(var(--secondary));
   }
 
   .table-premium tbody td {
@@ -540,7 +524,7 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .table-premium tbody td {
-    border-bottom-color: hsl(225 18% 18%);
+    border-bottom-color: hsl(var(--border));
   }
 
   /* Premium Badge */
@@ -556,8 +540,8 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .badge-gold {
-    background: linear-gradient(135deg, hsl(43 80% 50%) 0%, hsl(43 85% 55%) 100%);
-    color: hsl(225 30% 12%);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
   .badge-success {
@@ -566,8 +550,8 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .badge-success {
-    background: hsl(160 70% 20%);
-    color: hsl(160 70% 75%);
+    background: hsl(160 40% 88%);
+    color: hsl(var(--foreground));
   }
 
   .badge-warning {
@@ -576,14 +560,14 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .badge-warning {
-    background: hsl(38 95% 20%);
-    color: hsl(38 95% 75%);
+    background: hsl(38 75% 88%);
+    color: hsl(var(--foreground));
   }
 
   /* Premium Button */
   .btn-premium {
-    background: linear-gradient(135deg, hsl(43 80% 50%) 0%, hsl(43 75% 45%) 100%);
-    color: hsl(225 30% 12%);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
     font-weight: 600;
     padding: 0.625rem 1.25rem;
     border-radius: var(--radius);
@@ -594,7 +578,7 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .btn-premium:hover {
-    background: linear-gradient(135deg, hsl(43 80% 55%) 0%, hsl(43 75% 50%) 100%);
+    background: hsl(var(--primary-light));
     box-shadow: var(--shadow-gold);
     transform: translateY(-1px);
   }
@@ -626,8 +610,8 @@ a, button, input, select, textarea, label, [role="button"] {
   }
 
   .dark .chart-container-premium {
-    background: hsl(225 22% 12%);
-    border-color: hsl(225 18% 18%);
+    background: hsl(var(--card));
+    border-color: hsl(var(--card-border));
   }
 
   /* Price Styling */
@@ -638,12 +622,13 @@ a, button, input, select, textarea, label, [role="button"] {
 
   /* Button Animations */
   .btn-primary {
-    background: linear-gradient(135deg, hsl(43, 74%, 52%) 0%, hsl(43, 74%, 45%) 100%);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
     transition: all 0.3s ease;
   }
 
   .btn-primary:hover {
-    background: linear-gradient(135deg, hsl(43, 74%, 58%) 0%, hsl(43, 74%, 50%) 100%);
+    background: hsl(var(--primary-light));
     transform: translateY(-2px);
   }
 
@@ -1313,6 +1298,15 @@ select {
 
 
 
-/* QIROX CUSTOMER COLORS */
-:root { --primary: 26 89% 93%; --primary-foreground: 0 0% 9%; --ring: 26 89% 93%; --brand-primary: #fdeadb; --brand-secondary: #fdeadb; }
+/* Haz Cafe brand colors */
+:root {
+  --primary: 19 70% 62%;
+  --primary-light: 19 70% 68%;
+  --primary-foreground: 20 35% 12%;
+  --accent: 19 70% 62%;
+  --accent-foreground: 20 35% 12%;
+  --ring: 19 70% 62%;
+  --brand-primary: #e3865b;
+  --brand-secondary: #e79875;
+}
 /* END QIROX CUSTOMER COLORS */

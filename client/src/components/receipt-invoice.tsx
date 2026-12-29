@@ -19,6 +19,22 @@ function parseNum(v: any): number {
   return isNaN(n) ? 0 : n;
 }
 
+function createZatcaPayload(fields: Array<[number, string]>): string {
+  const encoder = new TextEncoder();
+  const chunks = fields.map(([tag, value]) => {
+    const bytes = encoder.encode(value);
+    if (bytes.length > 255) throw new Error("ZATCA QR field exceeds the supported length");
+    return new Uint8Array([tag, bytes.length, ...bytes]);
+  });
+  const payloadBytes = new Uint8Array(chunks.reduce((total, chunk) => total + chunk.length, 0));
+  let offset = 0;
+  for (const chunk of chunks) {
+    payloadBytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return btoa(Array.from(payloadBytes, byte => String.fromCharCode(byte)).join(""));
+}
+
 function Sar() {
   return (
     <span style={{ fontWeight: 700, fontFamily: "Arial, sans-serif", fontSize: "0.9em" }}>
@@ -61,7 +77,13 @@ export function ReceiptInvoice({ order, variant = "button", precomputedTrackingQ
         setTrackingQrUrl(await QRCode.toDataURL(url, { width: 200, margin: 1, errorCorrectionLevel: "M" }));
       } catch {}
       try {
-        const payload = btoa(`\x01\x10BLACK ROSE CAFE\x02\x0F312718675800003\x03\x14${new Date(order.createdAt).toISOString()}\x04\x08${totalAmount.toFixed(2)}\x05\x08${vat.toFixed(2)}`);
+        const payload = createZatcaPayload([
+          [1, brand.nameAr],
+          [2, "312718675800003"],
+          [3, new Date(order.createdAt).toISOString()],
+          [4, totalAmount.toFixed(2)],
+          [5, vat.toFixed(2)],
+        ]);
         setZatcaQrUrl(await QRCode.toDataURL(payload, { width: 180, margin: 1, errorCorrectionLevel: "M" }));
       } catch {}
     })();
@@ -295,8 +317,8 @@ export function ReceiptInvoice({ order, variant = "button", precomputedTrackingQ
         {/* ── 2. Logo ── */}
         <div style={{ padding: "6px 0 10px", marginBottom: "4px" }}>
           <img
-            src="/black-rose-logo-receipt.png"
-            alt="BLACK ROSE CAFE"
+            src={brand.logoCustomer}
+            alt={brand.nameAr}
             crossOrigin="anonymous"
             style={{ width: "160px", height: "auto", display: "block", margin: "0 auto" }}
           />
@@ -304,8 +326,8 @@ export function ReceiptInvoice({ order, variant = "button", precomputedTrackingQ
 
         {/* ── 3. Business info ── */}
         <div style={{ textAlign: "center", fontSize: "12px", lineHeight: "1.9", marginBottom: "8px" }}>
-          <div style={{ fontWeight: 900, fontSize: "15px" }}>BLACK ROSE CAFE</div>
-          <div style={{ fontSize: "11px", color: "#444" }}>حي المروج، طريق الأمير مقرن</div>
+          <div style={{ fontWeight: 900, fontSize: "15px" }}>{brand.nameAr}</div>
+          <div style={{ fontSize: "11px", color: "#222" }}>الخرمة، المملكة العربية السعودية</div>
           <div style={{ direction: "ltr", fontSize: "11px", color: "#444" }}>الرقم الضريبي: 312718675800003</div>
           <div style={{ fontSize: "11px", color: "#444" }}>101000004295 :رقم الفاتورة</div>
           <div style={{ direction: "ltr", fontSize: "11px", color: "#444" }}>{timeStr} · {dateStr}</div>

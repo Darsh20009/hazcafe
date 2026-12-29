@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Download, X, Smartphone, Monitor, Share, Plus, Zap, Wifi, Bell, ChevronRight } from "lucide-react";
-const blackroseLogo = "/tenant-logo.webp";
+import brand from "@/lib/brand";
+const blackroseLogo = brand.logoCustomer;
+const siteLabel = brand.websiteUrl || (typeof window !== "undefined" ? window.location.host : "");
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -64,23 +66,23 @@ function getDevice(): "iphone" | "ipad" | "android" | "tablet" | "desktop" {
   return "desktop";
 }
 
-const G = "#BE1845";
-const G_DIM = "rgba(190,24,69,0.12)";
-const G_BORDER = "rgba(190,24,69,0.22)";
+const G = "#e3865b";
+const G_DIM = "rgba(227,134,91,0.14)";
+const G_BORDER = "rgba(180,83,25,0.22)";
 
 function AppIcon({ size = 60 }: { size?: number }) {
   const r = Math.round(size * 0.22);
   return (
     <img
       src={blackroseLogo}
-      alt="BLACK ROSE"
+      alt={brand.nameAr}
       style={{
         width: size,
         height: size,
         borderRadius: r,
         objectFit: "cover",
         flexShrink: 0,
-        boxShadow: `0 6px 20px rgba(190,24,69,0.28), 0 2px 6px rgba(0,0,0,0.4)`,
+        boxShadow: `0 6px 20px rgba(180,83,25,0.2), 0 2px 6px rgba(0,0,0,0.12)`,
       }}
     />
   );
@@ -94,7 +96,7 @@ function Stars() {
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
       ))}
-      <span style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, marginRight: 4 }}>4.9</span>
+      <span style={{ color: "#514236", fontSize: 11, marginRight: 4 }}>4.9</span>
     </div>
   );
 }
@@ -108,7 +110,7 @@ function Pill({ icon: Icon, label }: { icon: any; label: string }) {
       whiteSpace: "nowrap", flexShrink: 0,
     }}>
       <Icon size={12} color={G} />
-      <span style={{ color: "rgba(255,255,255,0.65)", fontSize: 11, fontWeight: 500 }}>{label}</span>
+      <span style={{ color: "#33251c", fontSize: 11, fontWeight: 500 }}>{label}</span>
     </div>
   );
 }
@@ -116,7 +118,7 @@ function Pill({ icon: Icon, label }: { icon: any; label: string }) {
 function Handle() {
   return (
     <div style={{ display: "flex", justifyContent: "center", padding: "12px 0 6px" }}>
-      <div style={{ width: 38, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.12)" }} />
+      <div style={{ width: 38, height: 4, borderRadius: 2, background: "rgba(70,45,25,0.16)" }} />
     </div>
   );
 }
@@ -128,12 +130,12 @@ function CloseBtn({ onClose }: { onClose: () => void }) {
       aria-label="close"
       style={{
         width: 30, height: 30, borderRadius: "50%",
-        background: "rgba(255,255,255,0.07)", border: "none",
+        background: "rgba(70,45,25,0.07)", border: "none",
         cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
         flexShrink: 0,
       }}
     >
-      <X size={14} color="rgba(255,255,255,0.4)" />
+      <X size={14} color="#514236" />
     </button>
   );
 }
@@ -143,8 +145,8 @@ function AppHeader({ onClose, subtitle }: { onClose: () => void; subtitle: strin
     <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "0 20px 14px" }}>
       <AppIcon size={58} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ color: "#fff", fontWeight: 800, fontSize: 17, margin: 0, lineHeight: 1.2 }}>BLACK ROSE CAFE</p>
-        <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, margin: "2px 0 5px" }}>blackrose.com.sa</p>
+        <p style={{ color: "#17110d", fontWeight: 800, fontSize: 17, margin: 0, lineHeight: 1.2 }}>{brand.nameAr}</p>
+        {siteLabel && <p style={{ color: "#514236", fontSize: 11, margin: "2px 0 5px" }}>{siteLabel}</p>}
         <Stars />
       </div>
       <CloseBtn onClose={onClose} />
@@ -164,7 +166,7 @@ function PillsRow() {
 }
 
 function Divider() {
-  return <div style={{ height: 1, background: "rgba(255,255,255,0.055)", margin: "0 20px 18px" }} />;
+  return <div style={{ height: 1, background: "rgba(70,45,25,0.10)", margin: "0 20px 18px" }} />;
 }
 
 function Step({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
@@ -178,7 +180,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
         <span style={{ color: G, fontWeight: 800, fontSize: 14 }}>{n}</span>
       </div>
       <div style={{ flex: 1 }}>
-        <p style={{ color: "#fff", fontWeight: 700, fontSize: 13, margin: "2px 0 8px" }}>{title}</p>
+        <p style={{ color: "#17110d", fontWeight: 700, fontSize: 13, margin: "2px 0 8px" }}>{title}</p>
         {children}
       </div>
     </div>
@@ -188,8 +190,8 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
 function StepCard({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
-      background: "rgba(255,255,255,0.035)",
-      border: "1px solid rgba(255,255,255,0.07)",
+      background: "rgba(70,45,25,0.04)",
+      border: "1px solid rgba(70,45,25,0.1)",
       borderRadius: 12, padding: "10px 14px",
       display: "flex", alignItems: "center", gap: 10,
     }}>
@@ -201,18 +203,18 @@ function StepCard({ children }: { children: React.ReactNode }) {
 function SafariBrowserBar() {
   return (
     <div style={{
-      background: "rgba(255,255,255,0.06)",
-      border: "1px solid rgba(255,255,255,0.08)",
+      background: "rgba(70,45,25,0.06)",
+      border: "1px solid rgba(70,45,25,0.1)",
       borderRadius: 12, padding: "8px 12px",
       display: "flex", alignItems: "center", gap: 8,
     }}>
       <div style={{
-        flex: 1, background: "rgba(255,255,255,0.07)",
+        flex: 1, background: "rgba(70,45,25,0.07)",
         borderRadius: 7, padding: "5px 10px",
         display: "flex", alignItems: "center", gap: 6,
       }}>
         <div style={{ width: 6, height: 6, borderRadius: "50%", background: G, flexShrink: 0 }} />
-        <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 11 }}>blackrose.com.sa</span>
+        <span style={{ color: "#514236", fontSize: 11 }}>{siteLabel}</span>
       </div>
       <div style={{
         width: 32, height: 32, borderRadius: 8,
@@ -248,11 +250,11 @@ function IOSGuide({ onClose }: { onClose: () => void }) {
         style={{
           width: "100%",
           maxWidth: isIPad ? 460 : "100%",
-          background: "linear-gradient(160deg, #161616 0%, #0e0e0e 100%)",
+          background: "linear-gradient(160deg, #fffaf4 0%, #f8f1e6 100%)",
           borderRadius: isIPad ? 28 : "26px 26px 0 0",
           overflow: "hidden",
-          border: "1px solid rgba(255,255,255,0.07)",
-          boxShadow: "0 -24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(190,24,69,0.1)",
+          border: "1px solid rgba(70,45,25,0.12)",
+          boxShadow: "0 -24px 80px rgba(55,35,20,0.18), 0 0 0 1px rgba(180,83,25,0.1)",
           animation: "slideUpSheet 0.38s cubic-bezier(0.34,1.4,0.64,1)",
         }}
       >
@@ -264,7 +266,7 @@ function IOSGuide({ onClose }: { onClose: () => void }) {
         <div style={{ padding: "0 20px 8px", display: "flex", flexDirection: "column", gap: 18 }}>
           <Step n="١" title="افتح قائمة المشاركة في Safari">
             <SafariBrowserBar />
-            <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, margin: "7px 0 0" }}>
+            <p style={{ color: "#514236", fontSize: 11, margin: "7px 0 0" }}>
               اضغط أيقونة الـ Share في شريط Safari السفلي
             </p>
           </Step>
@@ -273,16 +275,16 @@ function IOSGuide({ onClose }: { onClose: () => void }) {
             <StepCard>
               <div style={{
                 width: 34, height: 34, borderRadius: 8,
-                background: "rgba(255,255,255,0.07)",
+                background: "rgba(70,45,25,0.07)",
                 display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
               }}>
-                <Plus size={18} color="rgba(255,255,255,0.6)" />
+                <Plus size={18} color="#514236" />
               </div>
               <div>
-                <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 13, fontWeight: 600, margin: 0 }}>
+                <p style={{ color: "#17110d", fontSize: 13, fontWeight: 600, margin: 0 }}>
                   Add to Home Screen
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 10, margin: "2px 0 0" }}>
+                <p style={{ color: "#514236", fontSize: 10, margin: "2px 0 0" }}>
                   مرّر للأسفل في القائمة إذا لم تجدها
                 </p>
               </div>
@@ -297,7 +299,7 @@ function IOSGuide({ onClose }: { onClose: () => void }) {
             }}>
               <AppIcon size={32} />
               <div>
-                <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 13, fontWeight: 600, margin: 0 }}>BLACK ROSE CAFE</p>
+                <p style={{ color: "#17110d", fontSize: 13, fontWeight: 600, margin: 0 }}>{brand.nameAr}</p>
                 <p style={{ color: G, fontSize: 11, margin: "2px 0 0", fontWeight: 500 }}>
                   ستظهر الأيقونة على شاشتك فوراً ✨
                 </p>
@@ -311,16 +313,16 @@ function IOSGuide({ onClose }: { onClose: () => void }) {
             onClick={onClose}
             style={{
               width: "100%", height: 52, borderRadius: 16,
-              background: `linear-gradient(135deg, ${G} 0%, #8B0B2A 100%)`,
-              border: "none", color: "#fff", fontSize: 16,
+              background: `linear-gradient(135deg, ${G} 0%, #e79875 100%)`,
+              border: "1px solid #b45319", color: "#17110d", fontSize: 16,
               fontWeight: 700, cursor: "pointer",
-              boxShadow: `0 4px 20px rgba(190,24,69,0.35)`,
+              boxShadow: `0 4px 20px rgba(180,83,25,0.2)`,
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             }}
           >
             فهمت! 👍
           </button>
-          <p style={{ color: "rgba(255,255,255,0.2)", fontSize: 11, textAlign: "center", margin: "10px 0 0" }}>
+          <p style={{ color: "#514236", fontSize: 11, textAlign: "center", margin: "10px 0 0" }}>
             مجاني تماماً · بلا إعلانات · بلا متجر تطبيقات
           </p>
         </div>
@@ -366,15 +368,15 @@ function AndroidPrompt({ onInstall, onClose }: { onInstall: () => void; onClose:
         style={{
           width: "100%",
           maxWidth: isTablet ? 440 : "100%",
-          background: "#161616",
+          background: "#fffaf4",
           borderRadius: isTablet ? 28 : "24px 24px 0 0",
           overflow: "hidden",
-          border: "1px solid rgba(255,255,255,0.07)",
-          boxShadow: "0 -20px 60px rgba(0,0,0,0.6)",
+          border: "1px solid rgba(70,45,25,0.12)",
+          boxShadow: "0 -20px 60px rgba(55,35,20,0.16)",
           animation: "slideUpSheet 0.32s cubic-bezier(0.34,1.4,0.64,1)",
         }}
       >
-        <div style={{ height: 3, background: `linear-gradient(90deg, ${G}, #8B0B2A, ${G})` }} />
+        <div style={{ height: 3, background: `linear-gradient(90deg, ${G}, #e79875, ${G})` }} />
         <Handle />
 
         <div style={{ padding: "6px 20px 0" }}>
@@ -397,7 +399,7 @@ function AndroidPrompt({ onInstall, onClose }: { onInstall: () => void; onClose:
               alignItems: "center", gap: 7,
             }}>
               <Icon size={20} color={G} />
-              <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 11, textAlign: "center", fontWeight: 500 }}>{label}</span>
+              <span style={{ color: "#17110d", fontSize: 11, textAlign: "center", fontWeight: 500 }}>{label}</span>
             </div>
           ))}
         </div>
@@ -409,12 +411,12 @@ function AndroidPrompt({ onInstall, onClose }: { onInstall: () => void; onClose:
             style={{
               width: "100%", height: 56, borderRadius: 18,
               background: installing
-                ? "rgba(190,24,69,0.4)"
-                : `linear-gradient(135deg, ${G} 0%, #8B0B2A 100%)`,
-              border: "none", color: "#fff", fontSize: 17,
+                ? "rgba(227,134,91,0.45)"
+                : `linear-gradient(135deg, ${G} 0%, #e79875 100%)`,
+              border: "1px solid #b45319", color: "#17110d", fontSize: 17,
               fontWeight: 800, cursor: installing ? "wait" : "pointer",
               display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
-              boxShadow: installing ? "none" : `0 6px 24px rgba(190,24,69,0.4)`,
+              boxShadow: installing ? "none" : `0 6px 24px rgba(180,83,25,0.22)`,
               transition: "all 0.2s",
             }}
           >
@@ -427,7 +429,7 @@ function AndroidPrompt({ onInstall, onClose }: { onInstall: () => void; onClose:
               </>
             )}
           </button>
-          <p style={{ color: "rgba(255,255,255,0.22)", fontSize: 11, textAlign: "center", margin: "10px 0 0" }}>
+          <p style={{ color: "#514236", fontSize: 11, textAlign: "center", margin: "10px 0 0" }}>
             مجاني · بدون إعلانات · لا يحتاج متجر تطبيقات
           </p>
         </div>
@@ -481,8 +483,8 @@ export function PWAInstallButton({ className = "" }: { className?: string }) {
 
   return (
     <button
-      className={`flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-bold transition-all ${className}`}
-      style={{ background: `linear-gradient(135deg, ${G}, #8B0B2A)`, boxShadow: "0 4px 16px rgba(190,24,69,0.35)" }}
+      className={`flex items-center gap-2 px-4 py-2 rounded-xl text-foreground text-sm font-bold transition-all ${className}`}
+      style={{ background: `linear-gradient(135deg, ${G}, #e79875)`, color: "#17110d", boxShadow: "0 4px 16px rgba(180,83,25,0.22)" }}
       onClick={install}
     >
       <Download className="w-4 h-4" />

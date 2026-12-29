@@ -3048,7 +3048,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       if (!pg || pg.qahwaCardEnabled !== false) {
-        allMethods.push({ id: 'qahwa-card', nameAr: 'بطاقة بلاك روز', nameEn: 'مقهى حاز Card', details: 'ادفع ببطاقة الولاء', icon: 'fas fa-gift' });
+        allMethods.push({ id: 'qahwa-card', nameAr: 'بطاقة حاز للمكافآت', nameEn: 'Haz Cafe Rewards Card', details: 'ادفع ببطاقة الولاء', icon: 'fas fa-gift' });
       }
 
       // STC Pay — only show if explicitly enabled
@@ -7256,7 +7256,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (!customerId) {
           return res.status(400).json({ 
             valid: false,
-            error: "يجب تسجيل الدخول لاستخدام خصم بطاقة بلاك روز"
+            error: "يجب تسجيل الدخول لاستخدام خصم بطاقة حاز للمكافآت"
           });
         }
         
@@ -20370,7 +20370,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           vatAmount,
           description: `مبيعات طلب #${orderNum}`,
           status: o.status === 'cancelled' ? 'ملغي' : 'مؤكد',
-          paymentMethod: method === 'cash' ? 'نقدي' : (method === 'card' || method === 'mada') ? 'شبكة' : 'بطاقة بلاك روز',
+          paymentMethod: method === 'cash' ? 'نقدي' : (method === 'card' || method === 'mada') ? 'شبكة' : 'بطاقة حاز للمكافآت',
           customerName: (o.customerInfo as any)?.name || '',
           branchId: (o as any).branchId || '',
         });

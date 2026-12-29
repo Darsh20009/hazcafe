@@ -9,7 +9,7 @@
 //  ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
 //  │                        MASTER BRAND CONFIGURATION — SINGLE SOURCE OF TRUTH                  │
 //  │                                                                                             │
-//  │  This file controls EVERY branding detail across the entire BLACK ROSE system:             │
+  //  │  This file controls shared branding details across the Haz Cafe system:                    │
 //  │  • System name (Arabic + English)                                                           │
 //  │  • Logo paths (customer app, staff app, admin panel)                                        │
 //  │  • Primary & accent colors (HSL format for Tailwind + CSS variables)                        │
@@ -106,49 +106,49 @@ export const brand = {
 
 
   // ───────────────────────────────────────────────────────────────────────
-  //  COLORS  — HSL format (H S% L%) for Tailwind CSS variable injection
-  //  BLACK ROSE — deep black with crimson rose accent
+  //  COLORS — HSL format (H S% L%) for Tailwind CSS variable injection
+  //  Haz Cafe — warm cream surfaces and legible logo-rust actions
   // ───────────────────────────────────────────────────────────────────────
 
   colors: {
-    /** Primary brand color — QIROX Purple (Foodics-style) */
+    /** Brand rust — tuned for strong contrast with near-black foregrounds */
     primary: {
-      h: 26,
-      s: 89,
-      l: 93,
-      hex: "#fdeadb",
+      h: 19,
+      s: 70,
+      l: 62,
+      hex: "#e3865b",
     },
 
-    /** Lighter primary variant (hover states) */
+    /** Lighter rust variant for hover states, still paired with dark labels */
     primaryLight: {
-      h: 26,
-      s: 84,
-      l: 96,
-      hex: "#fdeadb",
+      h: 19,
+      s: 70,
+      l: 68,
+      hex: "#e79875",
     },
 
-    /** App background — pure white */
+    /** Warm cream app background */
     background: {
-      h: 0,
-      s: 0,
-      l: 100,
-      hex: "#ffffff",
+      h: 34,
+      s: 56,
+      l: 95,
+      hex: "#f8f1e6",
     },
 
-    /** Card/surface color */
+    /** Light pastry-cream card and surface color */
     surface: {
-      h: 0,
-      s: 0,
-      l: 100,
-      hex: "#ffffff",
+      h: 36,
+      s: 60,
+      l: 98,
+      hex: "#fdfaf4",
     },
 
-    /** Text accent (headings, active items) */
+    /** Rust accent — use as a surface/accent with a near-black foreground */
     accent: {
-      h: 26,
-      s: 89,
-      l: 93,
-      hex: "#fdeadb",
+      h: 19,
+      s: 70,
+      l: 62,
+      hex: "#e3865b",
     },
   },
 
@@ -158,10 +158,10 @@ export const brand = {
   // ───────────────────────────────────────────────────────────────────────
 
   /** Theme color used by browser chrome */
-  themeColor: "#fdeadb",
+  themeColor: "#e3865b",
 
   /** Background color shown while PWA is loading */
-  pwaBackgroundColor: "#ffffff",
+  pwaBackgroundColor: "#f8f1e6",
 
   /** App display mode */
   pwaDisplay: "standalone" as const,
@@ -252,7 +252,7 @@ export function applyBrandColors(): void {
   root.style.setProperty("--primary-light", hsl(colors.primaryLight));
   root.style.setProperty("--ring", hsl(colors.primary));
   root.style.setProperty("--accent", hsl(colors.accent));
-  root.style.setProperty("--accent-foreground", "0 0% 100%");
+  root.style.setProperty("--accent-foreground", "20 35% 12%");
 
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) {
