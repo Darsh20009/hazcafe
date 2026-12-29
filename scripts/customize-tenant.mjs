@@ -4,6 +4,7 @@ import { splashMarkup } from "./splash-screen.mjs";
 
 const root = process.cwd();
 const required = ["businessName", "commercialRegNumber", "primaryColor"];
+const localConfigPath = resolve(root, ".local/tenant-business-config.json");
 function parseBusinessConfig(value) {
   const pending = [String(value || "").replace(/^\uFEFF/, "").trim()];
   const seen = new Set();
@@ -43,13 +44,31 @@ function parseBusinessConfig(value) {
   }
   throw new Error("BUSINESS_CONFIG_JSON must contain a JSON object or a JSON-encoded object string");
 }
-const config = parseBusinessConfig(process.env.BUSINESS_CONFIG_JSON);
-if (!config || typeof config !== "object" || required.some((key) => !String(config[key] || "").trim())) {
-  throw new Error("BUSINESS_CONFIG_JSON must include businessName, commercialRegNumber and primaryColor");
+const isValidBusinessConfig = (candidate) =>
+  candidate &&
+  typeof candidate === "object" &&
+  !Array.isArray(candidate) &&
+  required.every((key) => String(candidate[key] || "").trim()) &&
+  /^#[0-9a-f]{6}$/i.test(String(candidate.primaryColor));
+
+let config;
+try {
+  config = parseBusinessConfig(process.env.BUSINESS_CONFIG_JSON);
+} catch {}
+if (!isValidBusinessConfig(config)) {
+  try {
+    const savedConfig = JSON.parse(await readFile(localConfigPath, "utf8"));
+    if (isValidBusinessConfig(savedConfig)) config = savedConfig;
+  } catch {}
+  if (!isValidBusinessConfig(config)) {
+    throw new Error("BUSINESS_CONFIG_JSON must contain businessName, commercialRegNumber, and a six-digit hex primaryColor");
+  }
+  console.warn("[tenant] BUSINESS_CONFIG_JSON is invalid; using the saved local tenant configuration. Correct the secret before deployment.");
 }
+await mkdir(resolve(root, ".local"), { recursive: true });
+await writeFile(localConfigPath, JSON.stringify(config), "utf8");
 const tier = String(process.env.PROJECT_PLAN_TIER || "").toLowerCase();
 if (!["lite", "pro", "infinity"].includes(tier)) throw new Error("PROJECT_PLAN_TIER must be lite, pro, or infinity");
-if (!/^#[0-9a-f]{6}$/i.test(config.primaryColor)) throw new Error("BUSINESS_CONFIG_JSON.primaryColor must be a six-digit hex color");
 for (const key of ["websiteUrl", "commercialRegUrl", "logoUrl", "heroImageUrl", "bannerImageUrl", "splashImageUrl"]) {
   if (config[key] && !/^\/(?:tenant-(?:logo|hero|banner|splash)\.|uploads\/)/.test(String(config[key]))) {
     let url;

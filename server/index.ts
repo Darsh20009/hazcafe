@@ -1,5 +1,6 @@
 import { bootstrapSaasTenant } from "./saas-bootstrap";
 import { saasFeatureGate } from "./saas-policy";
+import { readFileSync } from "node:fs";
 import express, { type Request, Response, NextFunction } from "express";
 import session from "express-session";
 import MongoStore from "connect-mongo";
@@ -37,8 +38,30 @@ if (!TENANT_ID) throw new Error("TENANT_ID is required for tenant isolation");
 if (!PROJECT_PLAN_TIER || !["lite", "pro", "infinity"].includes(PROJECT_PLAN_TIER)) throw new Error("PROJECT_PLAN_TIER must be configured");
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) throw new Error("SESSION_SECRET must contain at least 32 characters");
 if (!process.env.BOOTSTRAP_ADMIN_PASSWORD || process.env.BOOTSTRAP_ADMIN_PASSWORD.length < 16) throw new Error("BOOTSTRAP_ADMIN_PASSWORD must contain at least 16 characters");
-if (!process.env.BUSINESS_CONFIG_JSON) throw new Error("BUSINESS_CONFIG_JSON is required");
-try { JSON.parse(process.env.BUSINESS_CONFIG_JSON); } catch { throw new Error("BUSINESS_CONFIG_JSON must be valid JSON"); }
+const isValidBusinessConfig = (config: any) =>
+  config &&
+  typeof config === "object" &&
+  !Array.isArray(config) &&
+  String(config.businessName || "").trim() &&
+  String(config.commercialRegNumber || "").trim() &&
+  /^#[0-9a-f]{6}$/i.test(String(config.primaryColor || ""));
+let businessConfig: any;
+try {
+  businessConfig = JSON.parse(process.env.BUSINESS_CONFIG_JSON || "");
+} catch {}
+if (!isValidBusinessConfig(businessConfig)) {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("BUSINESS_CONFIG_JSON must be valid in production; local tenant configuration is development-only");
+  }
+  try {
+    businessConfig = JSON.parse(readFileSync(path.resolve(process.cwd(), ".local/tenant-business-config.json"), "utf8"));
+  } catch {}
+  if (!isValidBusinessConfig(businessConfig)) {
+    throw new Error("BUSINESS_CONFIG_JSON must be valid, or a saved local tenant configuration must be available");
+  }
+  console.warn("[startup] Using the saved local tenant configuration because BUSINESS_CONFIG_JSON is invalid.");
+}
+process.env.BUSINESS_CONFIG_JSON = JSON.stringify(businessConfig);
 if (!MONGODB_URI) throw new Error("MONGODB_URI environment variable is required");
 const configuredDatabase = new URL(MONGODB_URI).pathname.replace(/^\/+/, "").split("/")[0];
 if (!configuredDatabase || /qirox/i.test(configuredDatabase)) throw new Error("MONGODB_URI must target this customer's own database");

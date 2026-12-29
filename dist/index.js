@@ -7696,6 +7696,7 @@ function saasFeatureGate(req, res, next) {
 }
 
 // server/index.ts
+import { readFileSync } from "node:fs";
 import express2 from "express";
 import session from "express-session";
 import MongoStore from "connect-mongo";
@@ -20520,8 +20521,8 @@ async function registerRoutes(app2) {
         if (loyaltyCard) break;
       }
       if (!loyaltyCard) return res.status(404).json({ error: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0648\u0644\u0627\u0621" });
-      const businessConfig = await storage.getBusinessConfig(loyaltyCard?.tenantId || getTenantIdFromRequest(req) || process.env.TENANT_ID).catch(() => null);
-      const loyaltyConfig = businessConfig?.loyaltyConfig || {};
+      const businessConfig2 = await storage.getBusinessConfig(loyaltyCard?.tenantId || getTenantIdFromRequest(req) || process.env.TENANT_ID).catch(() => null);
+      const loyaltyConfig = businessConfig2?.loyaltyConfig || {};
       const pointsValueInSar = loyaltyConfig.pointsValueInSar ?? 0.02;
       const points = Number(loyaltyCard.points) || 0;
       const sarValue = (points * pointsValueInSar).toFixed(2);
@@ -32961,12 +32962,23 @@ if (!TENANT_ID2) throw new Error("TENANT_ID is required for tenant isolation");
 if (!PROJECT_PLAN_TIER || !["lite", "pro", "infinity"].includes(PROJECT_PLAN_TIER)) throw new Error("PROJECT_PLAN_TIER must be configured");
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) throw new Error("SESSION_SECRET must contain at least 32 characters");
 if (!process.env.BOOTSTRAP_ADMIN_PASSWORD || process.env.BOOTSTRAP_ADMIN_PASSWORD.length < 16) throw new Error("BOOTSTRAP_ADMIN_PASSWORD must contain at least 16 characters");
-if (!process.env.BUSINESS_CONFIG_JSON) throw new Error("BUSINESS_CONFIG_JSON is required");
+var isValidBusinessConfig = (config) => config && typeof config === "object" && !Array.isArray(config) && String(config.businessName || "").trim() && String(config.commercialRegNumber || "").trim() && /^#[0-9a-f]{6}$/i.test(String(config.primaryColor || ""));
+var businessConfig;
 try {
-  JSON.parse(process.env.BUSINESS_CONFIG_JSON);
+  businessConfig = JSON.parse(process.env.BUSINESS_CONFIG_JSON || "");
 } catch {
-  throw new Error("BUSINESS_CONFIG_JSON must be valid JSON");
 }
+if (!isValidBusinessConfig(businessConfig)) {
+  try {
+    businessConfig = JSON.parse(readFileSync(path4.resolve(process.cwd(), ".local/tenant-business-config.json"), "utf8"));
+  } catch {
+  }
+  if (!isValidBusinessConfig(businessConfig)) {
+    throw new Error("BUSINESS_CONFIG_JSON must be valid, or a saved local tenant configuration must be available");
+  }
+  console.warn("[startup] Using the saved local tenant configuration because BUSINESS_CONFIG_JSON is invalid.");
+}
+process.env.BUSINESS_CONFIG_JSON = JSON.stringify(businessConfig);
 if (!MONGODB_URI) throw new Error("MONGODB_URI environment variable is required");
 var configuredDatabase = new URL(MONGODB_URI).pathname.replace(/^\/+/, "").split("/")[0];
 if (!configuredDatabase || /qirox/i.test(configuredDatabase)) throw new Error("MONGODB_URI must target this customer's own database");
