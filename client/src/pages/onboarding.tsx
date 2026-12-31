@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { ChevronLeft, ChevronRight, Star, Zap, Gift, ArrowLeft } from "lucide-react";
-const blackroseLogo = "/tenant-logo.webp";
+const hazCafeLogo = "/tenant-logo.webp";
 import { isCapacitorNative } from "@/lib/platform";
 
 const ONBOARDING_DONE_KEY = "br_onboarding_done";
@@ -21,34 +21,34 @@ const slides = [
   {
     icon: null,
     emoji: "☕",
-    titleAr: "مرحباً بك في BlackRose",
+    titleAr: "مرحباً بك في مقهى حاز",
     subtitleAr: "اكتشف أفضل العروض والمكافآت الحصرية لعملائنا المميزين",
-    bg: "from-[#0d0306] via-[#1a0510] to-[#0d0306]",
-    accent: "#BE1845",
+    bg: "from-[#fffaf4] via-[#f8f1e6] to-[#efe0cf]",
+    accent: "#c65a1e",
   },
   {
     icon: Star,
     emoji: null,
     titleAr: "برنامج الولاء",
     subtitleAr: "اجمع النقاط مع كل طلب واستبدلها بمشروبات ومكافآت حصرية مجاناً",
-    bg: "from-[#060d0a] via-[#0a1a13] to-[#060d0a]",
-    accent: "#C8A53A",
+    bg: "from-[#fffaf4] via-[#f8f1e6] to-[#efe0cf]",
+    accent: "#c65a1e",
   },
   {
     icon: Zap,
     emoji: null,
     titleAr: "طلبات أسرع",
     subtitleAr: "اطلب مشروبك المفضل خلال ثوانٍ، سواء بالتوصيل أو الاستلام أو من طاولتك",
-    bg: "from-[#05090d] via-[#0a1219] to-[#05090d]",
-    accent: "#147EFB",
+    bg: "from-[#fffaf4] via-[#f8f1e6] to-[#efe0cf]",
+    accent: "#c65a1e",
   },
   {
     icon: Gift,
     emoji: null,
     titleAr: "جاهز للبدء؟",
-    subtitleAr: "سجّل الدخول أو تصفح القائمة الآن واستمتع بتجربة BlackRose الكاملة",
-    bg: "from-[#0d0306] via-[#1a0510] to-[#0d0306]",
-    accent: "#BE1845",
+    subtitleAr: "سجّل الدخول أو تصفح القائمة الآن واستمتع بتجربة مقهى حاز",
+    bg: "from-[#fffaf4] via-[#f8f1e6] to-[#efe0cf]",
+    accent: "#c65a1e",
     isFinal: true,
   },
 ];
@@ -103,7 +103,7 @@ export default function OnboardingPage() {
       {!isLast && (
         <button
           onClick={skip}
-          className="absolute top-12 left-5 z-10 text-white/40 text-sm font-semibold px-3 py-1.5 rounded-full hover:text-white/70 hover:bg-white/5 transition-all"
+          className="absolute top-12 left-5 z-10 text-[#6b5a4c] text-sm font-semibold px-3 py-1.5 rounded-full hover:text-[#24160f] hover:bg-black/5 transition-all"
           data-testid="button-skip-onboarding"
         >
           تخطي
@@ -144,8 +144,8 @@ export default function OnboardingPage() {
                 style={{ background: `radial-gradient(circle, ${slide.accent}22 0%, transparent 70%)`, animation: "pulse 2s infinite" }}
               />
               <img
-                src={blackroseLogo}
-                alt="BlackRose"
+                src={hazCafeLogo}
+                alt="مقهى حاز"
                 className="relative w-28 h-28 object-contain drop-shadow-2xl"
                 style={{ borderRadius: 30, boxShadow: `0 20px 60px ${slide.accent}44` }}
               />
@@ -170,12 +170,11 @@ export default function OnboardingPage() {
 
         {/* Text */}
         <h1
-          className="text-3xl font-black text-white mb-4 leading-tight"
-          style={{ textShadow: "0 2px 20px rgba(0,0,0,0.5)" }}
+          className="text-3xl font-black text-[#24160f] mb-4 leading-tight"
         >
           {slide.titleAr}
         </h1>
-        <p className="text-white/55 text-base leading-relaxed max-w-xs">
+        <p className="text-[#5c473b] text-base leading-relaxed max-w-xs">
           {slide.subtitleAr}
         </p>
       </div>
@@ -186,7 +185,7 @@ export default function OnboardingPage() {
           <>
             <button
               onClick={finish}
-              className="w-full h-14 rounded-2xl text-white font-bold text-lg transition-all active:scale-95"
+              className="w-full h-14 rounded-2xl text-[#24160f] font-bold text-lg transition-all active:scale-95"
               style={{
                 background: `linear-gradient(135deg, ${slide.accent} 0%, ${slide.accent}bb 100%)`,
                 boxShadow: `0 8px 28px ${slide.accent}44`,
@@ -197,7 +196,7 @@ export default function OnboardingPage() {
             </button>
             <button
               onClick={finish}
-              className="w-full h-12 rounded-2xl text-white/40 text-sm font-semibold hover:text-white/60 transition-all"
+              className="w-full h-12 rounded-2xl text-[#6b5a4c] text-sm font-semibold hover:text-[#24160f] transition-all"
             >
               تصفح بدون تسجيل
             </button>
@@ -208,15 +207,15 @@ export default function OnboardingPage() {
               <button
                 onClick={() => goTo(current - 1, "right")}
                 className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all active:scale-95"
-                style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)" }}
+                style={{ background: "rgba(255,255,255,0.65)", border: "1px solid rgba(36,22,15,0.12)" }}
                 data-testid="button-onboarding-prev"
               >
-                <ChevronRight size={22} color="rgba(255,255,255,0.5)" />
+                <ChevronRight size={22} color="#6b5a4c" />
               </button>
             )}
             <button
               onClick={() => goTo(current + 1, "left")}
-              className="flex-1 h-14 rounded-2xl text-white font-bold text-base transition-all active:scale-95 flex items-center justify-center gap-2"
+              className="flex-1 h-14 rounded-2xl text-[#24160f] font-bold text-base transition-all active:scale-95 flex items-center justify-center gap-2"
               style={{
                 background: `linear-gradient(135deg, ${slide.accent} 0%, ${slide.accent}bb 100%)`,
                 boxShadow: `0 6px 24px ${slide.accent}33`,

@@ -1548,13 +1548,13 @@ export default function CheckoutPage() {
                     style={{
                       background: usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints
                         ? 'linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(34,197,94,0.05) 100%)'
-                        : 'linear-gradient(135deg, rgba(200,165,58,0.15) 0%, rgba(200,165,58,0.05) 100%)',
+                         : 'linear-gradient(135deg, rgba(198,90,30,0.15) 0%, rgba(198,90,30,0.05) 100%)',
                       borderColor: usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints
                         ? 'rgba(34,197,94,0.4)'
-                        : 'rgba(200,165,58,0.4)'
+                         : 'rgba(198,90,30,0.4)'
                     }}>
                     <span className="flex items-center gap-2 font-semibold"
-                      style={{ color: usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints ? '#16a34a' : '#C8A53A' }}>
+                       style={{ color: usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints ? '#16a34a' : '#9c3d12' }}>
                       <span className="text-base">⚙️</span>
                       رسوم الخدمة
                       {usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints && (
@@ -1562,7 +1562,7 @@ export default function CheckoutPage() {
                       )}
                     </span>
                     <span className="font-black text-base"
-                      style={{ color: usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints ? '#16a34a' : '#C8A53A' }}>
+                       style={{ color: usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints ? '#16a34a' : '#9c3d12' }}>
                       {usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints ? '0.00' : `+${serviceFee.toFixed(2)}`} <SarIcon />
                     </span>
                   </div>
@@ -2166,7 +2166,7 @@ export default function CheckoutPage() {
                   <p className="text-sm text-green-600 font-semibold">رسوم التوصيل: +{orderDeliveryFee.toFixed(2)} <SarIcon /></p>
                 )}
                 {serviceFee > 0 && !(usePointsAsDiscount && effectivePointsDiscountSAR >= totalCoverableByPoints) && (
-                  <p className="text-sm font-bold" style={{ color: '#C8A53A' }}>⚙️ رسوم الخدمة: +{serviceFee.toFixed(2)} <SarIcon /></p>
+                  <p className="text-sm font-bold" style={{ color: '#9c3d12' }}>⚙️ رسوم الخدمة: +{serviceFee.toFixed(2)} <SarIcon /></p>
                 )}
                 <p className="text-3xl font-black text-primary">{getFinalAmount().toFixed(2)} <SarIcon /></p>
                 {getFinalAmount() === 0 && <p className="text-sm text-green-600 font-bold">🎉 تغطية كاملة بالنقاط!</p>}

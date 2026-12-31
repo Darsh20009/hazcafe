@@ -88,7 +88,7 @@ export default function PromoPage() {
           alt="Coffee Background"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f8f1e6]/90 via-[#f8f1e6]/75 to-[#f8f1e6]/95" />
       </div>
 
       <div className="relative z-10 w-full flex flex-col items-center">
@@ -99,10 +99,10 @@ export default function PromoPage() {
           transition={{ duration: 0.7, type: "spring", stiffness: 140, damping: 14 }}
           className="mb-7 mt-6"
         >
-          <div className="w-32 h-32 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 shadow-2xl flex items-center justify-center p-4">
+          <div className="w-32 h-32 rounded-3xl bg-[#fffaf4]/90 backdrop-blur-md border border-[#dfcbb7] shadow-2xl flex items-center justify-center p-4">
             <img
               src={blackroseLogo}
-              alt="Haz Cafe"
+              alt="مقهى حاز"
               className="w-full h-full object-contain"
               data-testid="img-promo-logo"
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
@@ -117,10 +117,10 @@ export default function PromoPage() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mb-6"
         >
-          <h1 className="text-2xl font-black tracking-[0.3em] text-white uppercase">
+          <h1 className="text-2xl font-black tracking-[0.3em] text-[#24160f] uppercase">
             Haz Cafe
           </h1>
-          <p className="text-[#BE1845] text-xs font-bold tracking-[0.45em] uppercase mt-0.5">
+          <p className="text-[#9c3d12] text-xs font-bold tracking-[0.45em] uppercase mt-0.5">
             CAFE
           </p>
         </motion.div>
@@ -135,7 +135,7 @@ export default function PromoPage() {
           {[0, 150, 300].map((delay) => (
             <div
               key={delay}
-              className="w-2 h-2 rounded-full bg-[#BE1845] animate-bounce"
+              className="w-2 h-2 rounded-full bg-[#c65a1e] animate-bounce"
               style={{ animationDelay: `${delay}ms` }}
             />
           ))}
@@ -152,12 +152,12 @@ export default function PromoPage() {
             data-testid="card-coupon"
           >
             {/* Decorative ticket notches */}
-            <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black" />
-            <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black" />
+            <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#f8f1e6]" />
+            <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#f8f1e6]" />
 
             <div className="p-6">
               <div className="flex items-center justify-between mb-5">
-                <img src={blackroseLogo} alt="logo" className="h-12 w-12" />
+                <img src={blackroseLogo} alt="مقهى حاز" className="h-12 w-12" />
                 <div className={isAr ? "text-right" : "text-left"}>
                   <p className="text-[11px] text-[#6b3a1a] font-semibold tracking-wide">
                     Haz Cafe
@@ -206,7 +206,7 @@ export default function PromoPage() {
                         {tc("قيمة الخصم", "Discount Value")}
                       </p>
                       <p
-                        className="text-3xl font-extrabold text-[#b07a3a]"
+                        className="text-3xl font-extrabold text-[#9c3d12]"
                         data-testid="text-coupon-percentage"
                       >
                         {promo!.discountPercentage}%
@@ -227,7 +227,7 @@ export default function PromoPage() {
                 <Button
                   size="lg"
                   disabled={!promo}
-                  className="w-full bg-[#3a1f10] hover:bg-[#4a2410] text-white text-base font-semibold rounded-xl h-12"
+                  className="w-full bg-[#e3865b] hover:bg-[#d87548] text-[#24160f] text-base font-semibold rounded-xl h-12"
                   onClick={() => persistAndGo("/menu")}
                   data-testid="button-use-coupon"
                 >
@@ -238,7 +238,7 @@ export default function PromoPage() {
                   variant="outline"
                   size="lg"
                   disabled={!promo}
-                  className="w-full border-[#3a1f10] text-[#3a1f10] hover:bg-[#3a1f10] hover:text-white text-base font-semibold rounded-xl h-12"
+                  className="w-full border-[#9c3d12] text-[#24160f] hover:bg-[#f3e5d6] text-base font-semibold rounded-xl h-12"
                   onClick={() => persistAndGo("/auth")}
                   data-testid="button-login-with-coupon"
                 >
@@ -248,9 +248,9 @@ export default function PromoPage() {
               </div>
             </div>
 
-            <div className="bg-[#3a1f10] text-white text-[11px] text-center py-2 flex items-center justify-center gap-1">
+            <div className="bg-[#f3e5d6] text-[#24160f] text-[11px] text-center py-2 flex items-center justify-center gap-1">
               <BadgePercent className="h-3.5 w-3.5" />
-              {tc("عرض حصري - كلية التقنية للبنات بينبع", "Exclusive offer - Girls College of Technology Yanbu")}
+              {tc("عرض حصري من مقهى حاز", "Exclusive offer from Haz Cafe")}
             </div>
           </div>
         </motion.div>

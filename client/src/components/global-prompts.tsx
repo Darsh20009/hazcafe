@@ -197,30 +197,30 @@ export function GlobalPrompts() {
             }
           `}
         >
-          <div className="bg-[#0f1117] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+          <div className="bg-[#fffaf4] border border-[#dfcbb7] rounded-2xl shadow-2xl overflow-hidden">
             {/* Top accent line */}
-            <div className="h-0.5 w-full bg-gradient-to-l from-[#C8A53A] via-[#C8A53A]/60 to-transparent" />
+            <div className="h-0.5 w-full bg-gradient-to-l from-[#c65a1e] via-[#c65a1e]/60 to-transparent" />
 
             <div className="p-4">
               {/* Header row */}
               <div className="flex items-center gap-3 mb-3">
                 <div className="relative shrink-0">
-                  <img src={blackroseLogo} alt="Haz Cafe" className="w-10 h-10 rounded-xl border border-white/10" />
-                  <div className="absolute -bottom-1 -left-1 w-5 h-5 bg-[#C8A53A] rounded-full flex items-center justify-center border border-[#0f1117]">
-                    <Bell className="w-2.5 h-2.5 text-black" />
+                  <img src={blackroseLogo} alt="Haz Cafe" className="w-10 h-10 rounded-xl border border-[#dfcbb7]" />
+                  <div className="absolute -bottom-1 -left-1 w-5 h-5 bg-[#e3865b] rounded-full flex items-center justify-center border border-[#fffaf4]">
+                    <Bell className="w-2.5 h-2.5 text-[#24160f]" />
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-bold text-sm leading-tight">{tc("فعّل الإشعارات", "Enable Notifications")}</p>
-                  <p className="text-white/50 text-[11px] mt-0.5 leading-tight">
+                  <p className="text-[#24160f] font-bold text-sm leading-tight">{tc("فعّل الإشعارات", "Enable Notifications")}</p>
+                  <p className="text-[#6b5a4c] text-[11px] mt-0.5 leading-tight">
                     {tc("تابع طلبك لحظة بلحظة", "Track your order in real time")}
                   </p>
                 </div>
 
                 <button
                   onClick={() => dismissNotif()}
-                  className="p-1.5 rounded-full hover:bg-white/10 transition-colors shrink-0 text-white/30 hover:text-white/60"
+                  className="p-1.5 rounded-full hover:bg-black/5 transition-colors shrink-0 text-[#9b8778] hover:text-[#24160f]"
                   data-testid="button-notif-dismiss"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@ export function GlobalPrompts() {
                   { emoji: "🎁", text: tc("عروض حصرية", "Exclusive offers") },
                   { emoji: "⚡", text: tc("تحديث فوري", "Instant update") },
                 ].map(item => (
-                  <span key={item.text} className="text-[11px] text-white/60 bg-white/5 rounded-full px-2.5 py-1 flex items-center gap-1">
+                  <span key={item.text} className="text-[11px] text-[#5c473b] bg-[#f3e5d6] rounded-full px-2.5 py-1 flex items-center gap-1">
                     <span>{item.emoji}</span>
                     <span>{item.text}</span>
                   </span>
@@ -246,7 +246,7 @@ export function GlobalPrompts() {
                 <Button
                   onClick={handleNotifEnable}
                   disabled={notifLoading}
-                  className="flex-1 h-9 rounded-xl text-xs font-bold bg-[#C8A53A] hover:bg-[#b8952f] text-black gap-1.5"
+                  className="flex-1 h-9 rounded-xl text-xs font-bold bg-[#e3865b] hover:bg-[#d87548] text-[#24160f] gap-1.5"
                   data-testid="button-notif-enable"
                 >
                   {notifLoading ? (
@@ -258,7 +258,7 @@ export function GlobalPrompts() {
                 </Button>
                 <button
                   onClick={() => dismissNotif()}
-                  className="px-3 h-9 rounded-xl text-xs text-white/40 hover:text-white/60 hover:bg-white/5 transition-colors"
+                  className="px-3 h-9 rounded-xl text-xs text-[#6b5a4c] hover:text-[#24160f] hover:bg-black/5 transition-colors"
                 >
                   {tc("لاحقاً", "Later")}
                 </button>

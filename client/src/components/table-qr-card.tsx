@@ -11,16 +11,16 @@ interface TableQRCardProps {
 }
 
 const C = {
-  black:    "#0a0a0a",
-  darkBg:   "#111111",
-  card:     "#161616",
-  gold:     "#C9A96E",
-  goldLight:"#E8D5A3",
-  goldDark: "#A07840",
-  white:    "#FFFFFF",
-  offWhite: "#F5F0E8",
-  muted:    "#888888",
-  border:   "#2A2A2A",
+  black:    "#24160f",
+  darkBg:   "#f8f1e6",
+  card:     "#fdfaf4",
+  gold:     "#c65a1e",
+  goldLight:"#e3865b",
+  goldDark: "#9c3d12",
+  white:    "#24160f",
+  offWhite: "#24160f",
+  muted:    "#6b5a4c",
+  border:   "#dfcbb7",
 };
 
 function roundRect(
@@ -131,13 +131,13 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
       canvas.width  = W;
       canvas.height = H;
 
-      ctx.fillStyle = C.black;
+      ctx.fillStyle = C.darkBg;
       ctx.fillRect(0, 0, W, H);
 
       const bgGrad = ctx.createRadialGradient(W / 2, H * 0.3, 0, W / 2, H * 0.3, H * 0.8);
-      bgGrad.addColorStop(0, "#1a1710");
-      bgGrad.addColorStop(0.5, "#111111");
-      bgGrad.addColorStop(1, "#0a0a0a");
+      bgGrad.addColorStop(0, "#fdfaf4");
+      bgGrad.addColorStop(0.5, "#f8f1e6");
+      bgGrad.addColorStop(1, "#efe0cf");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
@@ -176,8 +176,8 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
           const pad = 6;
           const r   = logoSz / 2 + pad;
           const circGrad = ctx.createRadialGradient(logoCX, logoCY, 0, logoCX, logoCY, r);
-          circGrad.addColorStop(0, "#1a1a10");
-          circGrad.addColorStop(1, "#0d0d0d");
+          circGrad.addColorStop(0, "#fffaf4");
+          circGrad.addColorStop(1, "#f3e5d6");
           ctx.fillStyle = circGrad;
           ctx.beginPath();
           ctx.arc(logoCX, logoCY, r, 0, Math.PI * 2);
@@ -201,7 +201,7 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
           ctx.drawImage(logoImg, logoCX - logoSz / 2, logoCY - logoSz / 2, logoSz, logoSz);
           ctx.restore();
         } else {
-          ctx.fillStyle = "#1a1a10";
+          ctx.fillStyle = "#fffaf4";
           ctx.beginPath();
           ctx.arc(logoCX, logoCY, logoSz / 2 + 8, 0, Math.PI * 2);
           ctx.fill();
@@ -215,7 +215,7 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
           ctx.font      = `bold ${logoSz * 0.4}px 'Georgia', serif`;
           ctx.textAlign     = "center";
           ctx.textBaseline  = "middle";
-          ctx.fillText("BR", logoCX, logoCY);
+          ctx.fillText("حاز", logoCX, logoCY);
         }
 
         const nameY = logoCY + logoSz / 2 + 44;
@@ -240,9 +240,9 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
         const tableBoxX = (W - tableBoxW) / 2;
 
         const boxBg = ctx.createLinearGradient(tableBoxX, tableBoxY, tableBoxX + tableBoxW, tableBoxY + tableBoxH);
-        boxBg.addColorStop(0, "#1c1a14");
-        boxBg.addColorStop(0.5, "#201e16");
-        boxBg.addColorStop(1, "#1c1a14");
+        boxBg.addColorStop(0, "#fffaf4");
+        boxBg.addColorStop(0.5, "#fdfaf4");
+        boxBg.addColorStop(1, "#fffaf4");
         ctx.fillStyle = boxBg;
         roundRect(ctx, tableBoxX, tableBoxY, tableBoxW, tableBoxH, 12);
         ctx.fill();
@@ -313,8 +313,8 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
           ctx.shadowBlur    = 30;
           ctx.shadowOffsetY = 6;
           const qrBg = ctx.createLinearGradient(qrX - pad, qrY - pad, qrX + qrSz + pad, qrY + qrSz + pad);
-          qrBg.addColorStop(0, "#1e1c14");
-          qrBg.addColorStop(1, "#181610");
+          qrBg.addColorStop(0, "#fffaf4");
+          qrBg.addColorStop(1, "#f3e5d6");
           ctx.fillStyle = qrBg;
           roundRect(ctx, qrX - pad, qrY - pad, qrSz + pad * 2, qrSz + pad * 2, 16);
           ctx.fill();
@@ -347,7 +347,7 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
           const ocy = qrY + qrSz / 2;
           const or  = 32;
 
-          ctx.fillStyle = "#181610";
+          ctx.fillStyle = "#fffaf4";
           ctx.beginPath();
           ctx.arc(ocx, ocy, or + 4, 0, Math.PI * 2);
           ctx.fill();
@@ -370,8 +370,8 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
           };
           logoOverlay.onerror = () => {
             const overlayGrad = ctx.createRadialGradient(ocx, ocy, 0, ocx, ocy, or);
-            overlayGrad.addColorStop(0, "#201e14");
-            overlayGrad.addColorStop(1, "#141210");
+            overlayGrad.addColorStop(0, "#fffaf4");
+            overlayGrad.addColorStop(1, "#f3e5d6");
             ctx.fillStyle = overlayGrad;
             ctx.beginPath();
             ctx.arc(ocx, ocy, or, 0, Math.PI * 2);
@@ -387,7 +387,7 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
             ctx.font         = "bold 18px 'Georgia', serif";
             ctx.textAlign    = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("BR", ocx, ocy);
+            ctx.fillText("حاز", ocx, ocy);
           };
           logoOverlay.src = blackroseLogo;
 
@@ -444,7 +444,7 @@ export function TableQRCard({ tableNumber, qrToken, branchName, tableUrl }: Tabl
       <canvas
         ref={canvasRef}
         className="max-w-full h-auto rounded-lg shadow-2xl"
-        style={{ background: "#0a0a0a" }}
+        style={{ background: "#f8f1e6" }}
       />
     </div>
   );

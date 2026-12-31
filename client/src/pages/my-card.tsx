@@ -14,7 +14,7 @@ import { useTranslate } from "@/lib/useTranslate";
 import { useTranslation } from "react-i18next";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-const blackroseLogo = "/tenant-logo.webp";
+const hazCafeLogo = "/tenant-logo.webp";
 import { isCapacitorNative, getServerUrl } from "@/lib/server-url";
 
 export default function MyCardPage() {
@@ -108,7 +108,7 @@ export default function MyCardPage() {
           title: tc("⏳ جارٍ الفتح...", "⏳ Opening…"),
           description: tc("سيظهر زر 'إضافة إلى Apple Wallet' بعد لحظة", "The 'Add to Apple Wallet' button will appear shortly"),
         });
-        await Browser.open({ url: passUrl, presentationStyle: "popover", toolbarColor: "#0d0d0d" });
+        await Browser.open({ url: passUrl, presentationStyle: "popover", toolbarColor: "#c65a1e" });
         return;
       }
 
@@ -135,7 +135,7 @@ export default function MyCardPage() {
       const blob = await resp.blob();
       const blobUrl = URL.createObjectURL(new Blob([blob], { type: "application/vnd.apple.pkpass" }));
       const a = document.createElement("a");
-      a.href = blobUrl; a.download = "blackrose-loyalty.pkpass"; a.style.display = "none";
+      a.href = blobUrl; a.download = "haz-cafe-loyalty.pkpass"; a.style.display = "none";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(blobUrl), 8000);
       toast({
@@ -157,15 +157,15 @@ export default function MyCardPage() {
   if (!customer) {
     return (
       <CustomerLayout>
-        <div className="flex flex-col items-center justify-center min-h-screen gap-5 p-8" style={{ background: "#0a0a0a" }} dir={dir}>
-          <div style={{ width: 72, height: 72, borderRadius: "50%", background: "rgba(200,165,58,0.1)", border: "1px solid rgba(200,165,58,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Star style={{ color: "#C8A53A", width: 32, height: 32 }} />
+        <div className="flex flex-col items-center justify-center min-h-screen gap-5 p-8" style={{ background: "#f8f1e6" }} dir={dir}>
+          <div style={{ width: 72, height: 72, borderRadius: "50%", background: "rgba(198,90,30,0.1)", border: "1px solid rgba(198,90,30,0.24)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Star style={{ color: "#c65a1e", width: 32, height: 32 }} />
           </div>
           <div className="text-center">
-            <p className="text-white font-bold text-lg mb-1">{tc("بطاقة الولاء", "Loyalty Card")}</p>
-            <p className="text-white/40 text-sm">{tc("سجّل دخولك للوصول إلى بطاقتك", "Log in to access your card")}</p>
+            <p className="text-[#24160f] font-bold text-lg mb-1">{tc("بطاقة الولاء", "Loyalty Card")}</p>
+            <p className="text-[#6b5a4c] text-sm">{tc("سجّل دخولك للوصول إلى بطاقتك", "Log in to access your card")}</p>
           </div>
-          <Button onClick={() => setLocation("/auth")} data-testid="button-login" style={{ background: "#C8A53A", color: "#111", fontWeight: 700, height: 48, paddingInline: 32 }}>
+          <Button onClick={() => setLocation("/auth")} data-testid="button-login" style={{ background: "#e3865b", color: "#24160f", fontWeight: 700, height: 48, paddingInline: 32 }}>
             {tc("تسجيل الدخول", "Log In")}
           </Button>
         </div>
@@ -177,8 +177,8 @@ export default function MyCardPage() {
   if (loadingCards) {
     return (
       <CustomerLayout>
-        <div className="flex items-center justify-center min-h-screen" style={{ background: "#0a0a0a" }}>
-          <div className="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: "#C8A53A", borderTopColor: "transparent" }} />
+        <div className="flex items-center justify-center min-h-screen" style={{ background: "#f8f1e6" }}>
+          <div className="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: "#c65a1e", borderTopColor: "transparent" }} />
         </div>
       </CustomerLayout>
     );
@@ -187,44 +187,44 @@ export default function MyCardPage() {
   /* ── Main card view ── */
   return (
     <CustomerLayout>
-      <div className="min-h-screen flex flex-col pb-28" style={{ background: "#0a0a0a" }} dir={dir}>
+      <div className="min-h-screen flex flex-col pb-28" style={{ background: "#f8f1e6" }} dir={dir}>
 
         {/* ── Top bar ── */}
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <Button variant="ghost" size="icon" onClick={() => setLocation("/")} data-testid="button-back" style={{ color: "rgba(255,255,255,0.4)" }}>
+          <Button variant="ghost" size="icon" onClick={() => setLocation("/")} data-testid="button-back" style={{ color: "#6b5a4c" }}>
             <ChevronRight className="w-5 h-5" />
           </Button>
-          <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em" }}>
+          <p style={{ color: "#6b5a4c", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em" }}>
             {tc("بطاقة الولاء", "Loyalty Card")}
           </p>
-          <img src={blackroseLogo} alt="Haz Cafe" style={{ width: 36, height: 36, borderRadius: 10, objectFit: "cover" }} />
+          <img src={hazCafeLogo} alt="Haz Cafe" style={{ width: 36, height: 36, borderRadius: 10, objectFit: "contain" }} />
         </div>
 
         {/* ── Hero: greeting + points ── */}
         <div className="px-5 pt-4 pb-6">
           {/* Customer name */}
-          <p style={{ color: "rgba(200,165,58,0.6)", fontSize: 11, fontWeight: 600, letterSpacing: "0.15em", margin: "0 0 4px", textTransform: "uppercase" }}>
+          <p style={{ color: "#9c3d12", fontSize: 11, fontWeight: 600, letterSpacing: "0.15em", margin: "0 0 4px", textTransform: "uppercase" }}>
             {tc("مرحباً،", "Welcome,")}
           </p>
-          <p style={{ color: "#fff", fontSize: 26, fontWeight: 800, margin: "0 0 20px", lineHeight: 1.1 }} data-testid="text-customer-name">
+          <p style={{ color: "#24160f", fontSize: 26, fontWeight: 800, margin: "0 0 20px", lineHeight: 1.1 }} data-testid="text-customer-name">
             {customer?.name || tc("عزيزي العميل", "Valued Customer")}
           </p>
 
           {/* Points stat cards */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-            <div style={{ background: "rgba(200,165,58,0.07)", border: "1px solid rgba(200,165,58,0.15)", borderRadius: 16, padding: "14px 16px" }}>
-              <p style={{ color: "rgba(200,165,58,0.55)", fontSize: 10, letterSpacing: "0.2em", margin: "0 0 6px", textTransform: "uppercase" }}>
+            <div style={{ background: "#fdfaf4", border: "1px solid rgba(198,90,30,0.2)", borderRadius: 16, padding: "14px 16px" }}>
+              <p style={{ color: "#6b5a4c", fontSize: 10, letterSpacing: "0.2em", margin: "0 0 6px", textTransform: "uppercase" }}>
                 {tc("نقاطي", "My Points")}
               </p>
-              <p style={{ color: "#C8A53A", fontSize: 30, fontWeight: 900, margin: 0, lineHeight: 1, textShadow: "0 0 20px rgba(200,165,58,0.4)" }} data-testid="text-hero-points">
+              <p style={{ color: "#9c3d12", fontSize: 30, fontWeight: 900, margin: 0, lineHeight: 1 }} data-testid="text-hero-points">
                 {points.toLocaleString()}
               </p>
             </div>
-            <div style={{ background: "rgba(190,24,69,0.07)", border: "1px solid rgba(190,24,69,0.15)", borderRadius: 16, padding: "14px 16px" }}>
-              <p style={{ color: "rgba(190,24,69,0.6)", fontSize: 10, letterSpacing: "0.2em", margin: "0 0 6px", textTransform: "uppercase" }}>
+            <div style={{ background: "#fdfaf4", border: "1px solid rgba(198,90,30,0.2)", borderRadius: 16, padding: "14px 16px" }}>
+              <p style={{ color: "#6b5a4c", fontSize: 10, letterSpacing: "0.2em", margin: "0 0 6px", textTransform: "uppercase" }}>
                 {tc("القيمة", "Value")}
               </p>
-              <p style={{ color: "#fff", fontSize: 22, fontWeight: 800, margin: 0, lineHeight: 1 }}>
+              <p style={{ color: "#24160f", fontSize: 22, fontWeight: 800, margin: 0, lineHeight: 1 }}>
                 {sarValueNum.toFixed(2)}
                 <SarIcon size={12} className="opacity-45 invert" />
               </p>
@@ -248,13 +248,13 @@ export default function MyCardPage() {
             <div style={{ background: "#fff", borderRadius: 20, padding: 16, boxShadow: "0 10px 50px rgba(0,0,0,0.6)", display: "inline-block" }}>
               <img src={qrCodeUrl} alt="QR Code" style={{ width: 180, height: 180, display: "block" }} data-testid="img-qr-code" />
             </div>
-            <p style={{ color: "rgba(255,255,255,0.25)", fontSize: 11, marginTop: 10, letterSpacing: "0.1em" }}>
+            <p style={{ color: "#6b5a4c", fontSize: 11, marginTop: 10, letterSpacing: "0.1em" }}>
               {tc("امسح لتسجيل نقاطك", "Scan to collect points")}
             </p>
           </div>
         ) : card ? (
           <div className="flex justify-center mb-6">
-            <div className="w-6 h-6 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: "#C8A53A", borderTopColor: "transparent" }} />
+            <div className="w-6 h-6 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: "#c65a1e", borderTopColor: "transparent" }} />
           </div>
         ) : null}
 
@@ -272,11 +272,11 @@ export default function MyCardPage() {
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
                 width: "100%", height: 58, borderRadius: 18,
                 background: addingToWallet
-                  ? "rgba(255,255,255,0.04)"
+                  ? "rgba(36,22,15,0.04)"
                   : "linear-gradient(135deg, #000 0%, #1c1c1e 60%, #111 100%)",
                 color: "#fff",
-                border: "1px solid rgba(255,255,255,0.14)",
-                boxShadow: addingToWallet ? "none" : "0 6px 28px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07)",
+                border: "1px solid rgba(36,22,15,0.14)",
+                boxShadow: addingToWallet ? "none" : "0 6px 20px rgba(55,35,22,0.18)",
                 cursor: addingToWallet ? "wait" : "pointer",
                 fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif',
                 transition: "all 0.2s ease",
@@ -323,7 +323,7 @@ export default function MyCardPage() {
                 <p style={{ color: "#2D9B6E", fontWeight: 700, fontSize: 13, margin: "0 0 2px" }}>
                   {tc("بطاقة الولاء الرقمية", "Digital Loyalty Card")}
                 </p>
-                <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+              <p style={{ color: "#6b5a4c", fontSize: 11, margin: 0, lineHeight: 1.5 }}>
                   {tc(
                     "استخدم رمز QR أعلاه لتسجيل نقاطك في الفرع مباشرةً",
                     "Use the QR code above to collect points at any branch"
@@ -343,7 +343,7 @@ export default function MyCardPage() {
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
                     width: "100%", height: 52, borderRadius: 14, background: "none",
-                    border: "1px solid rgba(200,165,58,0.2)", color: "rgba(200,165,58,0.7)",
+                    border: "1px solid rgba(198,90,30,0.3)", color: "#9c3d12",
                     cursor: "pointer", fontSize: 14, fontWeight: 600,
                     transition: "all 0.2s",
                   }}
@@ -352,31 +352,31 @@ export default function MyCardPage() {
                   {tc("تحويل نقاط لصديق", "Transfer points to friend")}
                 </button>
               ) : (
-                <div style={{ background: "rgba(200,165,58,0.05)", border: "1px solid rgba(200,165,58,0.15)", borderRadius: 16, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
-                  <p style={{ color: "#C8A53A", fontSize: 13, fontWeight: 700, margin: 0, letterSpacing: "0.05em" }}>
+                <div style={{ background: "#fdfaf4", border: "1px solid rgba(198,90,30,0.2)", borderRadius: 16, padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+                  <p style={{ color: "#9c3d12", fontSize: 13, fontWeight: 700, margin: 0, letterSpacing: "0.05em" }}>
                     {tc("تحويل النقاط", "Transfer Points")}
                   </p>
                   <div className="space-y-1">
-                    <Label className="text-white/50 text-xs">{tc("رقم جوال المستلم", "Recipient Phone")}</Label>
+                    <Label className="text-[#6b5a4c] text-xs">{tc("رقم جوال المستلم", "Recipient Phone")}</Label>
                     <Input placeholder="05xxxxxxxx" value={transferPhone} onChange={(e) => setTransferPhone(e.target.value)} dir="ltr"
-                      className="bg-white/5 border-white/10 text-white placeholder:text-white/20 h-11 rounded-xl" data-testid="input-transfer-phone" />
+                      className="bg-white border-[#dfcbb7] text-[#24160f] placeholder:text-[#9b8778] h-11 rounded-xl" data-testid="input-transfer-phone" />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-white/50 text-xs">{tc("عدد النقاط", "Points")}</Label>
+                    <Label className="text-[#6b5a4c] text-xs">{tc("عدد النقاط", "Points")}</Label>
                     <Input type="number" placeholder={tc("أدخل عدد النقاط", "Enter points")} value={transferPoints} onChange={(e) => setTransferPoints(e.target.value)}
-                      min={1} max={points} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 h-11 rounded-xl" data-testid="input-transfer-points" />
+                      min={1} max={points} className="bg-white border-[#dfcbb7] text-[#24160f] placeholder:text-[#9b8778] h-11 rounded-xl" data-testid="input-transfer-points" />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-white/50 text-xs">{tc("كلمة المرور", "Password")}</Label>
+                    <Label className="text-[#6b5a4c] text-xs">{tc("كلمة المرور", "Password")}</Label>
                     <Input type="password" placeholder={tc("كلمة المرور", "Password")} value={transferPin} onChange={(e) => setTransferPin(e.target.value)}
-                      className="bg-white/5 border-white/10 text-white placeholder:text-white/20 h-11 rounded-xl" data-testid="input-transfer-pin" />
+                      className="bg-white border-[#dfcbb7] text-[#24160f] placeholder:text-[#9b8778] h-11 rounded-xl" data-testid="input-transfer-pin" />
                   </div>
                   <div className="flex gap-2">
-                    <Button className="flex-1 h-11 rounded-xl font-bold" style={{ background: "#C8A53A", color: "#111" }}
+                    <Button className="flex-1 h-11 rounded-xl font-bold" style={{ background: "#e3865b", color: "#24160f" }}
                       onClick={handleTransfer} disabled={transferMutation.isPending || !transferPhone || !transferPoints} data-testid="button-confirm-transfer">
                       {transferMutation.isPending ? tc("جاري...", "Sending...") : tc("تأكيد التحويل", "Confirm")}
                     </Button>
-                    <Button variant="outline" className="h-11 rounded-xl border-white/10 text-white/50 hover:bg-white/5"
+                    <Button variant="outline" className="h-11 rounded-xl border-[#dfcbb7] text-[#6b5a4c] hover:bg-[#f8f1e6]"
                       onClick={() => setShowTransfer(false)} data-testid="button-cancel-transfer">
                       {tc("إلغاء", "Cancel")}
                     </Button>

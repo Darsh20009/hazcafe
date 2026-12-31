@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { X, Download, Smartphone } from "lucide-react";
-const blackroseLogo = "/tenant-logo.webp";
+import { X, Smartphone } from "lucide-react";
+const hazCafeLogo = "/tenant-logo.webp";
 import { getDeviceType, isMobileDevice, isCapacitorNative, isPWAStandalone, isIOS, isAndroid } from "@/lib/platform";
 
 const BANNER_DISMISSED_KEY = "hide_app_banner";
@@ -32,10 +32,7 @@ function shouldShowBanner(): boolean {
   return true;
 }
 
-// ── Store URLs — update once the apps are published ──────────────────────────
-const APP_STORE_URL = "https://apps.apple.com/app/blackrose-cafe";
-// Set this to your Google Play Store URL once the app is published:
-// e.g. "https://play.google.com/store/apps/details?id=com.qirox.blackrosecafe"
+// Set these URLs only after the official Haz Cafe apps are published.
 const PLAY_STORE_URL = "";          // leave empty to hide Play Store button
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -45,18 +42,18 @@ const BANNER_STYLE = {
   left: 0,
   right: 0,
   zIndex: 9000,
-  background: "linear-gradient(135deg, #0d0d0d 0%, #1a0a10 100%)",
-  borderBottom: "1px solid rgba(190,24,69,0.25)",
+  background: "linear-gradient(135deg, #fffaf4 0%, #f3e5d6 100%)",
+  borderBottom: "1px solid rgba(198,90,30,0.28)",
   padding: "10px 14px",
   display: "flex",
   alignItems: "center",
   gap: 12,
-  boxShadow: "0 4px 24px rgba(0,0,0,0.4)",
+  boxShadow: "0 4px 24px rgba(55,35,22,0.16)",
   animation: "slideDownBanner 0.35s cubic-bezier(0.34,1.4,0.64,1)",
 };
 
 const CLOSE_BTN_STYLE = {
-  background: "rgba(255,255,255,0.08)",
+  background: "rgba(36,22,15,0.08)",
   border: "none",
   borderRadius: "50%",
   width: 28,
@@ -123,45 +120,20 @@ export function AppDownloadBanner() {
     return (
       <div dir="rtl" style={BANNER_STYLE}>
         <img
-          src={blackroseLogo}
+          src={hazCafeLogo}
           alt="Haz Cafe"
           style={{ width: 44, height: 44, borderRadius: 10, objectFit: "cover", flexShrink: 0 }}
         />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ color: "#fff", fontWeight: 800, fontSize: 13, margin: 0, lineHeight: 1.3 }}>
-            📱 احصل على تجربة أسرع مع تطبيق BlackRose
+          <p style={{ color: "#24160f", fontWeight: 800, fontSize: 13, margin: 0, lineHeight: 1.3 }}>
+            📱 افتح مقهى حاز بسهولة من الشاشة الرئيسية
           </p>
-          <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 11, margin: "2px 0 0" }}>
-            حمّل التطبيق الآن واستمتع بمزايا إضافية
+          <p style={{ color: "#6b5a4c", fontSize: 11, margin: "2px 0 0" }}>
+            من Safari اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»
           </p>
         </div>
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={dismiss}
-          style={{
-            background: "linear-gradient(135deg, #BE1845 0%, #8B0B2A 100%)",
-            color: "#fff",
-            border: "none",
-            borderRadius: 10,
-            padding: "8px 14px",
-            fontSize: 12,
-            fontWeight: 800,
-            cursor: "pointer",
-            whiteSpace: "nowrap",
-            textDecoration: "none",
-            display: "flex",
-            alignItems: "center",
-            gap: 5,
-            flexShrink: 0,
-          }}
-        >
-          <Download size={13} />
-          App Store
-        </a>
         <button onClick={dismiss} aria-label="إغلاق" style={CLOSE_BTN_STYLE}>
-          <X size={14} color="rgba(255,255,255,0.4)" />
+          <X size={14} color="#6b5a4c" />
         </button>
         <style>{SLIDE_ANIM}</style>
       </div>
@@ -176,15 +148,15 @@ export function AppDownloadBanner() {
       <>
         <div dir="rtl" style={BANNER_STYLE}>
           <img
-            src={blackroseLogo}
+            src={hazCafeLogo}
             alt="Haz Cafe"
             style={{ width: 44, height: 44, borderRadius: 10, objectFit: "cover", flexShrink: 0 }}
           />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ color: "#fff", fontWeight: 800, fontSize: 13, margin: 0, lineHeight: 1.3 }}>
-              📱 احصل على تجربة أسرع مع تطبيق BlackRose
+            <p style={{ color: "#24160f", fontWeight: 800, fontSize: 13, margin: 0, lineHeight: 1.3 }}>
+              📱 افتح مقهى حاز بسهولة من الشاشة الرئيسية
             </p>
-            <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 11, margin: "2px 0 0" }}>
+            <p style={{ color: "#6b5a4c", fontSize: 11, margin: "2px 0 0" }}>
               {hasPlayStore
                 ? "حمّل من Google Play أو أضف للشاشة الرئيسية"
                 : canInstall
@@ -201,8 +173,8 @@ export function AppDownloadBanner() {
               rel="noopener noreferrer"
               onClick={dismiss}
               style={{
-                background: "linear-gradient(135deg, #01875f 0%, #005c40 100%)",
-                color: "#fff",
+                background: "linear-gradient(135deg, #e3865b 0%, #c65a1e 100%)",
+                color: "#24160f",
                 border: "none",
                 borderRadius: 10,
                 padding: "8px 12px",
@@ -231,9 +203,9 @@ export function AppDownloadBanner() {
             disabled={installing}
             style={{
               background: installing
-                ? "rgba(190,24,69,0.4)"
-                : "linear-gradient(135deg, #BE1845 0%, #8B0B2A 100%)",
-              color: "#fff",
+                ? "rgba(198,90,30,0.4)"
+                : "linear-gradient(135deg, #e3865b 0%, #c65a1e 100%)",
+              color: "#24160f",
               border: "none",
               borderRadius: 10,
               padding: "8px 12px",
@@ -253,7 +225,7 @@ export function AppDownloadBanner() {
           </button>
 
           <button onClick={dismiss} aria-label="إغلاق" style={CLOSE_BTN_STYLE}>
-            <X size={14} color="rgba(255,255,255,0.4)" />
+            <X size={14} color="#6b5a4c" />
           </button>
           <style>{SLIDE_ANIM}</style>
         </div>
@@ -265,7 +237,7 @@ export function AppDownloadBanner() {
               position: "fixed",
               inset: 0,
               zIndex: 9999,
-              background: "rgba(0,0,0,0.7)",
+              background: "rgba(36,22,15,0.45)",
               backdropFilter: "blur(8px)",
               WebkitBackdropFilter: "blur(8px)",
               display: "flex",
@@ -279,47 +251,47 @@ export function AppDownloadBanner() {
               style={{
                 width: "100%",
                 maxWidth: 480,
-                background: "linear-gradient(160deg, #161616 0%, #0e0e0e 100%)",
+                background: "linear-gradient(160deg, #fffaf4 0%, #f3e5d6 100%)",
                 borderRadius: "26px 26px 0 0",
-                border: "1px solid rgba(255,255,255,0.07)",
+                border: "1px solid rgba(36,22,15,0.12)",
                 overflow: "hidden",
                 animation: "slideUpSheet 0.32s cubic-bezier(0.34,1.4,0.64,1)",
                 paddingBottom: "calc(24px + env(safe-area-inset-bottom))",
               }}
             >
               <div style={{ display: "flex", justifyContent: "center", padding: "12px 0 6px" }}>
-                <div style={{ width: 38, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.12)" }} />
+                <div style={{ width: 38, height: 4, borderRadius: 2, background: "rgba(36,22,15,0.16)" }} />
               </div>
               <div style={{ padding: "8px 24px 24px", display: "flex", flexDirection: "column", gap: 20 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <div>
-                    <p style={{ color: "#fff", fontWeight: 800, fontSize: 18, margin: 0 }}>إضافة التطبيق للشاشة الرئيسية</p>
-                    <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 12, margin: "4px 0 0" }}>اتبع الخطوات التالية</p>
+                    <p style={{ color: "#24160f", fontWeight: 800, fontSize: 18, margin: 0 }}>إضافة مقهى حاز للشاشة الرئيسية</p>
+                    <p style={{ color: "#6b5a4c", fontSize: 12, margin: "4px 0 0" }}>اتبع الخطوات التالية</p>
                   </div>
                   <button
                     onClick={() => setShowAndroidGuide(false)}
-                    style={{ background: "rgba(255,255,255,0.07)", border: "none", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                    style={{ background: "rgba(36,22,15,0.08)", border: "none", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
                   >
-                    <X size={16} color="rgba(255,255,255,0.4)" />
+                    <X size={16} color="#6b5a4c" />
                   </button>
                 </div>
 
                 {[
                   { n: "١", title: "اضغط القائمة", desc: "اضغط أيقونة النقاط الثلاث (⋮) في أعلى المتصفح" },
                   { n: "٢", title: 'اختر "Add to Home Screen"', desc: "أو «إضافة إلى الشاشة الرئيسية» بالعربي" },
-                  { n: "٣", title: "اضغط «إضافة»", desc: "ستظهر أيقونة BlackRose على شاشتك فوراً ✨" },
+                  { n: "٣", title: "اضغط «إضافة»", desc: "ستظهر أيقونة مقهى حاز على شاشتك ✨" },
                 ].map((step) => (
                   <div key={step.n} style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
                     <div style={{
                       width: 36, height: 36, borderRadius: "50%", flexShrink: 0,
-                      background: "rgba(190,24,69,0.12)", border: "1.5px solid rgba(190,24,69,0.25)",
+                      background: "rgba(198,90,30,0.1)", border: "1.5px solid rgba(198,90,30,0.25)",
                       display: "flex", alignItems: "center", justifyContent: "center",
                     }}>
-                      <span style={{ color: "#BE1845", fontWeight: 800, fontSize: 14 }}>{step.n}</span>
+                      <span style={{ color: "#9c3d12", fontWeight: 800, fontSize: 14 }}>{step.n}</span>
                     </div>
                     <div>
-                      <p style={{ color: "#fff", fontWeight: 700, fontSize: 14, margin: "4px 0 5px" }}>{step.title}</p>
-                      <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 12, margin: 0 }}>{step.desc}</p>
+                      <p style={{ color: "#24160f", fontWeight: 700, fontSize: 14, margin: "4px 0 5px" }}>{step.title}</p>
+                      <p style={{ color: "#6b5a4c", fontSize: 12, margin: 0 }}>{step.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -333,12 +305,12 @@ export function AppDownloadBanner() {
                     onClick={() => { setShowAndroidGuide(false); dismiss(); }}
                     style={{
                       width: "100%", height: 52, borderRadius: 16,
-                      background: "linear-gradient(135deg, #01875f 0%, #005c40 100%)",
-                      border: "none", color: "#fff", fontSize: 15,
+                      background: "linear-gradient(135deg, #e3865b 0%, #c65a1e 100%)",
+                      border: "none", color: "#24160f", fontSize: 15,
                       fontWeight: 700, cursor: "pointer",
                       display: "flex", alignItems: "center", justifyContent: "center",
                       gap: 10, textDecoration: "none",
-                      boxShadow: "0 4px 20px rgba(1,135,95,0.35)",
+                      boxShadow: "0 4px 20px rgba(55,35,22,0.16)",
                     }}
                   >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
@@ -352,10 +324,10 @@ export function AppDownloadBanner() {
                   onClick={() => { setShowAndroidGuide(false); dismiss(); }}
                   style={{
                     width: "100%", height: 52, borderRadius: 16,
-                    background: "linear-gradient(135deg, #BE1845 0%, #8B0B2A 100%)",
-                    border: "none", color: "#fff", fontSize: 16,
+                    background: "linear-gradient(135deg, #e3865b 0%, #c65a1e 100%)",
+                    border: "none", color: "#24160f", fontSize: 16,
                     fontWeight: 700, cursor: "pointer",
-                    boxShadow: "0 4px 20px rgba(190,24,69,0.35)",
+                    boxShadow: "0 4px 20px rgba(55,35,22,0.16)",
                   }}
                 >
                   فهمت! 👍

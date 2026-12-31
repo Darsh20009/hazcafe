@@ -1128,14 +1128,14 @@ function DocsTab() {
       <div className="bg-white border border-gray-200 rounded-xl p-5">
         <h3 className="font-bold text-base mb-2">التحقق من Webhooks (HMAC)</h3>
         <p className="text-sm text-gray-700 mb-3">كل webhook يتضمن header للتحقق من مصدره:</p>
-        <pre className="bg-gray-900 text-gray-100 p-3 rounded-lg text-[11px] overflow-x-auto font-mono"><code>{`X-BLACKROSE-Signature: sha256=<hmac>
-X-BLACKROSE-Event: order.created
-X-BLACKROSE-Delivery: <unique-id>
+        <pre className="bg-gray-900 text-gray-100 p-3 rounded-lg text-[11px] overflow-x-auto font-mono"><code>{`X-مقهى حاز-Signature: sha256=<hmac>
+X-مقهى حاز-Event: order.created
+X-مقهى حاز-Delivery: <unique-id>
 
 // التحقق Node.js:
 const sig = "sha256=" + crypto.createHmac("sha256", SECRET)
   .update(rawBody).digest("hex");
-if (sig !== req.header("X-BLACKROSE-Signature")) reject();`}</code></pre>
+if (sig !== req.header("X-مقهى حاز-Signature")) reject();`}</code></pre>
       </div>
 
       <div className="bg-white border border-gray-200 rounded-xl p-5">

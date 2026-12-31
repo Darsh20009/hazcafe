@@ -40,7 +40,7 @@ function useQRCode(url: string) {
       QRCode.default.toDataURL(url, {
         width: 200,
         margin: 2,
-        color: { dark: "#ffffff", light: "#0a1628" },
+        color: { dark: "#24160f", light: "#ffffff" },
       }).then(setQrDataUrl).catch(() => {});
     });
   }, [url]);
@@ -158,7 +158,7 @@ export default function CustomerDisplay() {
 
   return (
     <div
-      className="fixed inset-0 bg-[#0a0a0a] text-white overflow-hidden select-none"
+      className="fixed inset-0 bg-[#f8f1e6] text-[#24160f] overflow-hidden select-none"
       style={{ cursor: "none", direction: "rtl" }}
     >
       {state.mode === "idle" && (
@@ -213,31 +213,31 @@ function IdleScreen({
         <div className="flex flex-col items-center gap-5">
           <img
             src={blackroseLogo}
-            alt="Logo"
+            alt="مقهى حاز"
             className="w-44 h-44 object-contain rounded-2xl shadow-2xl"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = "none";
             }}
           />
           <div className="text-center">
-            <h1 className="text-6xl font-black tracking-wide text-white mb-2">{branchName}</h1>
-            <div className="w-28 h-1 bg-[#2D9B6E] mx-auto rounded-full" />
+            <h1 className="text-6xl font-black tracking-wide text-[#24160f] mb-2">{branchName}</h1>
+            <div className="w-28 h-1 bg-[#c65a1e] mx-auto rounded-full" />
           </div>
         </div>
 
         <div className="text-center mt-2">
-          <p className="text-2xl text-gray-400 font-light">{tc("أهلاً وسهلاً بكم", "Welcome")}</p>
-          <p className="text-lg text-gray-500 mt-1">{tc("في انتظار طلبكم", "Awaiting your order")}</p>
+          <p className="text-2xl text-[#5c473b] font-light">{tc("أهلاً وسهلاً بكم", "Welcome")}</p>
+          <p className="text-lg text-[#6b5a4c] mt-1">{tc("في انتظار طلبكم", "Awaiting your order")}</p>
         </div>
 
-        <div className="flex flex-col items-center gap-3 mt-4 bg-[#141414] rounded-3xl px-8 py-6 border border-[#2a2a2a]">
+        <div className="flex flex-col items-center gap-3 mt-4 bg-[#fdfaf4] rounded-3xl px-8 py-6 border border-[#dfcbb7]">
           {qrDataUrl ? (
             <img src={qrDataUrl} alt="QR" className="w-36 h-36 rounded-xl" />
           ) : (
-            <div className="w-36 h-36 bg-[#1a1a1a] rounded-xl animate-pulse" />
+            <div className="w-36 h-36 bg-[#f3e5d6] rounded-xl animate-pulse" />
           )}
-          <p className="text-gray-400 text-sm text-center">{tc("امسح الباركود لزيارة موقعنا", "Scan to visit our website")}</p>
-          <p className="text-[#2D9B6E] text-xs font-mono">{siteUrl.replace(/^https?:\/\//, "")}</p>
+          <p className="text-[#5c473b] text-sm text-center">{tc("امسح الباركود لزيارة موقعنا", "Scan to visit our website")}</p>
+          <p className="text-[#9c3d12] text-xs font-mono">{siteUrl.replace(/^https?:\/\//, "")}</p>
         </div>
 
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
@@ -270,19 +270,19 @@ function OrderReviewScreen({
   return (
     <div className="flex h-full">
       <div className="flex-1 flex flex-col h-full">
-        <div className="bg-[#141414] px-8 py-4 flex items-center justify-between border-b border-[#2a2a2a]">
+        <div className="bg-[#fdfaf4] px-8 py-4 flex items-center justify-between border-b border-[#dfcbb7]">
           <div className="flex items-center gap-4">
             <img
               src={blackroseLogo}
-              alt="Logo"
+              alt="مقهى حاز"
               className="w-10 h-10 object-contain rounded-lg"
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
-            <h2 className="text-2xl font-bold text-white">{branchName}</h2>
+            <h2 className="text-2xl font-bold text-[#24160f]">{branchName}</h2>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-[#2D9B6E] rounded-full animate-pulse" />
-            <span className="text-gray-400 text-sm">{tc("طلب جارٍ", "Order in progress")}</span>
+            <span className="text-[#6b5a4c] text-sm">{tc("طلب جارٍ", "Order in progress")}</span>
           </div>
         </div>
 
@@ -294,37 +294,37 @@ function OrderReviewScreen({
                 className={`flex items-center justify-between rounded-2xl px-6 py-4 transition-all duration-500 ${
                   highlightedItem === item.nameAr
                     ? "bg-[#2D9B6E] scale-[1.02] shadow-lg shadow-[#2D9B6E]/30"
-                    : "bg-[#1a1a1a]"
+                    : "bg-[#fdfaf4] border border-[#dfcbb7]"
                 }`}
                 data-testid={`display-item-${idx}`}
               >
                 <div className="flex items-center gap-4">
                   <span className="text-3xl font-black text-[#2D9B6E] w-10 text-center">{item.quantity}×</span>
-                  <span className="text-xl font-semibold text-white">{item.nameAr}</span>
+                  <span className={`text-xl font-semibold ${highlightedItem === item.nameAr ? "text-white" : "text-[#24160f]"}`}>{item.nameAr}</span>
                   {highlightedItem === item.nameAr && (
                     <span className="bg-white text-[#2D9B6E] text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
                       {tc("جديد", "New")}
                     </span>
                   )}
                 </div>
-                <span className="text-xl font-bold text-gray-300">{formatPrice(item.price * item.quantity)}</span>
+                <span className={`text-xl font-bold ${highlightedItem === item.nameAr ? "text-white" : "text-[#5c473b]"}`}>{formatPrice(item.price * item.quantity)}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-[#141414] border-t border-[#2a2a2a] px-8 py-5">
+        <div className="bg-[#fdfaf4] border-t border-[#dfcbb7] px-8 py-5">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-gray-400 text-lg">{tc("المجموع قبل الضريبة", "Subtotal before tax")}</span>
-            <span className="text-gray-300 text-lg">{formatPrice(state.subtotal)}</span>
+            <span className="text-[#6b5a4c] text-lg">{tc("المجموع قبل الضريبة", "Subtotal before tax")}</span>
+            <span className="text-[#5c473b] text-lg">{formatPrice(state.subtotal)}</span>
           </div>
           <div className="flex justify-between items-center mb-4">
-            <span className="text-gray-400 text-lg">{tc("ضريبة القيمة المضافة (15%)", "VAT (15%)")}</span>
-            <span className="text-gray-300 text-lg">{formatPrice(state.tax)}</span>
+            <span className="text-[#6b5a4c] text-lg">{tc("ضريبة القيمة المضافة (15%)", "VAT (15%)")}</span>
+            <span className="text-[#5c473b] text-lg">{formatPrice(state.tax)}</span>
           </div>
-          <div className="flex justify-between items-center bg-[#2D9B6E] rounded-2xl px-6 py-4">
-            <span className="text-white text-3xl font-bold">{tc("الإجمالي", "Total")}</span>
-            <span className="text-white text-4xl font-black">{formatPrice(state.total)}</span>
+          <div className="flex justify-between items-center bg-[#e3865b] rounded-2xl px-6 py-4">
+            <span className="text-[#24160f] text-3xl font-bold">{tc("الإجمالي", "Total")}</span>
+            <span className="text-[#24160f] text-4xl font-black">{formatPrice(state.total)}</span>
           </div>
         </div>
       </div>
@@ -336,25 +336,25 @@ function OrderReviewScreen({
 
 function PaymentProcessingScreen({ state, formatPrice, tc }: { state: DisplayState; formatPrice: (n: number) => string; tc: (ar: string, en: string) => string }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-10 bg-[#0a0a0a]">
+    <div className="flex h-full flex-col items-center justify-center gap-10 bg-[#f8f1e6]">
       <img
         src={blackroseLogo}
-        alt="Logo"
+        alt="مقهى حاز"
         className="w-20 h-20 object-contain rounded-xl opacity-60"
         onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
       />
       <div className="relative">
-        <div className="w-40 h-40 rounded-full border-4 border-[#2D9B6E]/30 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#2D9B6E] animate-spin" />
+        <div className="w-40 h-40 rounded-full border-4 border-[#c65a1e]/30 flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#c65a1e] animate-spin" />
           <span className="text-5xl">💳</span>
         </div>
       </div>
       <div className="text-center">
-        <h2 className="text-5xl font-black text-white mb-4">{tc("جاري الدفع...", "Processing Payment...")}</h2>
-        <p className="text-2xl text-gray-400">{tc("يرجى الانتظار", "Please wait")}</p>
+        <h2 className="text-5xl font-black text-[#24160f] mb-4">{tc("جاري الدفع...", "Processing Payment...")}</h2>
+        <p className="text-2xl text-[#6b5a4c]">{tc("يرجى الانتظار", "Please wait")}</p>
       </div>
-      <div className="bg-[#141414] rounded-2xl px-12 py-5 text-center">
-        <span className="text-gray-400 text-xl">{tc("الإجمالي: ", "Total: ")}</span>
+      <div className="bg-[#fdfaf4] border border-[#dfcbb7] rounded-2xl px-12 py-5 text-center">
+        <span className="text-[#6b5a4c] text-xl">{tc("الإجمالي: ", "Total: ")}</span>
         <span className="text-[#2D9B6E] text-3xl font-black">{formatPrice(state.total)}</span>
       </div>
     </div>
@@ -363,10 +363,10 @@ function PaymentProcessingScreen({ state, formatPrice, tc }: { state: DisplaySta
 
 function PaymentSuccessScreen({ state, formatPrice, tc }: { state: DisplayState; formatPrice: (n: number) => string; tc: (ar: string, en: string) => string }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-8 bg-[#0a0a0a]">
+    <div className="flex h-full flex-col items-center justify-center gap-8 bg-[#f8f1e6]">
       <img
         src={blackroseLogo}
-        alt="Logo"
+        alt="مقهى حاز"
         className="w-24 h-24 object-contain rounded-xl"
         onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
       />
@@ -376,19 +376,19 @@ function PaymentSuccessScreen({ state, formatPrice, tc }: { state: DisplayState;
         </div>
       </div>
       <div className="text-center">
-        <h2 className="text-6xl font-black text-white mb-4">{tc("تمت العملية بنجاح!", "Payment Successful!")}</h2>
+        <h2 className="text-6xl font-black text-[#24160f] mb-4">{tc("تمت العملية بنجاح!", "Payment Successful!")}</h2>
         {state.orderNumber && (
-          <div className="bg-[#141414] rounded-2xl px-8 py-3 mt-2 inline-block">
-            <span className="text-gray-400 text-xl">{tc("رقم الطلب: ", "Order #: ")}</span>
+          <div className="bg-[#fdfaf4] border border-[#dfcbb7] rounded-2xl px-8 py-3 mt-2 inline-block">
+            <span className="text-[#6b5a4c] text-xl">{tc("رقم الطلب: ", "Order #: ")}</span>
             <span className="text-[#2D9B6E] text-2xl font-black">{state.orderNumber}</span>
           </div>
         )}
       </div>
-      <div className="bg-[#2D9B6E]/20 border border-[#2D9B6E]/40 rounded-2xl px-12 py-5 text-center">
-        <span className="text-gray-300 text-xl">{tc("المبلغ المدفوع: ", "Amount paid: ")}</span>
-        <span className="text-white text-3xl font-black">{formatPrice(state.total)}</span>
+      <div className="bg-[#eaf5ee] border border-[#2D9B6E]/30 rounded-2xl px-12 py-5 text-center">
+        <span className="text-[#5c473b] text-xl">{tc("المبلغ المدفوع: ", "Amount paid: ")}</span>
+        <span className="text-[#24160f] text-3xl font-black">{formatPrice(state.total)}</span>
       </div>
-      <p className="text-gray-500 text-lg animate-pulse">{tc("شكراً لزيارتكم", "Thank you for visiting")}</p>
+      <p className="text-[#6b5a4c] text-lg animate-pulse">{tc("شكراً لزيارتكم", "Thank you for visiting")}</p>
     </div>
   );
 }
@@ -397,7 +397,7 @@ function ProductStrip({ products, stripRef }: { products: any[]; stripRef: React
   if (products.length === 0) return null;
   const doubled = [...products, ...products];
   return (
-    <div className="w-32 bg-[#07111e] border-r border-[#2a2a2a] flex flex-col overflow-hidden">
+    <div className="w-32 bg-[#f3e5d6] border-r border-[#dfcbb7] flex flex-col overflow-hidden">
       <div
         ref={stripRef}
         className="flex-1 overflow-y-auto"
@@ -413,7 +413,7 @@ function ProductStrip({ products, stripRef }: { products: any[]; stripRef: React
                 draggable={false}
               />
             ) : (
-              <div className="w-full h-full bg-[#1a1a1a] rounded-lg flex items-center justify-center">
+              <div className="w-full h-full bg-[#fdfaf4] rounded-lg flex items-center justify-center">
                 <span className="text-2xl">☕</span>
               </div>
             )}
@@ -431,7 +431,7 @@ function ClockDisplay() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="text-4xl font-light tabular-nums text-gray-500">
+    <span className="text-4xl font-light tabular-nums text-[#6b5a4c]">
       {time.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })}
     </span>
   );

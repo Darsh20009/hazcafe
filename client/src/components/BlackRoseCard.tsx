@@ -43,7 +43,7 @@ export default function BlackRoseCard({
         backgroundSize: "cover",
         backgroundPosition: "center",
         boxShadow:
-          "0 32px 80px rgba(0,0,0,0.85), 0 0 0 1px rgba(200,165,58,0.18), inset 0 1px 0 rgba(200,165,58,0.08)",
+          "0 18px 42px rgba(55,35,22,0.18), 0 0 0 1px rgba(198,90,30,0.16)",
       }}
       data-testid="loyalty-card"
     >
@@ -60,13 +60,12 @@ export default function BlackRoseCard({
         <p
           dir="ltr"
           style={{
-            color: "#E5C461",
+            color: "#24160f",
             fontWeight: 700,
             fontSize: "clamp(11px, 3vw, 18px)",
             letterSpacing: "0.18em",
             margin: 0,
             fontFamily: "'Courier New', 'Trebuchet MS', monospace",
-            textShadow: "0 1px 10px rgba(0,0,0,0.85)",
           }}
           data-testid="text-phone-display"
         >
@@ -75,11 +74,10 @@ export default function BlackRoseCard({
         {customerName && (
           <p
             style={{
-              color: "rgba(229,196,97,0.85)",
+              color: "#5c473b",
               fontSize: "clamp(7px, 1.6vw, 11px)",
               margin: "5px 0 0",
               letterSpacing: "0.12em",
-              textShadow: "0 1px 6px rgba(0,0,0,0.8)",
               textTransform: "uppercase",
             }}
           >
@@ -103,24 +101,22 @@ export default function BlackRoseCard({
         <div>
           <p
             style={{
-              color: "rgba(229,196,97,0.7)",
+              color: "#6b5a4c",
               fontSize: "clamp(5px, 1.3vw, 8px)",
               letterSpacing: "0.35em",
               margin: 0,
               textTransform: "uppercase",
-              textShadow: "0 1px 4px rgba(0,0,0,0.9)",
             }}
           >
             Points
           </p>
           <p
             style={{
-              color: "#E5C461",
+              color: "#9c3d12",
               fontWeight: 900,
               fontSize: "clamp(20px, 5.2vw, 32px)",
               margin: 0,
               lineHeight: 1,
-              textShadow: "0 2px 14px rgba(0,0,0,0.9)",
             }}
             data-testid="text-points"
           >
@@ -131,24 +127,22 @@ export default function BlackRoseCard({
         <div style={{ textAlign: "right" }}>
           <p
             style={{
-              color: "rgba(229,196,97,0.65)",
+              color: "#6b5a4c",
               fontSize: "clamp(5px, 1.3vw, 8px)",
               letterSpacing: "0.25em",
               margin: 0,
               textTransform: "uppercase",
-              textShadow: "0 1px 4px rgba(0,0,0,0.9)",
             }}
           >
             Value
           </p>
           <p
             style={{
-              color: "#E5C461",
+              color: "#24160f",
               fontSize: "clamp(10px, 2.4vw, 14px)",
               margin: 0,
               fontFamily: "monospace",
               letterSpacing: "0.04em",
-              textShadow: "0 1px 6px rgba(0,0,0,0.9)",
             }}
             data-testid="text-sar-value"
           >

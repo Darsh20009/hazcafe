@@ -284,7 +284,7 @@ export default function AdminBrandingPage() {
                     { name: 'البنفسجي', color: '#7c3aed' },
                     { name: 'الأزرق', color: '#2563eb' },
                     { name: 'الأخضر', color: '#059669' },
-                    { name: 'الأحمر الورد', color: '#be1845' },
+                    { name: 'الصدأ', color: '#c65a1e' },
                     { name: 'البرتقالي', color: '#d97706' },
                     { name: 'الوردي', color: '#db2777' },
                     { name: 'الرمادي', color: '#374151' },
